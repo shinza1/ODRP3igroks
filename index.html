@@ -845,7 +845,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 
     // АДМИНЫ
     if ((user === 'Майкал Джиксон' || user === 'Patrick Jane') && 
-        ((user === 'Майкал Джиксон' && pass === '1234') || (user === 'Patrick Jane' && pass === '210583'))) {
+        ((user === 'Майкал Джиксон' && pass === '2910ODRP3') || (user === 'Patrick Jane' && pass === '210583'))) {
       
       isAdmin = true;
       
@@ -976,6 +976,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
     const zone = $('#admin-zone');
     zone.innerHTML = '';
 
+    // Кнопка профиля (для админа и для юзера)
     if (userProfile) {
       zone.innerHTML += `
         <button class="btn" id="btnProfile">👤 ${esc(userProfile.nick)}</button>
@@ -993,14 +994,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       $('#btnCreate').style.display = 'none';
     } else {
       zone.innerHTML += `<button class="btn btn-danger" id="btnLogout" style="margin-left:8px;">Выйти</button>`;
-      $('#btnLogout').onclick = () => {
-        currentUser = null;
-        userProfile = null;
-        isAdmin = false;
-        updateUI();
-        renderCards();
-        toast('Вы вышли');
-      };
       
       if (currentUser.isAdmin) {
         zone.innerHTML = `<span class="admin-badge" style="margin-right:10px"><span class="dot"></span>АДМИН</span>` + zone.innerHTML;
@@ -1010,7 +1003,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       }
     }
 
-    // Привязываем событие кнопки профиля ПОСЛЕ создания HTML
+    // Привязываем события ПОСЛЕ рендера
     if ($('#btnProfile')) {
       $('#btnProfile').onclick = () => {
         $('#profNick').value = userProfile.nick;
@@ -1018,6 +1011,17 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         profAvatarBase64 = userProfile.avatar;
         $('#profAvaPreview').innerHTML = profAvatarBase64 ? `<img src="${profAvatarBase64}">` : `<span>нет</span>`;
         openModal('#profileModal');
+      };
+    }
+
+    if ($('#btnLogout')) {
+      $('#btnLogout').onclick = () => {
+        currentUser = null;
+        userProfile = null;
+        isAdmin = false;
+        updateUI();
+        renderCards();
+        toast('Вы вышли');
       };
     }
   }
@@ -1065,6 +1069,9 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
     onSnapshot(query(filesCollection, orderBy("updated", "desc")), (snapshot) => {
       players = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       renderCards();
+      if($('#dossierModal').classList.contains('open') && currentDossier) {
+        openDossier(currentDossier.id, true);
+      }
     });
   }
 
@@ -1179,12 +1186,17 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   $('#search').oninput = renderCards;
 
   // ==== ПРОСМОТР ДЕЛА И КОММЕНТАРИИ ====
-  $('#grid').onclick = e => {
-    const card = e.target.closest('.card');
-    if (!card) return;
-    const p = players.find(x => x.id === card.dataset.id);
-    if(!p) return;
+  function openDossier(id, isRefresh = false) {
+    const p = players.find(x => x.id === id);
+    if (!p) return;
     currentDossier = p;
+
+    // Если это плавное обновление (после комментария), не сбрасываем скролл и открываем модалку заново
+    if (isRefresh && $('#dossierModal').classList.contains('open')) {
+      // Ничего не делаем, чтобы не было мигания, перерисовываем только список комментариев
+      updateCommentsUI(p);
+      return;
+    }
 
     const canEditDossier = currentUser && (currentUser.isAdmin || currentUser.uid === p.authorId);
 
@@ -1196,25 +1208,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         </div>
       </div>
     ` : '';
-
-    const comments = p.comments || [];
-    const commentsHtml = comments.map((c, i) => `
-      <div class="comment">
-        <div class="comment-ava">
-          ${c.authorAvatar ? `<img src="${c.authorAvatar}">` : initials(c.author)}
-        </div>
-        <div class="comment-content">
-          <div class="comment-head">
-            <span class="comment-author">${esc(c.author)}</span>
-            <div>
-              <span class="comment-date">${new Date(c.date).toLocaleString('ru-RU')}</span>
-              ${(currentUser && (currentUser.isAdmin || currentUser.uid === c.authorId)) ? `<button class="comment-del" data-cid="${i}">Удалить</button>` : ''}
-            </div>
-          </div>
-          <div class="comment-text">${esc(c.text)}</div>
-        </div>
-      </div>
-    `).join('');
 
     $('#dossierBody').innerHTML = `
       <div class="dossier-head">
@@ -1245,10 +1238,8 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       ` : '<div style="height:20px"></div>'}
 
       <div class="comments-section">
-        <h4 class="glow-text" style="margin-bottom:16px;">Комментарии (${comments.length})</h4>
-        <div id="commentsList">
-          ${comments.length ? commentsHtml : '<p style="color:#7a6262; font-size:13px;">Комментариев пока нет...</p>'}
-        </div>
+        <h4 class="glow-text" style="margin-bottom:16px;">Комментарии (<span id="commentCount">${(p.comments || []).length}</span>)</h4>
+        <div id="commentsList"></div>
         
         ${currentUser ? `
           <div class="comment-input-box">
@@ -1262,6 +1253,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
     `;
     
     openModal('#dossierModal');
+    updateCommentsUI(p);
 
     if(canEditDossier) {
       $('#btnEditDossier').onclick = () => { closeModal('#dossierModal'); openEditor(p.id); };
@@ -1280,28 +1272,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       };
     }
 
-    $$('.comment-del').forEach(btn => {
-      btn.onclick = () => {
-        const idx = Number(btn.dataset.cid);
-        askConfirm('Удалить этот комментарий?', async () => {
-          const newComments = [...(p.comments || [])];
-          newComments.splice(idx, 1);
-          
-          if (useLocalStorage) {
-            p.comments = newComments;
-            localStorage.setItem('drp3_files', JSON.stringify(players));
-            openDossier(p.id);
-          } else {
-            await window.fb.updateDoc(window.fb.doc(window.fb.db, "dossiers", p.id), { comments: newComments });
-            p.comments = newComments; 
-            openDossier(p.id);
-          }
-          toast('Комментарий удален');
-        });
-      };
-    });
-
-    if (currentUser && $('#btnPostComment')) {
+    if (currentUser) {
       $('#btnPostComment').onclick = async () => {
         const text = $('#newCommentInput').value.trim();
         if (!text) return;
@@ -1315,16 +1286,17 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         };
         
         const newComments = [...(p.comments || []), newComment];
+        $('#newCommentInput').value = ''; // Очищаем поле
         
         if (useLocalStorage) {
           p.comments = newComments;
           localStorage.setItem('drp3_files', JSON.stringify(players));
-          openDossier(p.id);
+          updateCommentsUI(p);
         } else {
           try {
             await window.fb.updateDoc(window.fb.doc(window.fb.db, "dossiers", p.id), { comments: newComments });
             p.comments = newComments;
-            openDossier(p.id);
+            updateCommentsUI(p);
             toast('Комментарий добавлен');
           } catch (err) {
             console.error(err);
@@ -1333,6 +1305,64 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         }
       };
     }
+  }
+
+  function updateCommentsUI(p) {
+    const comments = p.comments || [];
+    $('#commentCount').textContent = comments.length;
+    
+    const commentsHtml = comments.map((c, i) => `
+      <div class="comment">
+        <div class="comment-ava">
+          ${c.authorAvatar ? `<img src="${c.authorAvatar}">` : initials(c.author)}
+        </div>
+        <div class="comment-content">
+          <div class="comment-head">
+            <span class="comment-author">${esc(c.author)}</span>
+            <div>
+              <span class="comment-date">${new Date(c.date).toLocaleString('ru-RU')}</span>
+              ${(currentUser && (currentUser.isAdmin || currentUser.uid === c.authorId)) ? `<button class="comment-del" data-cid="${i}">Удалить</button>` : ''}
+            </div>
+          </div>
+          <div class="comment-text">${esc(c.text)}</div>
+        </div>
+      </div>
+    `).join('');
+    
+    const list = $('#commentsList');
+    if (list) {
+      list.innerHTML = comments.length ? commentsHtml : '<p style="color:#7a6262; font-size:13px;">Комментариев пока нет...</p>';
+      bindCommentDelete(p);
+    }
+  }
+
+  function bindCommentDelete(p) {
+    $$('.comment-del').forEach(btn => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.cid);
+        askConfirm('Удалить этот комментарий?', async () => {
+          const newComments = [...(p.comments || [])];
+          newComments.splice(idx, 1);
+          
+          if (useLocalStorage) {
+            p.comments = newComments;
+            localStorage.setItem('drp3_files', JSON.stringify(players));
+            updateCommentsUI(p);
+          } else {
+            await window.fb.updateDoc(window.fb.doc(window.fb.db, "dossiers", p.id), { comments: newComments });
+            p.comments = newComments; 
+            updateCommentsUI(p);
+          }
+          toast('Комментарий удален');
+        });
+      };
+    });
+  }
+
+  $('#grid').onclick = e => {
+    const card = e.target.closest('.card');
+    if (!card) return;
+    openDossier(card.dataset.id);
   };
 
   $('#dossierBody').onclick = e => {
