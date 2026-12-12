@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личные дела — Обычный Дарк РП 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#070202;
+  --panel:#150808;
+  --panel-2:#1d0b0b;
+  --border:#3a1414;
+  --border-2:#571d1d;
+  --red:#e01020;
+  --red-2:#ff2d3f;
+  --red-dark:#8a0510;
+  --text:#f2e9e9;
+  --muted:#a38787;
+}
+
+html,body{min-height:100%}
+
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 550px at 50% -15%, rgba(224,16,32,.20), transparent 62%),
+    radial-gradient(900px 600px at 110% 110%, rgba(138,5,16,.20), transparent 60%),
+    radial-gradient(700px 500px at -10% 60%, rgba(120,0,10,.12), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  min-height:100vh;
+  padding-bottom:70px;
+}
+
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(circle at 50% 25%, #000 0%, transparent 72%);
+  mask-image:radial-gradient(circle at 50% 25%, #000 0%, transparent 72%);
+}
+
+/* ---------- SCROLLBAR ---------- */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0303}
+::-webkit-scrollbar-thumb{background:#3a1414;border-radius:8px;border:2px solid #0a0303}
+::-webkit-scrollbar-thumb:hover{background:var(--red-dark)}
+
+/* ---------- TOPBAR ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 28px;
+  background:rgba(10,3,3,.78);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 8px 30px rgba(0,0,0,.6), 0 1px 0 rgba(255,45,63,.15);
+}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  font-size:22px;color:var(--red-2);overflow:hidden;
+  background:linear-gradient(145deg,#2a0a0a,#140505);
+  border:1px solid var(--border-2);
+  box-shadow:0 0 20px rgba(224,16,32,.35), inset 0 0 14px rgba(224,16,32,.15);
+}
+/* Зеркальное отражение картинки */
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); 
+}
+.brand h1{
+  font-family:'Oswald',sans-serif;font-size:20px;letter-spacing:2px;
+  font-weight:600;text-transform:uppercase;
+  background:linear-gradient(90deg,#fff,#ff8a94);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand span{font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.admin-zone{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;
+  padding:10px 18px;border-radius:10px;
+  border:1px solid var(--border-2);
+  background:linear-gradient(180deg,#241010,#170808);
+  color:var(--text);cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;gap:8px;letter-spacing:.3px;
+  white-space:nowrap;
+}
+.btn:hover{border-color:var(--red);box-shadow:0 0 18px rgba(224,16,32,.35);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{
+  background:linear-gradient(180deg,#e81227,#9b0410);
+  border-color:#ff2d3f;
+  box-shadow:0 6px 22px rgba(224,16,32,.35), inset 0 1px 0 rgba(255,255,255,.15);
+}
+.btn-primary:hover{box-shadow:0 8px 30px rgba(255,45,63,.55), inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-danger{background:linear-gradient(180deg,#3a0a0a,#220505);color:#ff9a9a;border-color:#5c1414}
+.btn-danger:hover{border-color:var(--red);color:#fff}
+
+.admin-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 13px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:1.2px;
+  background:rgba(224,16,32,.12);border:1px solid rgba(224,16,32,.4);color:#ff9aa4;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red-2);box-shadow:0 0 8px var(--red-2);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ---------- TABS ---------- */
+.tabs{
+  display:flex;gap:8px;flex-wrap:wrap;
+  padding:22px 28px 0;max-width:1280px;margin:0 auto;
+  position:relative;z-index:1;
+}
+.tab{
+  font-family:'Oswald',sans-serif;letter-spacing:1.2px;text-transform:uppercase;
+  font-size:13.5px;font-weight:500;
+  padding:12px 20px;border-radius:12px 12px 0 0;
+  background:linear-gradient(180deg,rgba(30,12,12,.65),rgba(15,5,5,.45));
+  border:1px solid var(--border);border-bottom:none;
+  color:var(--muted);cursor:pointer;transition:.2s;position:relative;
+}
+.tab:hover{color:#ffc3c8}
+.tab.active{
+  color:#fff;
+  background:linear-gradient(180deg,rgba(60,10,14,.92),rgba(30,5,7,.75));
+  border-color:var(--border-2);
+}
+.tab.active::after{
+  content:"";position:absolute;left:14px;right:14px;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--red-2),transparent);
+  border-radius:2px;box-shadow:0 0 12px var(--red-2);
+}
+
+/* ---------- MAIN ---------- */
+main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.tab-content{display:none;animation:fade .25s ease}
+.tab-content.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.panel{
+  background:linear-gradient(180deg,rgba(26,10,10,.78),rgba(12,4,4,.62));
+  border:1px solid var(--border);border-top:none;
+  border-radius:0 16px 16px 16px;
+  padding:22px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.search-wrap{position:relative;flex:1;min-width:220px}
+.search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted);pointer-events:none}
+.search-wrap .input{padding-left:42px}
+
+/* ---------- INPUTS ---------- */
+.input,textarea.input{
+  width:100%;padding:12px 16px;
+  background:#120606;border:1px solid var(--border);border-radius:10px;
+  color:var(--text);font-family:inherit;font-size:14px;
+  transition:.2s;outline:none;resize:vertical;
+}
+.input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(224,16,32,.15),0 0 20px rgba(224,16,32,.15);background:#170808}
+.input::placeholder{color:#6b5252}
+
+/* ---------- GRID / CARDS ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{
+  position:relative;
+  background:linear-gradient(165deg,#1e0c0c,#100505);
+  border:1px solid var(--border);border-radius:16px;
+  padding:24px 14px 18px;text-align:center;cursor:pointer;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--red),transparent);
+  opacity:.45;transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--border-2);
+  box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 28px rgba(224,16,32,.22)}
+.card:hover::before{opacity:1}
+
+.card .ava{
+  width:86px;height:86px;margin:0 auto 14px;border-radius:50%;
+  border:2px solid var(--border-2);padding:3px;background:#0d0404;
+  transition:.25s;box-shadow:0 0 0 4px rgba(224,16,32,.06);
+}
+.card:hover .ava{border-color:var(--red);box-shadow:0 0 24px rgba(224,16,32,.45)}
+.card .ava img,.card .ava .initials{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.initials{
+  display:grid;place-items:center;font-family:'Oswald',sans-serif;
+  font-size:30px;font-weight:600;color:#ff8b95;
+  background:radial-gradient(circle at 50% 30%,#34100f,#150505);
+}
+.card .nick{
+  font-family:'Oswald',sans-serif;font-size:16.5px;letter-spacing:.8px;
+  text-transform:uppercase;margin-bottom:9px;color:#fff;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.card .prof{
+  font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#ff9aa4;
+  background:rgba(224,16,32,.12);border:1px solid rgba(224,16,32,.3);
+  padding:4px 10px;border-radius:999px;display:inline-block;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* ---------- EMPTY ---------- */
+.empty{text-align:center;padding:70px 20px;color:var(--muted)}
+.empty .ico{font-size:54px;opacity:.55;margin-bottom:14px;filter:drop-shadow(0 0 20px rgba(224,16,32,.5))}
+.empty h3{
+  font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:1.6px;
+  text-transform:uppercase;color:#c9a6a6;margin-bottom:8px;font-size:16px;
+}
+.empty p{font-size:13.5px;line-height:1.6}
+
+/* ---------- MODALS ---------- */
+.modal{
+  position:fixed;inset:0;z-index:100;display:none;
+  align-items:center;justify-content:center;padding:24px;
+  background:rgba(5,0,0,.74);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.modal.open{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.modal-box{
+  width:100%;max-width:640px;max-height:88vh;overflow-y:auto;
+  background:linear-gradient(180deg,#1c0909,#0e0404);
+  border:1px solid var(--border-2);border-radius:18px;position:relative;
+  box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 60px rgba(224,16,32,.15);
+  animation:pop .25s cubic-bezier(.2,.9,.3,1.2);
+}
+.modal-box.small{max-width:420px}
+@keyframes pop{from{transform:scale(.95) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.modal-box::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:18px 18px 0 0;
+  background:linear-gradient(90deg,transparent,var(--red-2),transparent);
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:20px 22px 14px;border-bottom:1px solid rgba(255,255,255,.04);
+}
+.modal-head h3{
+  font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:1.6px;
+  text-transform:uppercase;color:#fff;
+}
+.modal-body{padding:20px 22px}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px 20px}
+.x{
+  width:34px;height:34px;border-radius:9px;border:1px solid var(--border);
+  background:#1a0a0a;color:#c98f8f;cursor:pointer;font-size:14px;
+  transition:.2s;display:grid;place-items:center;flex:0 0 auto;
+}
+.x:hover{border-color:var(--red);color:#fff;box-shadow:0 0 16px rgba(224,16,32,.4)}
+.x.floating{position:absolute;top:14px;right:14px;z-index:5}
+
+/* ---------- FORMS ---------- */
+.form-row{margin-bottom:16px}
+.form-row:last-child{margin-bottom:0}
+.form-label{
+  display:block;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;
+  color:#c78c8c;margin:0 0 7px 2px;font-weight:600;
+}
+.hint{font-size:12px;color:#8a6f6f;margin-top:10px;line-height:1.6}
+.hint b{color:#ff9aa4}
+
+.avatar-edit{display:flex;gap:14px;align-items:center}
+.ava-preview{
+  width:80px;height:80px;flex:0 0 auto;border-radius:50%;overflow:hidden;
+  border:2px solid var(--border-2);display:grid;place-items:center;
+  font-size:10px;color:var(--muted);background:#0d0404;text-align:center;
+}
+.ava-preview img{width:100%;height:100%;object-fit:cover}
+
+.upload{
+  display:block;border:1.5px dashed var(--border-2);border-radius:12px;
+  padding:16px;text-align:center;cursor:pointer;transition:.2s;
+  color:var(--muted);font-size:13px;background:rgba(224,16,32,.02);
+}
+.upload:hover{border-color:var(--red);color:#ffb3ba;background:rgba(224,16,32,.07)}
+
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:10px}
+.thumb{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{
+  position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;
+  border:none;background:rgba(224,16,32,.92);color:#fff;font-size:11px;
+  cursor:pointer;display:grid;place-items:center;transition:.15s;
+}
+.thumb button:hover{background:#ff2d3f;transform:scale(1.1)}
+
+/* ---------- DOSSIER ---------- */
+.dossier-head{display:flex;gap:18px;align-items:center;padding:26px 26px 8px}
+.dossier-head .ava{
+  width:92px;height:92px;flex:0 0 auto;border-radius:50%;
+  border:2px solid var(--border-2);padding:3px;background:#0d0404;
+  box-shadow:0 0 30px rgba(224,16,32,.25);
+}
+.dossier-head .ava img,.dossier-head .ava .initials{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;
+}
+.dossier-nick{
+  font-family:'Oswald',sans-serif;font-size:26px;letter-spacing:1px;
+  text-transform:uppercase;color:#fff;line-height:1.15;
+  text-shadow:0 0 24px rgba(224,16,32,.5);word-break:break-word;
+}
+.dossier-prof{
+  margin-top:10px;display:inline-block;font-size:11.5px;letter-spacing:1px;
+  text-transform:uppercase;color:#ff9aa4;background:rgba(224,16,32,.12);
+  border:1px solid rgba(224,16,32,.35);padding:5px 12px;border-radius:999px;
+}
+.section{padding:6px 26px 20px}
+.section h4{
+  font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:2.5px;
+  text-transform:uppercase;color:#ff7d88;margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;
+}
+.section h4::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(224,16,32,.45),transparent);
+}
+.section p{font-size:14.5px;line-height:1.7;color:#d9c7c7;white-space:pre-wrap;word-break:break-word}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.gallery img{
+  width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;
+  border:1px solid var(--border);cursor:zoom-in;transition:.2s;
+}
+.gallery img:hover{border-color:var(--red);box-shadow:0 0 20px rgba(224,16,32,.4);transform:scale(1.03)}
+.dossier-actions{display:flex;gap:10px;padding:4px 26px 26px;flex-wrap:wrap}
+
+/* ---------- SETTINGS ---------- */
+.set-title{
+  font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2px;
+  text-transform:uppercase;color:#ff7d88;margin:26px 0 12px;
+}
+.set-title:first-child{margin-top:0}
+.set-row{display:flex;gap:10px;flex-wrap:wrap}
+.set-row .input{flex:1;min-width:200px}
+.set-row .btn{flex:0 0 auto}
+
+/* ---------- TOAST ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:linear-gradient(180deg,#26090b,#150404);
+  border:1px solid var(--border-2);border-left:3px solid var(--red-2);
+  color:#ffd8dc;padding:13px 22px;border-radius:12px;font-size:13.5px;font-weight:500;
+  box-shadow:0 16px 50px rgba(0,0,0,.7),0 0 30px rgba(224,16,32,.25);
+  z-index:300;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- LIGHTBOX ---------- */
+#lightbox{
+  position:fixed;inset:0;z-index:200;display:none;place-items:center;
+  background:rgba(3,0,0,.93);backdrop-filter:blur(6px);padding:30px;cursor:zoom-out;
+}
+#lightbox.open{display:grid}
+#lightbox img{
+  max-width:100%;max-height:100%;border-radius:10px;
+  box-shadow:0 0 80px rgba(224,16,32,.35);animation:pop .25s ease;
+}
+
+@media (max-width:640px){
+  .topbar{padding:12px 16px}
+  .tabs{padding:16px 16px 0}
+  .panel{padding:14px;border-radius:0 12px 12px 12px}
+  main{padding:0 16px}
+  .brand h1{font-size:16px;letter-spacing:1.2px}
+  .brand span{font-size:10px;letter-spacing:2px}
+  .logo{width:40px;height:40px;font-size:19px}
+  .dossier-head{flex-direction:column;text-align:center;gap:14px}
+  .dossier-nick{font-size:21px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <!-- ТУТ КАРТИНКА ЛОГОТИПА. Убедись, что файл называется logo.png или logo.jpg и лежит в той же папке -->
+    <div class="logo">
+      <img src="logo.png" alt="Лого" onerror="this.style.display='none'; this.parentElement.innerHTML='☠'">
+    </div>
+    <div class="brand-text">
+      <h1>Личные дела</h1>
+      <span>Обычный Дарк РП 3</span>
+    </div>
+  </div>
+  <div class="admin-zone" id="admin-zone"></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="files">Личные дела игроков</button>
+  <button class="tab" data-tab="settings">Настройки</button>
+</nav>
+
+<main>
+  <section class="tab-content active" id="tab-files">
+    <div class="panel">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+          </svg>
+          <input id="search" class="input" placeholder="Поиск игрока по нику...">
+        </div>
+        <button class="btn btn-primary" id="btnCreate" style="display:none">＋ Создать личное дело</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="empty" id="empty">
+        <div class="ico">🗂</div>
+        <h3>Дел пока нет</h3>
+        <p>Войдите как админ и создайте первое личное дело игрока.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab-content" id="tab-settings">
+    <div class="panel">
+      <div id="settingsBox"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= LOGIN ================= -->
+<div class="modal" id="loginModal">
+  <div class="modal-box small">
+    <div class="modal-head">
+      <h3>Вход для админа</h3>
+      <button class="x" data-close>✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="form-label">Пароль</label>
+      <input class="input" type="password" id="passInput" placeholder="Введите пароль" autocomplete="off">
+      <!-- Подсказка с паролем убрана по твоей просьбе -->
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close>Отмена</button>
+      <button class="btn btn-primary" id="btnDoLogin">Войти</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EDITOR ================= -->
+<div class="modal" id="editorModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="editorTitle">Новое личное дело</h3>
+      <button class="x" data-close>✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label">1. Ник игрока</label>
+        <input class="input" id="fNick" maxlength="40" placeholder="Например: Johnny_Briggs">
+      </div>
+      <div class="form-row">
+        <label class="form-label">2. Профессия</label>
+        <input class="input" id="fProf" maxlength="60" placeholder="Например: Киллер / Медбрат / Авторитет">
+      </div>
+      <div class="form-row">
+        <label class="form-label">3. Досье — чем известен</label>
+        <textarea class="input" id="fKnown" rows="3" placeholder="Коротко: чем известен игрок..."></textarea>
+      </div>
+      <div class="form-row">
+        <label class="form-label">4. Описание</label>
+        <textarea class="input" id="fDesc" rows="5" placeholder="Полное описание, история, связи, привычки..."></textarea>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Аватар игрока</label>
+        <div class="avatar-edit">
+          <div class="ava-preview" id="avaPreview"></div>
+          <label class="upload" style="flex:1">
+            📷 Загрузить фото профиля
+            <input type="file" accept="image/*" id="fAvatar" hidden>
+          </label>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Фотографии дела (можно несколько)</label>
+        <label class="upload">
+          ＋ Добавить фотографии
+          <input type="file" accept="image/*" multiple id="fPhotos" hidden>
+        </label>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close>Отмена</button>
+      <button class="btn btn-primary" id="btnSave">💾 Сохранить дело</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DOSSIER ================= -->
+<div class="modal" id="dossierModal">
+  <div class="modal-box">
+    <button class="x floating" data-close>✕</button>
+    <div id="dossierBody"></div>
+  </div>
+</div>
+
+<!-- ================= CONFIRM ================= -->
+<div class="modal" id="confirmModal">
+  <div class="modal-box small">
+    <div class="modal-head">
+      <h3>Подтверждение</h3>
+      <button class="x" data-close>✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirmText" style="font-size:14.5px;line-height:1.65;color:#d9c7c7"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close>Отмена</button>
+      <button class="btn btn-danger" id="btnConfirmYes">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LIGHTBOX ================= -->
+<div id="lightbox"><img id="lightboxImg" alt=""></div>
+
+<script>
+/* =========================================================
+   ДАННЫЕ
+   ========================================================= */
+const LS_FILES = 'drp3_files_v1';
+const LS_PASS  = 'drp3_pass_v1';
+const SS_ADMIN = 'drp3_admin_v1';
+
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+let players   = loadPlayers();
+let isAdmin   = sessionStorage.getItem(SS_ADMIN) === '1';
+let editingId = null;
+let pendingAvatar = null;
+let pendingPhotos = [];
+let currentDossier = null;
+let confirmCb = null;
+
+function loadPlayers(){
+  try { return JSON.parse(localStorage.getItem(LS_FILES) || '[]'); }
+  catch(e){ return []; }
+}
+function persist(){
+  try {
+    localStorage.setItem(LS_FILES, JSON.stringify(players));
+  } catch(e) {
+    toast('⚠ Хранилище переполнено — удалите часть фотографий');
+  }
+}
+// Пароль по умолчанию 1234 (скрыт от глаз)
+function getPass(){ return localStorage.getItem(LS_PASS) || '1234'; }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, c => (
+    {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+  ));
+}
+function initials(nick){
+  const n = (nick || '?').replace(/[^a-zA-Zа-яА-Я0-9]/g,'');
+  return (n.slice(0,2) || '?').toUpperCase();
+}
+
+/* =========================================================
+   TOAST / MODALS
+   ========================================================= */
+function toast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add('show'));
+  setTimeout(() => {
+    t.classList.remove('show');
+    setTimeout(() => t.remove(), 320);
+  }, 2400);
+}
+function openModal(sel){ $(sel).classList.add('open'); }
+function closeModal(sel){ $(sel).classList.remove('open'); }
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-close]');
+  if (c){
+    const m = c.closest('.modal');
+    if (m) m.classList.remove('open');
+  }
+  if (e.target.classList.contains('modal')) e.target.classList.remove('open');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    $$('.modal.open').forEach(m => m.classList.remove('open'));
+    $('#lightbox').classList.remove('open');
+  }
+});
+
+function askConfirm(text, cb, label = 'Удалить'){
+  $('#confirmText').textContent = text;
+  $('#btnConfirmYes').textContent = label;
+  confirmCb = cb;
+  openModal('#confirmModal');
+}
+$('#btnConfirmYes').onclick = () => {
+  const cb = confirmCb;
+  confirmCb = null;
+  closeModal('#confirmModal');
+  if (cb) cb();
+};
+
+/* =========================================================
+   СЖАТИЕ ИЗОБРАЖЕНИЙ
+   ========================================================= */
+function compressImage(file, maxSize = 900, quality = 0.72, square = false){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const cv = document.createElement('canvas');
+          const ctx = cv.getContext('2d');
+          if (square){
+            const s = Math.min(img.width, img.height);
+            const out = Math.min(maxSize, s);
+            cv.width = out; cv.height = out;
+            ctx.drawImage(img, (img.width - s)/2, (img.height - s)/2, s, s, 0, 0, out, out);
+          } else {
+            const r = Math.min(maxSize / img.width, maxSize / img.height, 1);
+            cv.width  = Math.round(img.width  * r);
+            cv.height = Math.round(img.height * r);
+            ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          }
+          resolve(cv.toDataURL('image/jpeg', quality));
+        } catch(err){ reject(err); }
+      };
+      img.onerror = () => reject(new Error('bad image'));
+      img.src = reader.result;
+    };
+    reader.onerror = () => reject(new Error('read error'));
+    reader.readAsDataURL(file);
+  });
+}
+
+/* =========================================================
+   АДМИН
+   ========================================================= */
+function updateAdminUI(){
+  const zone = $('#admin-zone');
+  if (isAdmin){
+    zone.innerHTML = `
+      <span class="admin-badge"><span class="dot"></span>АДМИН</span>
+      <button class="btn" id="btnLogout">Выйти</button>`;
+    $('#btnLogout').onclick = logout;
+  } else {
+    zone.innerHTML = `<button class="btn btn-primary" id="btnLogin">👤 Войти в аккаунт</button>`;
+    $('#btnLogin').onclick = openLogin;
+  }
+  $('#btnCreate').style.display = isAdmin ? 'inline-flex' : 'none';
+}
+
+function openLogin(){
+  $('#passInput').value = '';
+  openModal('#loginModal');
+  setTimeout(() => $('#passInput').focus(), 100);
+}
+function doLogin(){
+  if ($('#passInput').value === getPass()){
+    isAdmin = true;
+    sessionStorage.setItem(SS_ADMIN, '1');
+    closeModal('#loginModal');
+    updateAdminUI();
+    renderSettings();
+    toast('✅ Вы вошли как админ');
+  } else {
+    toast('❌ Неверный пароль');
+    $('#passInput').select();
+  }
+}
+function logout(){
+  isAdmin = false;
+  sessionStorage.removeItem(SS_ADMIN);
+  updateAdminUI();
+  renderSettings();
+  toast('Вы вышли из режима админа');
+}
+$('#btnDoLogin').onclick = doLogin;
+$('#passInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+/* =========================================================
+   РЕНДЕР КАРТОЧЕК
+   ========================================================= */
+function renderCards(){
+  const q = ($('#search').value || '').trim().toLowerCase();
+  const list = players.filter(p =>
+    (p.nick || '').toLowerCase().includes(q) ||
+    (p.profession || '').toLowerCase().includes(q)
+  );
+
+  const grid = $('#grid');
+  const empty = $('#empty');
+
+  grid.innerHTML = list.map(p => `
+    <div class="card" data-id="${p.id}">
+      <div class="ava">
+        ${p.avatar
+          ? `<img src="${p.avatar}" alt="">`
+          : `<div class="initials">${esc(initials(p.nick))}</div>`}
+      </div>
+      <div class="nick">${esc(p.nick)}</div>
+      ${p.profession ? `<div class="prof">${esc(p.profession)}</div>` : ''}
+    </div>
+  `).join('');
+
+  if (list.length){
+    grid.style.display = 'grid';
+    empty.style.display = 'none';
+  } else {
+    grid.style.display = 'none';
+    empty.style.display = 'block';
+    empty.querySelector('h3').textContent = players.length ? 'Ничего не найдено' : 'Дел пока нет';
+    empty.querySelector('p').textContent = players.length
+      ? 'Попробуйте изменить запрос поиска.'
+      : (isAdmin ? 'Нажмите «＋ Создать личное дело», чтобы добавить первого игрока.'
+                 : 'Войдите как админ и создайте первое личное дело игрока.');
+  }
+}
+
+$('#search').addEventListener('input', renderCards);
+
+$('#grid').addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (card) openDossier(card.dataset.id);
+});
+
+$('#btnCreate').onclick = () => openEditor(null);
+
+/* =========================================================
+   РЕДАКТОР
+   ========================================================= */
+function openEditor(id){
+  if (!isAdmin){ openLogin(); return; }
+  editingId = id;
+  const p = id ? players.find(x => x.id === id) : null;
+
+  pendingAvatar = p && p.avatar ? p.avatar : null;
+  pendingPhotos = p && p.photos ? [...p.photos] : [];
+
+  $('#editorTitle').textContent = p ? 'Редактировать дело' : 'Новое личное дело';
+  $('#fNick').value = p ? p.nick : '';
+  $('#fProf').value = p ? p.profession : '';
+  $('#fKnown').value = p ? p.known : '';
+  $('#fDesc').value = p ? p.description : '';
+
+  renderAvatarPreview();
+  renderThumbs();
+  openModal('#editorModal');
+}
+
+function renderAvatarPreview(){
+  const el = $('#avaPreview');
+  el.innerHTML = pendingAvatar
+    ? `<img src="${pendingAvatar}" alt="">`
+    : `<span>нет<br>фото</span>`;
+}
+
+function renderThumbs(){
+  $('#thumbs').innerHTML = pendingPhotos.map((src, i) => `
+    <div class="thumb">
+      <img src="${src}" alt="">
+      <button type="button" data-rm="${i}" title="Удалить">✕</button>
+    </div>
+  `).join('');
+}
+
+$('#thumbs').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]');
+  if (!b) return;
+  pendingPhotos.splice(Number(b.dataset.rm), 1);
+  renderThumbs();
+});
+
+$('#fAvatar').addEventListener('change', async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    pendingAvatar = await compressImage(f, 420, 0.8, true);
+    renderAvatarPreview();
+  } catch(err){ toast('Не удалось загрузить фото'); }
+  e.target.value = '';
+});
+
+$('#fPhotos').addEventListener('change', async e => {
+  const files = [...e.target.files];
+  for (const f of files){
+    if (!f.type.startsWith('image/')) continue;
+    try {
+      pendingPhotos.push(await compressImage(f, 950, 0.7, false));
+      renderThumbs();
+    } catch(err){ /* пропускаем битые файлы */ }
+  }
+  e.target.value = '';
+});
+
+$('#btnSave').onclick = () => {
+  const nick = $('#fNick').value.trim();
+  if (!nick){ toast('Укажите ник игрока'); $('#fNick').focus(); return; }
+
+  const data = {
+    nick,
+    profession: $('#fProf').value.trim(),
+    known: $('#fKnown').value.trim(),
+    description: $('#fDesc').value.trim(),
+    avatar: pendingAvatar,
+    photos: [...pendingPhotos],
+    updated: Date.now()
+  };
+
+  if (editingId){
+    const i = players.findIndex(x => x.id === editingId);
+    if (i > -1) players[i] = { ...players[i], ...data };
+  } else {
+    players.unshift({ id: uid(), created: Date.now(), ...data });
+  }
+
+  persist();
+  renderCards();
+  closeModal('#editorModal');
+  toast('✅ Дело сохранено');
+  editingId = null;
+};
+
+/* =========================================================
+   ПРОСМОТР ДЕЛА
+   ========================================================= */
+function openDossier(id){
+  const p = players.find(x => x.id === id);
+  if (!p) return;
+  currentDossier = p;
+
+  const photosBlock = (p.photos && p.photos.length)
+    ? `<div class="section">
+         <h4>Фотографии</h4>
+         <div class="gallery">
+           ${p.photos.map((s, i) =>
+             `<img src="${s}" data-photo="${i}" alt="Фото ${i+1}">`).join('')}
+         </div>
+       </div>`
+    : '';
+
+  $('#dossierBody').innerHTML = `
+    <div class="dossier-head">
+      <div class="ava">
+        ${p.avatar
+          ? `<img src="${p.avatar}" alt="">`
+          : `<div class="initials">${esc(initials(p.nick))}</div>`}
+      </div>
+      <div>
+        <div class="dossier-nick">${esc(p.nick)}</div>
+        ${p.profession ? `<div class="dossier-prof">${esc(p.profession)}</div>` : ''}
+      </div>
+    </div>
+
+    <div class="section">
+      <h4>Досье — чем известен</h4>
+      <p>${p.known ? esc(p.known) : '<span style="color:#7a6262">— не указано —</span>'}</p>
+    </div>
+
+    <div class="section">
+      <h4>Описание</h4>
+      <p>${p.description ? esc(p.description) : '<span style="color:#7a6262">— не указано —</span>'}</p>
+    </div>
+
+    ${photosBlock}
+
+    ${isAdmin ? `
+      <div class="dossier-actions">
+        <button class="btn btn-primary" data-act="edit" data-id="${p.id}">✎ Редактировать</button>
+        <button class="btn btn-danger" data-act="delete" data-id="${p.id}">🗑 Удалить дело</button>
+      </div>` : ''}
+  `;
+
+  openModal('#dossierModal');
+}
+
+$('#dossierBody').addEventListener('click', e => {
+  const photo = e.target.closest('[data-photo]');
+  if (photo && currentDossier){
+    const src = currentDossier.photos[Number(photo.dataset.photo)];
+    if (src){
+      $('#lightboxImg').src = src;
+      $('#lightbox').classList.add('open');
+    }
+    return;
+  }
+
+  const act = e.target.closest('[data-act]');
+  if (!act) return;
+  const id = act.dataset.id;
+
+  if (act.dataset.act === 'edit'){
+    closeModal('#dossierModal');
+    openEditor(id);
+  }
+  if (act.dataset.act === 'delete'){
+    askConfirm('Удалить это личное дело? Действие необратимо.', () => {
+      players = players.filter(p => p.id !== id);
+      persist();
+      renderCards();
+      closeModal('#dossierModal');
+      toast('Дело удалено');
+    });
+  }
+});
+
+$('#lightbox').addEventListener('click', () => {
+  $('#lightbox').classList.remove('open');
+});
+
+/* =========================================================
+   НАСТРОЙКИ
+   ========================================================= */
+function renderSettings(){
+  const box = $('#settingsBox');
+
+  if (!isAdmin){
+    box.innerHTML = `
+      <div class="empty" style="padding:50px 20px">
+        <div class="ico">🔒</div>
+        <h3>Только для админа</h3>
+        <p>Войдите как админ, чтобы менять пароль и управлять базой дел.</p>
+        <button class="btn btn-primary" id="btnLogin2" style="margin-top:18px">👤 Войти в аккаунт</button>
+      </div>`;
+    $('#btnLogin2').onclick = openLogin;
+    return;
+  }
+
+  box.innerHTML = `
+    <h3 class="set-title">Смена пароля администратора</h3>
+    <div class="set-row">
+      <input class="input" type="password" id="newPass" placeholder="Новый пароль" autocomplete="off">
+      <button class="btn btn-primary" id="btnSavePass">Сохранить пароль</button>
+    </div>
+
+    <h3 class="set-title">Резервная копия базы дел</h3>
+    <div class="set-row">
+      <button class="btn" id="btnExport">⬇ Скачать JSON</button>
+      <label class="btn" style="cursor:pointer">
+        ⬆ Загрузить JSON
+        <input type="file" accept=".json,application/json" id="btnImport" hidden>
+      </label>
+    </div>
+    <p class="hint">Файл сохраняет все дела и фотографии. Держите копию на случай очистки браузера.</p>
+
+    <h3 class="set-title" style="color:#ff8b8b">Опасная зона</h3>
+    <div class="set-row">
+      <button class="btn btn-danger" id="btnWipe">Удалить все дела</button>
+    </div>
+  `;
+
+  $('#btnSavePass').onclick = () => {
+    const v = $('#newPass').value.trim();
+    if (v.length < 4){ toast('Пароль должен быть не короче 4 символов'); return; }
+    localStorage.setItem(LS_PASS, v);
+    $('#newPass').value = '';
+    toast('🔑 Пароль изменён');
+  };
+
+  $('#btnExport').onclick = () => {
+    const blob = new Blob([JSON.stringify(players, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'darkrp3-files-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast('Резервная копия скачана');
+  };
+
+  $('#btnImport').onchange = e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const arr = JSON.parse(r.result);
+        if (!Array.isArray(arr)) throw new Error('bad');
+        askConfirm(`Заменить все текущие дела загруженными (${arr.length} шт.)?`, () => {
+          players = arr;
+          persist();
+          renderCards();
+          renderSettings();
+          toast('Импортировано дел: ' + arr.length);
+        }, 'Заменить');
+      } catch(err){
+        toast('❌ Неверный файл резервной копии');
+      }
+    };
+    r.readAsText(f);
+    e.target.value = '';
+  };
+
+  $('#btnWipe').onclick = () => {
+    askConfirm('Удалить ВСЕ личные дела без возможности восстановления?', () => {
+      players = [];
+      persist();
+      renderCards();
+      renderSettings();
+      toast('Все дела удалены');
+    }, 'Удалить всё');
+  };
+}
+
+/* =========================================================
+   ВКЛАДКИ (ИСПРАВЛЕНО)
+   ========================================================= */
+$$('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    // Убираем активный класс со всех вкладок
+    $$('.tab').forEach(t => t.classList.remove('active'));
+    $$('.tab-content').forEach(c => c.classList.remove('active'));
+    
+    // Добавляем активный класс текущей вкладке
+    tab.classList.add('active');
+    const targetId = 'tab-' + tab.dataset.tab;
+    const targetContent = document.getElementById(targetId);
+    if (targetContent) targetContent.classList.add('active');
+    
+    // Если открыли настройки - обновляем их содержимое
+    if (tab.dataset.tab === 'settings') {
+      renderSettings();
+    }
+  });
+});
+
+/* =========================================================
+   СТАРТ
+   ========================================================= */
+updateAdminUI();
+renderCards();
+renderSettings();
+</script>
+</body>
+</html>
