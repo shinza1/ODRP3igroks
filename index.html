@@ -11,11 +11,11 @@
 *{margin:0;padding:0;box-sizing:border-box}
 
 :root{
-  --bg:#070202;
-  --panel:#150808;
-  --panel-2:#1d0b0b;
-  --border:#3a1414;
-  --border-2:#571d1d;
+  --bg:#030101;
+  --panel:#120505;
+  --panel-2:#1a0808;
+  --border:#2b0f0f;
+  --border-2:#451515;
   --red:#e01020;
   --red-2:#ff2d3f;
   --red-dark:#8a0510;
@@ -28,31 +28,81 @@ html,body{min-height:100%}
 body{
   font-family:'Inter',system-ui,sans-serif;
   color:var(--text);
-  background:
-    radial-gradient(1100px 550px at 50% -15%, rgba(224,16,32,.20), transparent 62%),
-    radial-gradient(900px 600px at 110% 110%, rgba(138,5,16,.20), transparent 60%),
-    radial-gradient(700px 500px at -10% 60%, rgba(120,0,10,.12), transparent 60%),
-    var(--bg);
-  background-attachment:fixed;
+  background-color: var(--bg);
   min-height:100vh;
   padding-bottom:70px;
   overflow-x:hidden;
+  position: relative;
 }
 
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+/* --- АНИМИРОВАННЫЙ ОГОНЬ НА ФОНЕ --- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  background: 
+    radial-gradient(circle at 50% 100%, rgba(224,16,32,0.15) 0%, transparent 60%),
+    radial-gradient(circle at 20% 80%, rgba(120,0,10,0.1) 0%, transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(138,5,16,0.1) 0%, transparent 40%);
+  z-index: -2;
+  pointer-events: none;
+  animation: fireMove 10s infinite alternate ease-in-out;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: -20%;
+  left: 0;
+  right: 0;
+  height: 70vh;
+  background: radial-gradient(ellipse at 50% 100%, rgba(224,16,32,0.2) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(50px);
+  z-index: -1;
+  pointer-events: none;
+  animation: firePulse 6s infinite alternate ease-in-out;
+}
+
+@keyframes fireMove {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.8; }
+  50% { transform: scale(1.1) translate(1%, 2%); opacity: 1; }
+  100% { transform: scale(1) translate(-1%, 0); opacity: 0.8; }
+}
+
+@keyframes firePulse {
+  0% { transform: scale(1) translateY(0); opacity: 0.5; }
+  100% { transform: scale(1.2) translateY(-30px); opacity: 0.9; }
+}
+
+.bg-grid {
+  position: fixed;inset:0;z-index:0;pointer-events:none;
   background-image:
-    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
   background-size:48px 48px;
   -webkit-mask-image:radial-gradient(circle at 50% 25%, #000 0%, transparent 72%);
   mask-image:radial-gradient(circle at 50% 25%, #000 0%, transparent 72%);
 }
 
+/* ---------- ПЕРЕЛИВАЮЩИЙСЯ ТЕКСТ ---------- */
+.glow-text {
+  background: linear-gradient(90deg, #ff2d3f, #ff8a94, #ff2d3f, #ff8a94);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShine 4s linear infinite;
+}
+
+@keyframes textShine {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
 /* ---------- SCROLLBAR ---------- */
 ::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:#0a0303}
-::-webkit-scrollbar-thumb{background:#3a1414;border-radius:8px;border:2px solid #0a0303}
+::-webkit-scrollbar-track{background:#050101}
+::-webkit-scrollbar-thumb{background:#2b0f0f;border-radius:8px;border:2px solid #050101}
 ::-webkit-scrollbar-thumb:hover{background:var(--red-dark)}
 
 /* ---------- TOPBAR ---------- */
@@ -60,27 +110,23 @@ body::before{
   position:sticky;top:0;z-index:50;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:14px 28px;
-  background:rgba(10,3,3,.85);
+  background:rgba(5,1,1,.85);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--border);
-  box-shadow:0 8px 30px rgba(0,0,0,.6), 0 1px 0 rgba(255,45,63,.15);
+  box-shadow:0 8px 30px rgba(0,0,0,.8), 0 1px 0 rgba(255,45,63,.15);
 }
 .brand{display:flex;align-items:center;gap:14px}
 .logo{
   width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
   font-size:22px;color:var(--red-2);overflow:hidden;
-  background:linear-gradient(145deg,#2a0a0a,#140505);
+  background:linear-gradient(145deg,#1a0505,#0a0202);
   border:1px solid var(--border-2);
-  box-shadow:0 0 20px rgba(224,16,32,.35), inset 0 0 14px rgba(224,16,32,.15);
+  box-shadow:0 0 20px rgba(224,16,32,.25), inset 0 0 14px rgba(224,16,32,.1);
 }
-.logo img {
-  width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);
-}
+.logo img { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
 .brand h1{
   font-family:'Oswald',sans-serif;font-size:20px;letter-spacing:2px;
   font-weight:600;text-transform:uppercase;
-  background:linear-gradient(90deg,#fff,#ff8a94);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .brand span{font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
 .admin-zone{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -90,20 +136,21 @@ body::before{
   font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;
   padding:10px 18px;border-radius:10px;
   border:1px solid var(--border-2);
-  background:linear-gradient(180deg,#241010,#170808);
+  background:linear-gradient(180deg,#1c0808,#0d0303);
   color:var(--text);cursor:pointer;transition:.2s;
   display:inline-flex;align-items:center;gap:8px;letter-spacing:.3px;
   white-space:nowrap;
 }
-.btn:hover{border-color:var(--red);box-shadow:0 0 18px rgba(224,16,32,.35);transform:translateY(-1px)}
+.btn:hover{border-color:var(--red);box-shadow:0 0 18px rgba(224,16,32,.3);transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
 .btn-primary{
   background:linear-gradient(180deg,#e81227,#9b0410);
   border-color:#ff2d3f;
   box-shadow:0 6px 22px rgba(224,16,32,.35), inset 0 1px 0 rgba(255,255,255,.15);
+  color: #fff;
 }
 .btn-primary:hover{box-shadow:0 8px 30px rgba(255,45,63,.55), inset 0 1px 0 rgba(255,255,255,.2)}
-.btn-danger{background:linear-gradient(180deg,#3a0a0a,#220505);color:#ff9a9a;border-color:#5c1414}
+.btn-danger{background:linear-gradient(180deg,#2a0606,#140202);color:#ff9a9a;border-color:#451515}
 .btn-danger:hover{border-color:var(--red);color:#fff}
 
 /* --- СИНЯЯ КНОПКА DISCORD --- */
@@ -119,14 +166,6 @@ body::before{
   box-shadow: 0 8px 30px rgba(88, 101, 242, 0.55), inset 0 1px 0 rgba(255,255,255,.2);
 }
 
-.admin-badge{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:7px 13px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:1.2px;
-  background:rgba(224,16,32,.12);border:1px solid rgba(224,16,32,.4);color:#ff9aa4;
-}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--red-2);box-shadow:0 0 8px var(--red-2);animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
 /* ---------- TABS ---------- */
 .tabs{
   display:flex;gap:8px;flex-wrap:wrap;
@@ -137,14 +176,14 @@ body::before{
   font-family:'Oswald',sans-serif;letter-spacing:1.2px;text-transform:uppercase;
   font-size:13.5px;font-weight:500;
   padding:12px 20px;border-radius:12px 12px 0 0;
-  background:linear-gradient(180deg,rgba(30,12,12,.65),rgba(15,5,5,.45));
+  background:linear-gradient(180deg,rgba(20,8,8,.7),rgba(10,3,3,.5));
   border:1px solid var(--border);border-bottom:none;
   color:var(--muted);cursor:pointer;transition:.2s;position:relative;
 }
 .tab:hover{color:#ffc3c8}
 .tab.active{
   color:#fff;
-  background:linear-gradient(180deg,rgba(60,10,14,.92),rgba(30,5,7,.75));
+  background:linear-gradient(180deg,rgba(45,8,12,.95),rgba(20,3,5,.85));
   border-color:var(--border-2);
 }
 .tab.active::after{
@@ -160,11 +199,11 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 .panel{
-  background:linear-gradient(180deg,rgba(26,10,10,.78),rgba(12,4,4,.62));
+  background:linear-gradient(180deg,rgba(18,6,6,.85),rgba(8,2,2,.75));
   border:1px solid var(--border);border-top:none;
   border-radius:0 16px 16px 16px;
   padding:22px;
-  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  box-shadow:0 20px 60px rgba(0,0,0,.7);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
 }
 
@@ -176,18 +215,18 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 /* ---------- INPUTS ---------- */
 .input,textarea.input{
   width:100%;padding:12px 16px;
-  background:#120606;border:1px solid var(--border);border-radius:10px;
+  background:#0a0303;border:1px solid var(--border);border-radius:10px;
   color:var(--text);font-family:inherit;font-size:14px;
   transition:.2s;outline:none;resize:vertical;
 }
-.input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(224,16,32,.15),0 0 20px rgba(224,16,32,.15);background:#170808}
-.input::placeholder{color:#6b5252}
+.input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(224,16,32,.1),0 0 20px rgba(224,16,32,.1);background:#0d0303}
+.input::placeholder{color:#5c4545}
 
 /* ---------- GRID / CARDS ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .card{
   position:relative;
-  background:linear-gradient(165deg,#1e0c0c,#100505);
+  background:linear-gradient(165deg,#150707,#0a0303);
   border:1px solid var(--border);border-radius:16px;
   padding:24px 14px 18px;text-align:center;cursor:pointer;
   transition:transform .22s,border-color .22s,box-shadow .22s;
@@ -196,39 +235,39 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .card::before{
   content:"";position:absolute;inset:0 0 auto 0;height:2px;
   background:linear-gradient(90deg,transparent,var(--red),transparent);
-  opacity:.45;transition:.25s;
+  opacity:.3;transition:.25s;
 }
 .card:hover{transform:translateY(-5px);border-color:var(--border-2);
-  box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 28px rgba(224,16,32,.22)}
+  box-shadow:0 16px 40px rgba(0,0,0,.7),0 0 28px rgba(224,16,32,.15)}
 .card:hover::before{opacity:1}
 
 .card .ava{
   width:86px;height:86px;margin:0 auto 14px;border-radius:50%;
-  border:2px solid var(--border-2);padding:3px;background:#0d0404;
-  transition:.25s;box-shadow:0 0 0 4px rgba(224,16,32,.06);
+  border:2px solid var(--border-2);padding:3px;background:#050101;
+  transition:.25s;box-shadow:0 0 0 4px rgba(224,16,32,.04);
 }
-.card:hover .ava{border-color:var(--red);box-shadow:0 0 24px rgba(224,16,32,.45)}
+.card:hover .ava{border-color:var(--red);box-shadow:0 0 24px rgba(224,16,32,.35)}
 .card .ava img,.card .ava .initials{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .initials{
   display:grid;place-items:center;font-family:'Oswald',sans-serif;
   font-size:30px;font-weight:600;color:#ff8b95;
-  background:radial-gradient(circle at 50% 30%,#34100f,#150505);
+  background:radial-gradient(circle at 50% 30%,#2a0a0a,#0a0202);
 }
 .card .nick{
   font-family:'Oswald',sans-serif;font-size:16.5px;letter-spacing:.8px;
-  text-transform:uppercase;margin-bottom:9px;color:#fff;
+  text-transform:uppercase;margin-bottom:9px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .card .prof{
   font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#ff9aa4;
-  background:rgba(224,16,32,.12);border:1px solid rgba(224,16,32,.3);
+  background:rgba(224,16,32,.1);border:1px solid rgba(224,16,32,.2);
   padding:4px 10px;border-radius:999px;display:inline-block;
   max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 
 /* ---------- EMPTY ---------- */
 .empty{text-align:center;padding:70px 20px;color:var(--muted)}
-.empty .ico{font-size:54px;opacity:.55;margin-bottom:14px;filter:drop-shadow(0 0 20px rgba(224,16,32,.5))}
+.empty .ico{font-size:54px;opacity:.55;margin-bottom:14px;filter:drop-shadow(0 0 20px rgba(224,16,32,.3))}
 .empty h3{
   font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:1.6px;
   text-transform:uppercase;color:#c9a6a6;margin-bottom:8px;font-size:16px;
@@ -239,19 +278,20 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .modal{
   position:fixed;inset:0;z-index:100;display:none;
   align-items:center;justify-content:center;padding:24px;
-  background:rgba(5,0,0,.74);
+  background:rgba(2,0,0,.85);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 .modal.open{display:flex;animation:fadeIn .2s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-/* УВЕЛИЧИЛИ ОКНО ПРОСМОТРА ДЕЛА */
 .modal-box{
   width:100%;max-width:750px;max-height:90vh;overflow-y:auto;
-  background:linear-gradient(180deg,#1c0909,#0e0404);
+  background:linear-gradient(180deg,#140606,#080202);
   border:1px solid var(--border-2);border-radius:18px;position:relative;
-  box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 60px rgba(224,16,32,.15);
+  box-shadow:0 30px 90px rgba(0,0,0,.9),0 0 60px rgba(224,16,32,.1);
   animation:pop .25s cubic-bezier(.2,.9,.3,1.2);
+  display: flex;
+  flex-direction: column;
 }
 .modal-box.small{max-width:420px}
 @keyframes pop{from{transform:scale(.95) translateY(10px);opacity:0}to{transform:none;opacity:1}}
@@ -261,20 +301,20 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 }
 .modal-head{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:20px 22px 14px;border-bottom:1px solid rgba(255,255,255,.04);
+  padding:20px 22px 14px;border-bottom:1px solid rgba(255,255,255,.03);
 }
 .modal-head h3{
   font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:1.6px;
-  text-transform:uppercase;color:#fff;
+  text-transform:uppercase;
 }
-.modal-body{padding:20px 22px}
+.modal-body{padding:20px 22px; overflow-y: auto;}
 .modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px 20px}
 .x{
   width:34px;height:34px;border-radius:9px;border:1px solid var(--border);
-  background:#1a0a0a;color:#c98f8f;cursor:pointer;font-size:14px;
+  background:#0f0404;color:#c98f8f;cursor:pointer;font-size:14px;
   transition:.2s;display:grid;place-items:center;flex:0 0 auto;
 }
-.x:hover{border-color:var(--red);color:#fff;box-shadow:0 0 16px rgba(224,16,32,.4)}
+.x:hover{border-color:var(--red);color:#fff;box-shadow:0 0 16px rgba(224,16,32,.3)}
 .x.floating{position:absolute;top:14px;right:14px;z-index:5}
 
 /* ---------- FORMS ---------- */
@@ -291,16 +331,16 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .ava-preview{
   width:80px;height:80px;flex:0 0 auto;border-radius:50%;overflow:hidden;
   border:2px solid var(--border-2);display:grid;place-items:center;
-  font-size:10px;color:var(--muted);background:#0d0404;text-align:center;
+  font-size:10px;color:var(--muted);background:#050101;text-align:center;
 }
 .ava-preview img{width:100%;height:100%;object-fit:cover}
 
 .upload{
   display:block;border:1.5px dashed var(--border-2);border-radius:12px;
   padding:16px;text-align:center;cursor:pointer;transition:.2s;
-  color:var(--muted);font-size:13px;background:rgba(224,16,32,.02);
+  color:var(--muted);font-size:13px;background:rgba(224,16,32,.01);
 }
-.upload:hover{border-color:var(--red);color:#ffb3ba;background:rgba(224,16,32,.07)}
+.upload:hover{border-color:var(--red);color:#ffb3ba;background:rgba(224,16,32,.05)}
 
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:10px}
 .thumb{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
@@ -313,41 +353,42 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .thumb button:hover{background:#ff2d3f;transform:scale(1.1)}
 
 /* ---------- DOSSIER ---------- */
-.dossier-head{display:flex;gap:24px;align-items:flex-start;padding:30px 30px 10px}
+.dossier-head{display:flex;gap:24px;align-items:center;padding:30px 30px 20px}
 .dossier-head .ava{
   width:100px;height:100px;flex:0 0 auto;border-radius:50%;
-  border:2px solid var(--border-2);padding:4px;background:#0d0404;
-  box-shadow:0 0 35px rgba(224,16,32,.3);
+  border:2px solid var(--border-2);padding:4px;background:#050101;
+  box-shadow:0 0 35px rgba(224,16,32,.2);
 }
 .dossier-head .ava img,.dossier-head .ava .initials{
   width:100%;height:100%;border-radius:50%;object-fit:cover;
 }
-.dossier-info { flex: 1; }
+.dossier-info { flex: 1; min-width: 0; }
 .dossier-nick{
   font-family:'Oswald',sans-serif;font-size:28px;letter-spacing:1px;
-  text-transform:uppercase;color:#fff;line-height:1.15;
-  text-shadow:0 0 24px rgba(224,16,32,.5);word-break:break-word; margin-bottom: 8px;
+  text-transform:uppercase;line-height:1.15;
+  word-break:break-word; margin-bottom: 8px;
 }
-.dossier-prof{
-  display:inline-block;font-size:12px;letter-spacing:1px;
-  text-transform:uppercase;color:#ff9aa4;background:rgba(224,16,32,.15);
-  border:1px solid rgba(224,16,32,.4);padding:6px 14px;border-radius:999px;
-  margin-bottom: 12px;
+.dossier-prof-badge {
+  display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: #fff; background: rgba(224,16,32,.2);
+  border: 1px solid rgba(224,16,32,.6); padding: 8px 18px; border-radius: 8px;
+  margin-bottom: 14px; box-shadow: 0 0 20px rgba(224,16,32,.3);
+  text-shadow: 0 0 10px rgba(255,255,255,0.4);
 }
 .author-tag{
-  font-size:13px;color:var(--muted); margin-bottom: 20px;
+  font-size:13px;color:var(--muted); margin-bottom: 10px;
 }
 .author-tag b{color:#fff;}
 
 .section{padding:0 30px 24px}
 .section h4{
   font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2.5px;
-  text-transform:uppercase;color:#ff7d88;margin-bottom:12px;
+  text-transform:uppercase;margin-bottom:12px;
   display:flex;align-items:center;gap:10px;
 }
 .section h4::after{
   content:"";flex:1;height:1px;
-  background:linear-gradient(90deg,rgba(224,16,32,.45),transparent);
+  background:linear-gradient(90deg,rgba(224,16,32,.3),transparent);
 }
 .section p{font-size:15px;line-height:1.7;color:#d9c7c7;white-space:pre-wrap;word-break:break-word}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
@@ -355,13 +396,45 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;
   border:1px solid var(--border);cursor:zoom-in;transition:.2s;
 }
-.gallery img:hover{border-color:var(--red);box-shadow:0 0 25px rgba(224,16,32,.4);transform:scale(1.03)}
-.dossier-actions{display:flex;gap:12px;padding:10px 30px 30px;flex-wrap:wrap}
+.gallery img:hover{border-color:var(--red);box-shadow:0 0 25px rgba(224,16,32,.3);transform:scale(1.03)}
+.dossier-actions{display:flex;gap:12px;padding:10px 30px 30px;flex-wrap:wrap; border-bottom: 1px solid var(--border);}
+
+/* ---------- COMMENTS ---------- */
+.comments-section {
+  background: #0a0303;
+  padding: 20px 30px 30px;
+  border-radius: 0 0 18px 18px;
+}
+.comment {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.comment:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0;}
+.comment-ava {
+  width: 36px; height: 36px; border-radius: 50%; background: #1a0808; flex: 0 0 auto;
+  overflow: hidden; border: 1px solid var(--border-2); display: grid; place-items: center;
+  font-size: 14px; font-weight: bold; color: #ff8b95;
+}
+.comment-ava img { width: 100%; height: 100%; object-fit: cover; }
+.comment-content { flex: 1; }
+.comment-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.comment-author { font-weight: 600; font-size: 13px; color: #fff; }
+.comment-date { font-size: 11px; color: var(--muted); }
+.comment-text { font-size: 14px; color: #d9c7c7; line-height: 1.5; word-break: break-word;}
+.comment-del { background: none; border: none; color: var(--red); font-size: 12px; cursor: pointer; opacity: 0.7; }
+.comment-del:hover { opacity: 1; }
+
+.comment-input-box { display: flex; gap: 10px; margin-top: 20px; }
+.comment-input-box input { flex: 1; }
+.comment-input-box button { flex: 0 0 auto; }
 
 /* ---------- SETTINGS ---------- */
 .set-title{
   font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2px;
-  text-transform:uppercase;color:#ff7d88;margin:26px 0 12px;
+  text-transform:uppercase;margin:26px 0 12px;
 }
 .set-title:first-child{margin-top:0}
 .set-row{display:flex;gap:10px;flex-wrap:wrap}
@@ -371,10 +444,10 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 /* ---------- TOAST ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
-  background:linear-gradient(180deg,#26090b,#150404);
+  background:linear-gradient(180deg,#1c0608,#0d0202);
   border:1px solid var(--border-2);border-left:3px solid var(--red-2);
   color:#ffd8dc;padding:13px 22px;border-radius:12px;font-size:13.5px;font-weight:500;
-  box-shadow:0 16px 50px rgba(0,0,0,.7),0 0 30px rgba(224,16,32,.25);
+  box-shadow:0 16px 50px rgba(0,0,0,.8),0 0 30px rgba(224,16,32,.15);
   z-index:300;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -382,16 +455,18 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 /* ---------- LIGHTBOX ---------- */
 #lightbox{
   position:fixed;inset:0;z-index:200;display:none;place-items:center;
-  background:rgba(3,0,0,.93);backdrop-filter:blur(6px);padding:30px;cursor:zoom-out;
+  background:rgba(0,0,0,.95);backdrop-filter:blur(6px);padding:30px;cursor:zoom-out;
 }
 #lightbox.open{display:grid}
 #lightbox img{
   max-width:100%;max-height:100%;border-radius:10px;
-  box-shadow:0 0 80px rgba(224,16,32,.35);animation:pop .25s ease;
+  box-shadow:0 0 80px rgba(224,16,32,.25);animation:pop .25s ease;
 }
 
 @media (max-width:640px){
-  .topbar{padding:12px 16px}
+  .topbar{padding:12px 16px; flex-direction: column; align-items: stretch;}
+  .brand { justify-content: center; }
+  .admin-zone { justify-content: center; }
   .tabs{padding:16px 16px 0}
   .panel{padding:14px;border-radius:0 12px 12px 12px}
   main{padding:0 16px}
@@ -401,14 +476,16 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   .dossier-head{flex-direction:column;text-align:center;gap:16px;padding:24px 20px 10px}
   .dossier-info { text-align: center; }
   .dossier-nick{font-size:22px}
-  .dossier-prof{margin: 0 auto 12px auto; display: inline-block;}
+  .dossier-prof-badge{margin: 0 auto 12px auto; display: inline-block;}
   .section { padding: 0 20px 20px; }
   .dossier-actions { padding: 10px 20px 20px; justify-content: center;}
   .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .comments-section { padding: 20px; }
 }
 </style>
 </head>
 <body>
+<div class="bg-grid"></div>
 
 <header class="topbar">
   <div class="brand">
@@ -416,7 +493,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       <img src="logo.png" alt="Лого" onerror="this.style.display='none'; this.parentElement.innerHTML='☠'">
     </div>
     <div class="brand-text">
-      <h1>Личные дела</h1>
+      <h1 class="glow-text">Личные дела</h1>
       <span>Обычный Дарк РП 3</span>
     </div>
   </div>
@@ -424,8 +501,8 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 </header>
 
 <nav class="tabs">
-  <button class="tab active" data-tab="files">Личные дела игроков</button>
-  <button class="tab" data-tab="settings">Настройки</button>
+  <button class="tab active glow-text" data-tab="files">Личные дела игроков</button>
+  <button class="tab glow-text" data-tab="settings">Настройки</button>
 </nav>
 
 <main>
@@ -468,38 +545,83 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 
 <!-- ================= MODALS ================= -->
 
-<!-- Окно входа -->
-<div class="modal" id="loginModal">
+<!-- Окно входа/регистрации -->
+<div class="modal" id="authModal">
   <div class="modal-box small">
     <div class="modal-head">
-      <h3>Вход для админа</h3>
+      <h3 class="glow-text" id="authTitle">Вход</h3>
       <button class="x" data-close>✕</button>
     </div>
     <div class="modal-body">
-      <label class="form-label">Пароль</label>
-      <input class="input" type="password" id="passInput" placeholder="Введите пароль" autocomplete="off">
-    </div>
-    <div class="modal-foot">
-      <button class="btn" data-close>Отмена</button>
-      <button class="btn btn-primary" id="btnDoLogin">Войти</button>
+      <div id="loginSection">
+        <div class="form-row">
+          <label class="form-label">Логин (Ник)</label>
+          <input class="input" type="text" id="loginUser" placeholder="Введите логин">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Пароль</label>
+          <input class="input" type="password" id="loginPass" placeholder="••••••••">
+        </div>
+        <div class="modal-foot" style="padding:10px 0 0 0;">
+          <button class="btn btn-primary" id="btnDoLogin" style="width:100%; justify-content:center;">Войти</button>
+        </div>
+        <p class="hint" style="text-align:center; margin-top:16px;">
+          Нет аккаунта? <a href="#" id="switchToRegister" style="color:var(--red-2); text-decoration:none; font-weight:bold;">Зарегистрироваться</a>
+        </p>
+      </div>
+
+      <div id="registerSection" style="display:none;">
+        <div class="form-row">
+          <label class="form-label">Ник игрока (Логин)</label>
+          <input class="input" type="text" id="regNick" placeholder="Ваш ник">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Пароль (мин. 6 символов)</label>
+          <input class="input" type="password" id="regPass" placeholder="••••••••">
+        </div>
+        <div class="modal-foot" style="padding:10px 0 0 0;">
+          <button class="btn btn-primary" id="btnDoRegister" style="width:100%; justify-content:center;">Создать аккаунт</button>
+        </div>
+        <p class="hint" style="text-align:center; margin-top:16px;">
+          Уже есть аккаунт? <a href="#" id="switchToLogin" style="color:var(--red-2); text-decoration:none; font-weight:bold;">Войти</a>
+        </p>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- Окно ввода своего Discord -->
-<div class="modal" id="authorModal">
+<!-- Окно профиля -->
+<div class="modal" id="profileModal">
   <div class="modal-box small">
     <div class="modal-head">
-      <h3>Ваш Discord</h3>
+      <h3 class="glow-text">Мой профиль</h3>
       <button class="x" data-close>✕</button>
     </div>
     <div class="modal-body">
-      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">Укажите ваш Discord. Это нужно, чтобы вы могли редактировать и удалять свои дела.</p>
-      <input class="input" id="authorInput" placeholder="Например: rogeofff">
+      <div class="form-row">
+        <label class="form-label">Ваш Ник</label>
+        <input class="input" id="profNick" placeholder="Ваш ник">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Аватарка</label>
+        <div class="avatar-edit">
+          <div class="ava-preview" id="profAvaPreview"></div>
+          <label class="upload" style="flex:1">
+            📷 Сменить фото
+            <input type="file" accept="image/*" id="profAvatar" hidden>
+          </label>
+        </div>
+      </div>
+      <div class="form-row" style="margin-top: 20px;">
+        <label class="form-label">Ваш Логин (для входа)</label>
+        <div style="padding:10px 16px; background:#150505; border-radius:10px; border:1px solid var(--border); font-size:14px; color:var(--muted);" id="profLoginDisplay">
+          Загрузка...
+        </div>
+      </div>
     </div>
     <div class="modal-foot">
       <button class="btn" data-close>Отмена</button>
-      <button class="btn btn-primary" id="btnSaveAuthor">Продолжить</button>
+      <button class="btn btn-primary" id="btnSaveProfile">Сохранить</button>
     </div>
   </div>
 </div>
@@ -508,7 +630,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 <div class="modal" id="editorModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="editorTitle">Новое личное дело</h3>
+      <h3 id="editorTitle" class="glow-text">Новое личное дело</h3>
       <button class="x" data-close>✕</button>
     </div>
     <div class="modal-body">
@@ -566,7 +688,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 <div class="modal" id="confirmModal">
   <div class="modal-box small">
     <div class="modal-head">
-      <h3>Подтверждение</h3>
+      <h3 class="glow-text">Подтверждение</h3>
       <button class="x" data-close>✕</button>
     </div>
     <div class="modal-body">
@@ -593,18 +715,19 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
     measurementId: "G-X50MSZPKXN"
   };
 
-  let db, filesCollection;
+  let db, filesCollection, usersCollection;
   let useLocalStorage = false;
 
   try {
     const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js");
-    const { getFirestore, collection, onSnapshot, addDoc, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } = await import("https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js");
+    const { getFirestore, collection, onSnapshot, addDoc, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy, getDoc, setDoc, getDocs, where } = await import("https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js");
     
     const app = initializeApp(firebaseConfig);
     db = getFirestore(app);
     filesCollection = collection(db, "dossiers");
+    usersCollection = collection(db, "users");
     
-    window.fb = { onSnapshot, addDoc, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy, db, filesCollection };
+    window.fb = { onSnapshot, addDoc, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy, getDoc, setDoc, getDocs, where, db, filesCollection, usersCollection };
   } catch (e) {
     console.warn("Ошибка Firebase. Переход в локальный режим.", e);
     useLocalStorage = true;
@@ -615,19 +738,28 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   const $$ = s => [...document.querySelectorAll(s)];
 
   let players = JSON.parse(localStorage.getItem('drp3_files') || '[]');
-  let isAdmin = sessionStorage.getItem('drp3_admin') === '1';
-  let myDiscord = localStorage.getItem('drp3_discord') || '';
+  let currentUser = null; // { uid, nick, login, avatar, isAdmin }
+  let userProfile = null; // { nick, avatar }
+  let isAdmin = false; 
   
   let editingId = null;
   let currentAvatarBase64 = null;
   let currentPhotosBase64 = [];
   let currentDossier = null;
   let confirmCb = null;
-  let pendingActionCb = null;
+  let profAvatarBase64 = null;
 
   // Сжатие картинок
   function compressImage(file, maxSize = 800, quality = 0.7, square = false){
     return new Promise((resolve, reject) => {
+      if (file.type === 'image/gif') {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+        return;
+      }
+
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -663,12 +795,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function initials(nick){ return ((nick || '?').replace(/[^a-zA-Zа-яА-Я0-9]/g,'').slice(0,2) || '?').toUpperCase(); }
   
-  function formatDate(ts) {
-    if(!ts) return '';
-    const d = ts.toDate ? ts.toDate() : new Date(ts);
-    return d.toLocaleDateString('ru-RU', {day: '2-digit', month: '2-digit', year: 'numeric'});
-  }
-
   // Модалки
   function openModal(sel){ $(sel).classList.add('open'); }
   function closeModal(sel){ $(sel).classList.remove('open'); }
@@ -707,7 +833,196 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
     });
   });
 
-  // Рендер сетки
+  // ==== АВТОРИЗАЦИЯ ====
+  $('#switchToRegister').onclick = (e) => { e.preventDefault(); $('#loginSection').style.display = 'none'; $('#registerSection').style.display = 'block'; $('#authTitle').textContent = 'Регистрация'; };
+  $('#switchToLogin').onclick = (e) => { e.preventDefault(); $('#registerSection').style.display = 'none'; $('#loginSection').style.display = 'block'; $('#authTitle').textContent = 'Вход'; };
+
+  // Вход
+  $('#btnDoLogin').onclick = async () => {
+    const user = $('#loginUser').value.trim();
+    const pass = $('#loginPass').value.trim();
+    if (!user || !pass) return toast('Заполните все поля');
+
+    // АДМИНЫ
+    if ((user === 'Майкал Джиксон' || user === 'Patrick Jane') && 
+        ((user === 'Майкал Джиксон' && pass === '1234') || (user === 'Patrick Jane' && pass === '210583'))) {
+      
+      isAdmin = true;
+      
+      const adminKey = 'drp3_admin_' + user.replace(/\s/g, '');
+      let savedProfile = localStorage.getItem(adminKey);
+      if (savedProfile) {
+        userProfile = JSON.parse(savedProfile);
+      } else {
+        userProfile = { nick: user, avatar: null, login: user };
+      }
+      
+      currentUser = { uid: 'admin', nick: userProfile.nick, login: user, isAdmin: true };
+      
+      closeModal('#authModal');
+      updateUI();
+      renderCards();
+      toast(`Вы вошли как АДМИН (${user})`);
+      return;
+    }
+
+    // ОБЫЧНЫЕ ЮЗЕРЫ (Firestore)
+    if (useLocalStorage) return toast('База данных не подключена');
+    
+    try {
+      const q = window.fb.query(window.fb.usersCollection, window.fb.where("login", "==", user));
+      const querySnapshot = await window.fb.getDocs(q);
+      
+      if (querySnapshot.empty) return toast('Пользователь не найден');
+      
+      const userDoc = querySnapshot.docs[0];
+      const userData = userDoc.data();
+      
+      if (userData.password !== pass) return toast('Неверный пароль');
+      
+      currentUser = { uid: userDoc.id, nick: userData.nick, login: userData.login, isAdmin: false };
+      userProfile = { nick: userData.nick, avatar: userData.avatar };
+      
+      toast('Вы вошли!');
+      closeModal('#authModal');
+      updateUI();
+      renderCards();
+    } catch (error) {
+      toast('Ошибка входа.');
+    }
+  };
+
+  // Регистрация
+  $('#btnDoRegister').onclick = async () => {
+    const nick = $('#regNick').value.trim();
+    const pass = $('#regPass').value.trim();
+    
+    if (!nick || !pass) return toast('Заполните все поля');
+    if (pass.length < 6) return toast('Пароль должен быть не менее 6 символов');
+    
+    if (useLocalStorage) return toast('База данных не подключена');
+
+    try {
+      const q = window.fb.query(window.fb.usersCollection, window.fb.where("login", "==", nick));
+      const querySnapshot = await window.fb.getDocs(q);
+      
+      if (!querySnapshot.empty) return toast('Этот ник уже занят');
+
+      await window.fb.addDoc(window.fb.usersCollection, {
+        login: nick,
+        nick: nick,
+        password: pass,
+        avatar: null,
+        created: window.fb.serverTimestamp()
+      });
+      
+      toast('Аккаунт создан! Войдите.');
+      
+      $('#registerSection').style.display = 'none';
+      $('#loginSection').style.display = 'block';
+      $('#authTitle').textContent = 'Вход';
+      $('#loginUser').value = nick;
+      $('#loginPass').value = pass;
+      
+    } catch (error) {
+      toast('Ошибка регистрации: ' + error.message);
+    }
+  };
+
+  // ==== ПРОФИЛЬ ====
+  $('#profAvatar').onchange = async (e) => {
+    if(e.target.files[0]) {
+      profAvatarBase64 = await compressImage(e.target.files[0], 300, 0.8, true);
+      $('#profAvaPreview').innerHTML = `<img src="${profAvatarBase64}">`;
+    }
+  };
+
+  $('#btnSaveProfile').onclick = async () => {
+    const newNick = $('#profNick').value.trim();
+    if (!newNick) return toast('Введите ник');
+    
+    if (useLocalStorage || !currentUser) return;
+
+    try {
+      if (currentUser.isAdmin) {
+        const adminKey = 'drp3_admin_' + currentUser.login.replace(/\s/g, '');
+        const newProfile = { nick: newNick, avatar: profAvatarBase64, login: currentUser.login };
+        localStorage.setItem(adminKey, JSON.stringify(newProfile));
+        
+        userProfile.nick = newNick;
+        userProfile.avatar = profAvatarBase64;
+        currentUser.nick = newNick;
+      } else {
+        await window.fb.updateDoc(window.fb.doc(window.fb.db, "users", currentUser.uid), {
+          nick: newNick,
+          avatar: profAvatarBase64
+        });
+        userProfile.nick = newNick;
+        userProfile.avatar = profAvatarBase64;
+        currentUser.nick = newNick;
+      }
+      
+      toast('Профиль обновлен');
+      closeModal('#profileModal');
+      updateUI();
+      renderCards();
+    } catch (error) {
+      toast('Ошибка сохранения профиля');
+    }
+  };
+
+  // ==== UI ====
+  function updateUI(){
+    const zone = $('#admin-zone');
+    zone.innerHTML = '';
+
+    if (userProfile) {
+      zone.innerHTML += `
+        <button class="btn" id="btnProfile">👤 ${esc(userProfile.nick)}</button>
+      `;
+    } 
+    
+    if (!currentUser) {
+      zone.innerHTML += `<button class="btn btn-primary" id="btnOpenAuth">Войти</button>`;
+      $('#btnOpenAuth').onclick = () => { 
+        $('#loginSection').style.display = 'block'; 
+        $('#registerSection').style.display = 'none'; 
+        $('#authTitle').textContent = 'Вход';
+        openModal('#authModal'); 
+      };
+      $('#btnCreate').style.display = 'none';
+    } else {
+      zone.innerHTML += `<button class="btn btn-danger" id="btnLogout" style="margin-left:8px;">Выйти</button>`;
+      $('#btnLogout').onclick = () => {
+        currentUser = null;
+        userProfile = null;
+        isAdmin = false;
+        updateUI();
+        renderCards();
+        toast('Вы вышли');
+      };
+      
+      if (currentUser.isAdmin) {
+        zone.innerHTML = `<span class="admin-badge" style="margin-right:10px"><span class="dot"></span>АДМИН</span>` + zone.innerHTML;
+        $('#btnCreate').style.display = 'inline-flex';
+      } else {
+        $('#btnCreate').style.display = 'none';
+      }
+    }
+
+    // Привязываем событие кнопки профиля ПОСЛЕ создания HTML
+    if ($('#btnProfile')) {
+      $('#btnProfile').onclick = () => {
+        $('#profNick').value = userProfile.nick;
+        $('#profLoginDisplay').textContent = currentUser.login;
+        profAvatarBase64 = userProfile.avatar;
+        $('#profAvaPreview').innerHTML = profAvatarBase64 ? `<img src="${profAvatarBase64}">` : `<span>нет</span>`;
+        openModal('#profileModal');
+      };
+    }
+  }
+
+  // ==== РЕНДЕР ====
   function renderCards(){
     const q = ($('#search').value || '').toLowerCase();
     const filtered = players.filter(p => 
@@ -723,7 +1038,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         <div class="ava">
           ${p.avatar ? `<img src="${p.avatar}" alt="">` : `<div class="initials">${initials(p.nick)}</div>`}
         </div>
-        <div class="nick">${esc(p.nick)}</div>
+        <div class="nick glow-text">${esc(p.nick)}</div>
         ${p.profession ? `<div class="prof">${esc(p.profession)}</div>` : ''}
       </div>
     `).join('');
@@ -737,7 +1052,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       empty.querySelector('h3').textContent = players.length ? 'Ничего не найдено' : 'Дел пока нет';
       empty.querySelector('p').textContent = players.length
         ? 'Попробуйте изменить запрос поиска.'
-        : (isAdmin ? 'Нажмите «＋ Создать личное дело», чтобы добавить первого игрока.'
+        : (currentUser ? 'Нажмите «＋ Создать личное дело», чтобы добавить первого игрока.'
                    : 'Войдите как админ и создайте первое личное дело игрока.');
     }
   }
@@ -745,67 +1060,21 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   // Инициализация данных
   if (useLocalStorage) {
     renderCards();
-    toast('Внимание: Firebase не настроен. Данные видны только вам.');
   } else {
     const { onSnapshot, query, orderBy, filesCollection } = window.fb;
     onSnapshot(query(filesCollection, orderBy("updated", "desc")), (snapshot) => {
       players = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       renderCards();
-    }, (error) => {
-      console.error("Ошибка Firebase:", error);
-      toast("Ошибка подключения к базе!");
     });
   }
 
-  // UI Админа
-  function updateUI(){
-    if (isAdmin) {
-      $('#admin-zone').innerHTML = `<button class="btn" id="btnLogout">Выйти</button>`;
-      $('#btnLogout').onclick = () => { isAdmin = false; sessionStorage.removeItem('drp3_admin'); updateUI(); renderCards(); };
-      $('#btnCreate').style.display = 'inline-flex';
-    } else {
-      $('#admin-zone').innerHTML = `<button class="btn" id="btnLogin">👤 Войти как админ</button>`;
-      $('#btnLogin').onclick = () => { $('#passInput').value = ''; openModal('#loginModal'); };
-      $('#btnCreate').style.display = 'none';
-    }
-    
-    // Discord в шапке
-    if(myDiscord) {
-      $('#admin-zone').innerHTML += `<button class="btn" onclick="localStorage.removeItem('drp3_discord'); location.reload();">@${myDiscord}</button>`;
-    }
-  }
-
-  $('#btnDoLogin').onclick = () => {
-    if ($('#passInput').value === '1234') {
-      isAdmin = true;
-      sessionStorage.setItem('drp3_admin', '1');
-      closeModal('#loginModal');
-      updateUI();
-      renderCards();
-      toast('Вы вошли как Админ');
-    } else {
-      toast('Неверный пароль');
-    }
-  };
-
-  // Процесс создания
-  $('#btnSaveAuthor').onclick = () => {
-    const val = $('#authorInput').value.trim();
-    if(!val) return toast('Введите ваш Discord');
-    myDiscord = val;
-    localStorage.setItem('drp3_discord', val);
-    closeModal('#authorModal');
-    updateUI();
-    if(pendingActionCb) pendingActionCb();
-  };
-
+  // Создание дела
   $('#btnCreate').onclick = () => {
-    if(!myDiscord) {
-      pendingActionCb = () => openEditor(null);
-      openModal('#authorModal');
-    } else {
-      openEditor(null);
+    if(!currentUser) {
+      toast('Войдите в аккаунт');
+      return;
     }
+    openEditor(null);
   };
 
   function openEditor(id){
@@ -847,7 +1116,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
     renderThumbs();
   };
 
-  // Обработка файлов
   $('#fAvatar').onchange = async e => {
     if(e.target.files[0]) {
       currentAvatarBase64 = await compressImage(e.target.files[0], 300, 0.8, true);
@@ -859,7 +1127,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
     renderThumbs();
   };
 
-  // Сохранение
   $('#btnSave').onclick = async () => {
     const nick = $('#fNick').value.trim();
     if (!nick) return toast('Укажите ник!');
@@ -871,7 +1138,8 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       description: $('#fDesc').value.trim(),
       avatar: currentAvatarBase64,
       photos: currentPhotosBase64,
-      author: myDiscord || 'Admin',
+      author: userProfile.nick,
+      authorId: currentUser.uid,
       updated: useLocalStorage ? Date.now() : window.fb.serverTimestamp()
     };
 
@@ -882,6 +1150,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       } else {
         data.id = Date.now().toString();
         data.created = Date.now();
+        data.comments = [];
         players.unshift(data);
       }
       localStorage.setItem('drp3_files', JSON.stringify(players));
@@ -895,21 +1164,21 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
           toast('Дело обновлено');
         } else {
           data.created = window.fb.serverTimestamp();
+          data.comments = [];
           await window.fb.addDoc(window.fb.filesCollection, data);
           toast('Дело создано');
         }
         closeModal('#editorModal');
       } catch (e) {
         console.error(e);
-        toast('Ошибка сохранения! (Проверьте правила Firebase)');
+        toast('Ошибка сохранения!');
       }
     }
   };
 
-  // Поиск
   $('#search').oninput = renderCards;
 
-  // Просмотр дела
+  // ==== ПРОСМОТР ДЕЛА И КОММЕНТАРИИ ====
   $('#grid').onclick = e => {
     const card = e.target.closest('.card');
     if (!card) return;
@@ -917,16 +1186,35 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
     if(!p) return;
     currentDossier = p;
 
-    const canEdit = isAdmin || (myDiscord && myDiscord.toLowerCase() === (p.author||'').toLowerCase());
+    const canEditDossier = currentUser && (currentUser.isAdmin || currentUser.uid === p.authorId);
 
     const photosHtml = (p.photos && p.photos.length) ? `
       <div class="section">
-        <h4>Фотографии</h4>
+        <h4 class="glow-text">Фотографии</h4>
         <div class="gallery">
           ${p.photos.map((s,i) => `<img src="${s}" data-photo="${i}">`).join('')}
         </div>
       </div>
     ` : '';
+
+    const comments = p.comments || [];
+    const commentsHtml = comments.map((c, i) => `
+      <div class="comment">
+        <div class="comment-ava">
+          ${c.authorAvatar ? `<img src="${c.authorAvatar}">` : initials(c.author)}
+        </div>
+        <div class="comment-content">
+          <div class="comment-head">
+            <span class="comment-author">${esc(c.author)}</span>
+            <div>
+              <span class="comment-date">${new Date(c.date).toLocaleString('ru-RU')}</span>
+              ${(currentUser && (currentUser.isAdmin || currentUser.uid === c.authorId)) ? `<button class="comment-del" data-cid="${i}">Удалить</button>` : ''}
+            </div>
+          </div>
+          <div class="comment-text">${esc(c.text)}</div>
+        </div>
+      </div>
+    `).join('');
 
     $('#dossierBody').innerHTML = `
       <div class="dossier-head">
@@ -934,30 +1222,48 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
           ${p.avatar ? `<img src="${p.avatar}">` : `<div class="initials">${initials(p.nick)}</div>`}
         </div>
         <div class="dossier-info">
-          <div class="dossier-nick">${esc(p.nick)}</div>
-          ${p.profession ? `<div class="dossier-prof">${esc(p.profession)}</div>` : ''}
+          <div class="dossier-nick glow-text">${esc(p.nick)}</div>
+          ${p.profession ? `<div class="dossier-prof-badge">${esc(p.profession)}</div>` : ''}
           <div class="author-tag">Автор дела: <b>${esc(p.author || 'Система')}</b></div>
         </div>
       </div>
       <div class="section">
-        <h4>Досье — чем известен</h4>
+        <h4 class="glow-text">Досье — чем известен</h4>
         <p>${p.known ? esc(p.known) : '—'}</p>
       </div>
       <div class="section">
-        <h4>Описание</h4>
+        <h4 class="glow-text">Описание</h4>
         <p>${p.description ? esc(p.description) : '—'}</p>
       </div>
       ${photosHtml}
-      ${canEdit ? `
+      
+      ${canEditDossier ? `
         <div class="dossier-actions">
           <button class="btn btn-primary" id="btnEditDossier" data-id="${p.id}">✎ Редактировать</button>
           <button class="btn btn-danger" id="btnDeleteDossier" data-id="${p.id}">🗑 Удалить</button>
         </div>
-      ` : ''}
+      ` : '<div style="height:20px"></div>'}
+
+      <div class="comments-section">
+        <h4 class="glow-text" style="margin-bottom:16px;">Комментарии (${comments.length})</h4>
+        <div id="commentsList">
+          ${comments.length ? commentsHtml : '<p style="color:#7a6262; font-size:13px;">Комментариев пока нет...</p>'}
+        </div>
+        
+        ${currentUser ? `
+          <div class="comment-input-box">
+            <input type="text" id="newCommentInput" class="input" placeholder="Написать комментарий...">
+            <button class="btn btn-primary" id="btnPostComment">Отправить</button>
+          </div>
+        ` : `
+          <p style="font-size:12px; color:var(--muted); margin-top:16px; text-align:center;">Войдите в аккаунт, чтобы оставлять комментарии.</p>
+        `}
+      </div>
     `;
+    
     openModal('#dossierModal');
 
-    if(canEdit) {
+    if(canEditDossier) {
       $('#btnEditDossier').onclick = () => { closeModal('#dossierModal'); openEditor(p.id); };
       $('#btnDeleteDossier').onclick = () => {
         askConfirm('Удалить это дело?', async () => {
@@ -973,9 +1279,62 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         });
       };
     }
+
+    $$('.comment-del').forEach(btn => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.cid);
+        askConfirm('Удалить этот комментарий?', async () => {
+          const newComments = [...(p.comments || [])];
+          newComments.splice(idx, 1);
+          
+          if (useLocalStorage) {
+            p.comments = newComments;
+            localStorage.setItem('drp3_files', JSON.stringify(players));
+            openDossier(p.id);
+          } else {
+            await window.fb.updateDoc(window.fb.doc(window.fb.db, "dossiers", p.id), { comments: newComments });
+            p.comments = newComments; 
+            openDossier(p.id);
+          }
+          toast('Комментарий удален');
+        });
+      };
+    });
+
+    if (currentUser && $('#btnPostComment')) {
+      $('#btnPostComment').onclick = async () => {
+        const text = $('#newCommentInput').value.trim();
+        if (!text) return;
+        
+        const newComment = {
+          author: userProfile.nick,
+          authorAvatar: userProfile.avatar,
+          authorId: currentUser.uid,
+          text: text,
+          date: Date.now()
+        };
+        
+        const newComments = [...(p.comments || []), newComment];
+        
+        if (useLocalStorage) {
+          p.comments = newComments;
+          localStorage.setItem('drp3_files', JSON.stringify(players));
+          openDossier(p.id);
+        } else {
+          try {
+            await window.fb.updateDoc(window.fb.doc(window.fb.db, "dossiers", p.id), { comments: newComments });
+            p.comments = newComments;
+            openDossier(p.id);
+            toast('Комментарий добавлен');
+          } catch (err) {
+            console.error(err);
+            toast('Ошибка при отправке');
+          }
+        }
+      };
+    }
   };
 
-  // Лайтбокс
   $('#dossierBody').onclick = e => {
     if(e.target.dataset.photo !== undefined && currentDossier) {
       $('#lightboxImg').src = currentDossier.photos[e.target.dataset.photo];
@@ -984,30 +1343,28 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   };
   $('#lightbox').onclick = () => $('#lightbox').classList.remove('open');
 
-  // Настройки (Рендер)
+  // Настройки
   function renderSettings(){
     const box = $('#settingsBox');
-    if (!isAdmin){
+    if (!currentUser || !currentUser.isAdmin){
       box.innerHTML = `
         <div class="empty" style="padding:50px 20px">
           <div class="ico">🔒</div>
-          <h3>Только для админа</h3>
+          <h3 class="glow-text">Только для админа</h3>
           <p>Войдите как админ, чтобы менять пароль и управлять базой дел.</p>
-          <button class="btn btn-primary" id="btnLogin2" style="margin-top:18px">Войти как админ</button>
+          <button class="btn btn-primary" id="btnLogin2" style="margin-top:18px">Войти</button>
         </div>`;
-      $('#btnLogin2').onclick = () => { $('#passInput').value = ''; openModal('#loginModal'); };
+      $('#btnLogin2').onclick = () => { 
+        $('#loginSection').style.display = 'block'; 
+        $('#registerSection').style.display = 'none'; 
+        $('#authTitle').textContent = 'Вход';
+        openModal('#authModal'); 
+      };
       return;
     }
 
     box.innerHTML = `
-      <h3 class="set-title">Смена пароля администратора</h3>
-      <div class="set-row">
-        <input class="input" type="password" id="newPass" placeholder="Новый пароль" autocomplete="off">
-        <button class="btn btn-primary" id="btnSavePass">Сохранить пароль</button>
-      </div>
-      <p class="hint">Пароль по умолчанию: <b>1234</b></p>
-
-      <h3 class="set-title">Резервная копия базы дел</h3>
+      <h3 class="set-title glow-text">Резервная копия базы дел</h3>
       <div class="set-row">
         <button class="btn" id="btnExport">⬇ Скачать JSON</button>
         <label class="btn" style="cursor:pointer">
@@ -1022,14 +1379,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         <button class="btn btn-danger" id="btnWipe">Удалить все дела</button>
       </div>
     `;
-
-    $('#btnSavePass').onclick = () => {
-      const v = $('#newPass').value.trim();
-      if (v.length < 4){ toast('Пароль должен быть не короче 4 символов'); return; }
-      localStorage.setItem('drp3_pass', v);
-      $('#newPass').value = '';
-      toast('🔑 Пароль изменён');
-    };
 
     $('#btnExport').onclick = () => {
       const blob = new Blob([JSON.stringify(players, null, 2)], { type: 'application/json' });
@@ -1075,7 +1424,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
     };
   }
 
-  // Инициализация при загрузке
+  // Инициализация
   updateUI();
   renderSettings();
 </script>
