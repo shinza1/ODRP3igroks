@@ -11,13 +11,11 @@
 *{margin:0;padding:0;box-sizing:border-box}
 
 :root{
-  /* Основные цвета (будут меняться через JS) */
   --theme-color: #e01020;
   --theme-color-dark: #8a0510;
   --theme-color-light: #ff2d3f;
   --theme-rgb: 224, 16, 32;
   
-  /* Цвета текста и панелей (по умолчанию темные) */
   --bg: #030101;
   --panel: #120505;
   --panel-2: #1a0808;
@@ -40,7 +38,6 @@ body{
   transition: background 0.3s;
 }
 
-/* --- ФОН (АНИМИРОВАННЫЙ ОГОНЬ ИЛИ СВОЯ КАРТИНКА) --- */
 #custom-bg {
   position: fixed; inset: 0; z-index: -3; pointer-events: none;
   background-size: cover; background-position: center; background-repeat: no-repeat;
@@ -102,7 +99,6 @@ body.has-custom-bg::after { opacity: 0; }
   mask-image:radial-gradient(circle at 50% 25%, #000 0%, transparent 72%);
 }
 
-/* ---------- ПЕРЕЛИВАЮЩИЙСЯ ТЕКСТ ---------- */
 .glow-text {
   background: linear-gradient(90deg, var(--theme-color), var(--theme-color-light), var(--theme-color), var(--theme-color-light));
   background-size: 300% 100%;
@@ -117,13 +113,11 @@ body.has-custom-bg::after { opacity: 0; }
   100% { background-position: -100% 0; }
 }
 
-/* ---------- SCROLLBAR ---------- */
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px;border:2px solid var(--bg)}
 ::-webkit-scrollbar-thumb:hover{background:var(--theme-color-dark)}
 
-/* ---------- TOPBAR ---------- */
 .topbar{
   position:sticky;top:0;z-index:50;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
@@ -149,7 +143,6 @@ body.has-custom-bg::after { opacity: 0; }
 .brand span{font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
 .admin-zone{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
-/* ---------- BUTTONS ---------- */
 .btn{
   font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;
   padding:10px 18px;border-radius:10px;
@@ -171,7 +164,6 @@ body.has-custom-bg::after { opacity: 0; }
 .btn-danger{background:linear-gradient(180deg,#2a0606,#140202);color:#ff9a9a;border-color:#451515}
 .btn-danger:hover{border-color:var(--theme-color);color:#fff}
 
-/* --- СИНЯЯ КНОПКА DISCORD --- */
 .btn-discord {
   background: linear-gradient(180deg, #5865F2, #4752C4);
   border-color: #5865F2;
@@ -184,7 +176,6 @@ body.has-custom-bg::after { opacity: 0; }
   box-shadow: 0 8px 30px rgba(88, 101, 242, 0.55), inset 0 1px 0 rgba(255,255,255,.2);
 }
 
-/* ---------- TABS ---------- */
 .tabs{
   display:flex;gap:8px;flex-wrap:wrap;
   padding:22px 28px 0;max-width:1280px;margin:0 auto;
@@ -210,7 +201,6 @@ body.has-custom-bg::after { opacity: 0; }
   border-radius:2px;box-shadow:0 0 12px var(--theme-color-light);
 }
 
-/* ---------- MAIN ---------- */
 main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .tab-content{display:none;animation:fade .25s ease}
 .tab-content.active{display:block}
@@ -225,7 +215,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
 }
 
-/* ---------- FILTERS & SEARCH ---------- */
 .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
 .search-wrap{position:relative;flex:1;min-width:220px}
 .search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted);pointer-events:none}
@@ -260,7 +249,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   box-shadow: 0 0 15px rgba(var(--theme-rgb),.4);
 }
 
-/* ---------- INPUTS ---------- */
 .input,textarea.input{
   width:100%;padding:12px 16px;
   background:var(--bg);border:1px solid var(--border);border-radius:10px;
@@ -270,7 +258,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .input:focus{border-color:var(--theme-color);box-shadow:0 0 0 3px rgba(var(--theme-rgb),.1),0 0 20px rgba(var(--theme-rgb),.1);background:var(--panel)}
 .input::placeholder{color:var(--muted)}
 
-/* ---------- GRID / CARDS ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .card{
   position:relative;
@@ -313,7 +300,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 
-/* ---------- EMPTY ---------- */
 .empty{text-align:center;padding:70px 20px;color:var(--muted)}
 .empty .ico{font-size:54px;opacity:.55;margin-bottom:14px;filter:drop-shadow(0 0 20px rgba(var(--theme-rgb),.3))}
 .empty h3{
@@ -322,7 +308,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 }
 .empty p{font-size:13.5px;line-height:1.6}
 
-/* ---------- MODALS ---------- */
 .modal{
   position:fixed;inset:0;z-index:100;display:none;
   align-items:center;justify-content:center;padding:24px;
@@ -365,7 +350,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .x:hover{border-color:var(--theme-color);color:#fff;box-shadow:0 0 16px rgba(var(--theme-rgb),.3)}
 .x.floating{position:absolute;top:14px;right:14px;z-index:5}
 
-/* ---------- FORMS ---------- */
 .form-row{margin-bottom:16px}
 .form-row:last-child{margin-bottom:0}
 .form-label{
@@ -400,7 +384,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 }
 .thumb button:hover{background:var(--theme-color-light);transform:scale(1.1)}
 
-/* ---------- DOSSIER ---------- */
 .dossier-head{display:flex;gap:24px;align-items:center;padding:30px 30px 20px}
 .dossier-head .ava{
   width:100px;height:100px;flex:0 0 auto;border-radius:50%;
@@ -447,7 +430,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .gallery img:hover{border-color:var(--theme-color);box-shadow:0 0 25px rgba(var(--theme-rgb),.3);transform:scale(1.03)}
 .dossier-actions{display:flex;gap:12px;padding:10px 30px 30px;flex-wrap:wrap; border-bottom: 1px solid var(--border);}
 
-/* ---------- COMMENTS ---------- */
 .comments-section {
   background: var(--bg);
   padding: 20px 30px 30px;
@@ -479,7 +461,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .comment-input-box input { flex: 1; }
 .comment-input-box button { flex: 0 0 auto; }
 
-/* ---------- SETTINGS ---------- */
 .set-title{
   font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2px;
   text-transform:uppercase;margin:26px 0 12px;
@@ -498,7 +479,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .color-picker-wrapper input[type="color"] { width: 50px; height: 40px; border: none; border-radius: 8px; cursor: pointer; background: none; flex: 0 0 auto;}
 .color-picker-wrapper input[type="text"] { flex: 1; }
 
-/* ---------- TOAST ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
   background:linear-gradient(180deg,var(--panel),var(--bg));
@@ -509,7 +489,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- LIGHTBOX ---------- */
 #lightbox{
   position:fixed;inset:0;z-index:200;display:none;place-items:center;
   background:rgba(0,0,0,.95);backdrop-filter:blur(6px);padding:30px;cursor:zoom-out;
@@ -614,7 +593,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 
 <!-- ================= MODALS ================= -->
 
-<!-- Окно входа/регистрации -->
 <div class="modal" id="authModal">
   <div class="modal-box small">
     <div class="modal-head">
@@ -634,6 +612,8 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         <div class="modal-foot" style="padding:10px 0 0 0;">
           <button class="btn btn-primary" id="btnDoLogin" style="width:100%; justify-content:center;">Войти</button>
         </div>
+        <div style="text-align:center; color:var(--muted); font-size:12px; margin:14px 0 10px;">или</div>
+        <button type="button" class="btn btn-discord btn-discord-login" style="width:100%; justify-content:center;">Войти через Discord</button>
         <p class="hint" style="text-align:center; margin-top:16px;">
           Нет аккаунта? <a href="#" id="switchToRegister" style="color:var(--theme-color); text-decoration:none; font-weight:bold;">Зарегистрироваться</a>
         </p>
@@ -651,6 +631,8 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         <div class="modal-foot" style="padding:10px 0 0 0;">
           <button class="btn btn-primary" id="btnDoRegister" style="width:100%; justify-content:center;">Создать аккаунт</button>
         </div>
+        <div style="text-align:center; color:var(--muted); font-size:12px; margin:14px 0 10px;">или</div>
+        <button type="button" class="btn btn-discord btn-discord-login" style="width:100%; justify-content:center;">Регистрация через Discord</button>
         <p class="hint" style="text-align:center; margin-top:16px;">
           Уже есть аккаунт? <a href="#" id="switchToLogin" style="color:var(--theme-color); text-decoration:none; font-weight:bold;">Войти</a>
         </p>
@@ -659,7 +641,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   </div>
 </div>
 
-<!-- Окно профиля -->
 <div class="modal" id="profileModal">
   <div class="modal-box small">
     <div class="modal-head">
@@ -695,7 +676,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   </div>
 </div>
 
-<!-- Окно редактора -->
 <div class="modal" id="editorModal">
   <div class="modal-box">
     <div class="modal-head">
@@ -745,7 +725,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   </div>
 </div>
 
-<!-- Окно просмотра дела -->
 <div class="modal" id="dossierModal">
   <div class="modal-box">
     <button class="x floating" data-close>✕</button>
@@ -753,7 +732,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   </div>
 </div>
 
-<!-- Окно подтверждения -->
 <div class="modal" id="confirmModal">
   <div class="modal-box small">
     <div class="modal-head">
@@ -772,979 +750,8 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 
 <div id="lightbox"><img id="lightboxImg" alt=""></div>
 
-<script type="module">
-  // ================= НАСТРОЙКИ FIREBASE =================
-  const firebaseConfig = {
-    apiKey: "AIzaSyA9-r0Lpfz9o8HcnRZTSqHzuPp2Uft7wF8",
-    authDomain: "odrp3-cc8e5.firebaseapp.com",
-    projectId: "odrp3-cc8e5",
-    storageBucket: "odrp3-cc8e5.firebasestorage.app",
-    messagingSenderId: "922154502296",
-    appId: "1:922154502296:web:f98b92efcad6c8620a68ed",
-    measurementId: "G-X50MSZPKXN"
-  };
-
-  let db, filesCollection, usersCollection;
-  let useLocalStorage = false;
-
-  try {
-    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js");
-    const { getFirestore, collection, onSnapshot, addDoc, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy, getDoc, setDoc, getDocs, where } = await import("https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js");
-    
-    const app = initializeApp(firebaseConfig);
-    db = getFirestore(app);
-    filesCollection = collection(db, "dossiers");
-    usersCollection = collection(db, "users");
-    
-    window.fb = { onSnapshot, addDoc, doc, updateDoc, deleteDoc, serverTimestamp, query, orderBy, getDoc, setDoc, getDocs, where, db, filesCollection, usersCollection };
-  } catch (e) {
-    console.warn("Ошибка Firebase. Переход в локальный режим.", e);
-    useLocalStorage = true;
-  }
-
-  // ================= ЛОГИКА =================
-  const $  = s => document.querySelector(s);
-  const $$ = s => [...document.querySelectorAll(s)];
-
-  let players = JSON.parse(localStorage.getItem('drp3_files') || '[]');
-  let currentUser = null; 
-  let userProfile = null; 
-  let isAdmin = false; 
-  
-  let editingId = null;
-  let currentAvatarBase64 = null;
-  let currentPhotosBase64 = [];
-  let currentDossier = null;
-  let confirmCb = null;
-  let profAvatarBase64 = null;
-
-  let activeFilter = 'all'; 
-  let commentCooldownTimer = null; 
-
-  let customBgBase64 = null;
-  let currentSetTab = 'all'; 
-
-  // Сжатие картинок (С ПОДДЕРЖКОЙ ГИФОК)
-  function compressImage(file, maxSize = 800, quality = 0.7, square = false){
-    return new Promise((resolve, reject) => {
-      // Если это GIF, сохраняем в оригинале, чтобы не сломать анимацию
-      if (file.type === 'image/gif') {
-        const reader = new FileReader();
-        reader.onload = e => resolve(e.target.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const cv = document.createElement('canvas');
-          const ctx = cv.getContext('2d');
-          if (square){
-            const s = Math.min(img.width, img.height);
-            cv.width = Math.min(maxSize, s); cv.height = cv.width;
-            ctx.drawImage(img, (img.width - s)/2, (img.height - s)/2, s, s, 0, 0, cv.width, cv.height);
-          } else {
-            const r = Math.min(maxSize / img.width, maxSize / img.height, 1);
-            cv.width = Math.round(img.width * r); cv.height = Math.round(img.height * r);
-            ctx.drawImage(img, 0, 0, cv.width, cv.height);
-          }
-          resolve(cv.toDataURL('image/jpeg', quality));
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  window.toast = function(msg){
-    const t = document.createElement('div');
-    t.className = 'toast';
-    t.textContent = msg;
-    document.body.appendChild(t);
-    requestAnimationFrame(() => t.classList.add('show'));
-    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 3000);
-  }
-
-  function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-  function initials(nick){ return ((nick || '?').replace(/[^a-zA-Zа-яА-Я0-9]/g,'').slice(0,2) || '?').toUpperCase(); }
-  
-  // Модалки
-  function openModal(sel){ $(sel).classList.add('open'); }
-  function closeModal(sel){ $(sel).classList.remove('open'); }
-  document.addEventListener('click', e => {
-    if (e.target.closest('[data-close]')) e.target.closest('.modal').classList.remove('open');
-    if (e.target.classList.contains('modal')) e.target.classList.remove('open');
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape'){
-      $$('.modal.open').forEach(m => m.classList.remove('open'));
-      $('#lightbox').classList.remove('open');
-    }
-  });
-
-  function askConfirm(text, cb, label = 'Удалить'){
-    $('#confirmText').textContent = text;
-    $('#btnConfirmYes').textContent = label;
-    confirmCb = cb;
-    openModal('#confirmModal');
-  }
-  $('#btnConfirmYes').onclick = () => {
-    if (confirmCb) confirmCb();
-    closeModal('#confirmModal');
-  };
-
-  // Вкладки
-  $$('.tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      $$('.tab').forEach(t => t.classList.remove('active'));
-      $$('.tab-content').forEach(c => c.classList.remove('active'));
-      tab.classList.add('active');
-      const targetId = 'tab-' + tab.dataset.tab;
-      const targetContent = document.getElementById(targetId);
-      if (targetContent) targetContent.classList.add('active');
-      if (tab.dataset.tab === 'settings') renderSettings();
-    });
-  });
-
-  // ==== АВТОРИЗАЦИЯ ====
-  $('#switchToRegister').onclick = (e) => { e.preventDefault(); $('#loginSection').style.display = 'none'; $('#registerSection').style.display = 'block'; $('#authTitle').textContent = 'Регистрация'; };
-  $('#switchToLogin').onclick = (e) => { e.preventDefault(); $('#registerSection').style.display = 'none'; $('#loginSection').style.display = 'block'; $('#authTitle').textContent = 'Вход'; };
-
-  // Вход
-  $('#btnDoLogin').onclick = async () => {
-    const user = $('#loginUser').value.trim();
-    const pass = $('#loginPass').value.trim();
-    if (!user || !pass) return toast('Заполните все поля');
-
-    // АДМИНЫ
-    if ((user === 'Майкал Джиксон' || user === 'Patrick Jane') && 
-        ((user === 'Майкал Джиксон' && pass === '2910ODRP3') || (user === 'Patrick Jane' && pass === '210583'))) {
-      
-      isAdmin = true;
-      
-      const adminKey = 'drp3_admin_' + user.replace(/\s/g, '');
-      let savedProfile = localStorage.getItem(adminKey);
-      if (savedProfile) {
-        userProfile = JSON.parse(savedProfile);
-      } else {
-        userProfile = { nick: user, avatar: null, login: user };
-      }
-      
-      currentUser = { uid: 'admin', nick: userProfile.nick, login: user, isAdmin: true };
-      
-      closeModal('#authModal');
-      updateUI();
-      renderCards();
-      toast(`Вы вошли как АДМИН (${user})`);
-      return;
-    }
-
-    // ОБЫЧНЫЕ ЮЗЕРЫ (Firestore)
-    if (useLocalStorage) return toast('База данных не подключена');
-    
-    try {
-      const q = window.fb.query(window.fb.usersCollection, window.fb.where("login", "==", user));
-      const querySnapshot = await window.fb.getDocs(q);
-      
-      if (querySnapshot.empty) return toast('Пользователь не найден');
-      
-      const userDoc = querySnapshot.docs[0];
-      const userData = userDoc.data();
-      
-      if (userData.password !== pass) return toast('Неверный пароль');
-      
-      currentUser = { uid: userDoc.id, nick: userData.nick, login: userData.login, isAdmin: false };
-      userProfile = { nick: userData.nick, avatar: userData.avatar };
-      
-      toast('Вы вошли!');
-      closeModal('#authModal');
-      updateUI();
-      renderCards();
-    } catch (error) {
-      toast('Ошибка входа.');
-    }
-  };
-
-  // Регистрация
-  $('#btnDoRegister').onclick = async () => {
-    const nick = $('#regNick').value.trim();
-    const pass = $('#regPass').value.trim();
-    
-    if (!nick || !pass) return toast('Заполните все поля');
-    if (pass.length < 6) return toast('Пароль должен быть не менее 6 символов');
-    
-    if (useLocalStorage) return toast('База данных не подключена');
-
-    try {
-      const q = window.fb.query(window.fb.usersCollection, window.fb.where("login", "==", nick));
-      const querySnapshot = await window.fb.getDocs(q);
-      
-      if (!querySnapshot.empty) return toast('Этот ник уже занят');
-
-      await window.fb.addDoc(window.fb.usersCollection, {
-        login: nick,
-        nick: nick,
-        password: pass,
-        avatar: null,
-        created: window.fb.serverTimestamp()
-      });
-      
-      toast('Аккаунт создан! Войдите.');
-      
-      $('#registerSection').style.display = 'none';
-      $('#loginSection').style.display = 'block';
-      $('#authTitle').textContent = 'Вход';
-      $('#loginUser').value = nick;
-      $('#loginPass').value = pass;
-      
-    } catch (error) {
-      toast('Ошибка регистрации: ' + error.message);
-    }
-  };
-
-  // ==== ПРОФИЛЬ ====
-  $('#profAvatar').onchange = async (e) => {
-    if(e.target.files[0]) {
-      profAvatarBase64 = await compressImage(e.target.files[0], 300, 0.8, true);
-      $('#profAvaPreview').innerHTML = `<img src="${profAvatarBase64}">`;
-    }
-  };
-
-  $('#btnSaveProfile').onclick = async () => {
-    const newNick = $('#profNick').value.trim();
-    if (!newNick) return toast('Введите ник');
-    
-    if (useLocalStorage || !currentUser) return;
-
-    try {
-      if (currentUser.isAdmin) {
-        const adminKey = 'drp3_admin_' + currentUser.login.replace(/\s/g, '');
-        const newProfile = { nick: newNick, avatar: profAvatarBase64, login: currentUser.login };
-        localStorage.setItem(adminKey, JSON.stringify(newProfile));
-        
-        userProfile.nick = newNick;
-        userProfile.avatar = profAvatarBase64;
-        currentUser.nick = newNick;
-      } else {
-        await window.fb.updateDoc(window.fb.doc(window.fb.db, "users", currentUser.uid), {
-          nick: newNick,
-          avatar: profAvatarBase64
-        });
-        userProfile.nick = newNick;
-        userProfile.avatar = profAvatarBase64;
-        currentUser.nick = newNick;
-      }
-      
-      toast('Профиль обновлен');
-      closeModal('#profileModal');
-      updateUI();
-      renderCards();
-    } catch (error) {
-      toast('Ошибка сохранения профиля');
-    }
-  };
-
-  // ==== UI ====
-  function updateUI(){
-    const zone = $('#admin-zone');
-    zone.innerHTML = '';
-
-    if (userProfile) {
-      zone.innerHTML += `
-        <button class="btn" id="btnProfile">👤 ${esc(userProfile.nick)}</button>
-      `;
-    } 
-    
-    if (!currentUser) {
-      zone.innerHTML += `<button class="btn btn-primary" id="btnOpenAuth">Войти</button>`;
-      $('#btnOpenAuth').onclick = () => { 
-        $('#loginSection').style.display = 'block'; 
-        $('#registerSection').style.display = 'none'; 
-        $('#authTitle').textContent = 'Вход';
-        openModal('#authModal'); 
-      };
-      $('#btnCreate').style.display = 'none';
-    } else {
-      zone.innerHTML += `<button class="btn btn-danger" id="btnLogout" style="margin-left:8px;">Выйти</button>`;
-      
-      if (currentUser.isAdmin) {
-        zone.innerHTML = `<span class="admin-badge" style="margin-right:10px"><span class="dot"></span>АДМИН</span>` + zone.innerHTML;
-        $('#btnCreate').style.display = 'inline-flex';
-      } else {
-        $('#btnCreate').style.display = 'none';
-      }
-    }
-
-    if ($('#btnProfile')) {
-      $('#btnProfile').onclick = () => {
-        $('#profNick').value = userProfile.nick;
-        $('#profLoginDisplay').textContent = currentUser.login;
-        profAvatarBase64 = userProfile.avatar;
-        $('#profAvaPreview').innerHTML = profAvatarBase64 ? `<img src="${profAvatarBase64}">` : `<span>нет</span>`;
-        openModal('#profileModal');
-      };
-    }
-
-    if ($('#btnLogout')) {
-      $('#btnLogout').onclick = () => {
-        currentUser = null;
-        userProfile = null;
-        isAdmin = false;
-        updateUI();
-        renderCards();
-        toast('Вы вышли');
-      };
-    }
-  }
-
-  // ==== РЕНДЕР ====
-  function renderCards(){
-    const q = ($('#search').value || '').toLowerCase();
-    
-    const filtered = players.filter(p => {
-      const matchSearch = (p.nick||'').toLowerCase().includes(q) || (p.profession||'').toLowerCase().includes(q);
-      const matchProf = activeFilter === 'all' || (p.profession||'').trim() === activeFilter;
-      return matchSearch && matchProf;
-    });
-
-    const grid = $('#grid');
-    const empty = $('#empty');
-
-    grid.innerHTML = filtered.map(p => `
-      <div class="card" data-id="${p.id}">
-        <div class="ava">
-          ${p.avatar ? `<img src="${p.avatar}" alt="">` : `<div class="initials">${initials(p.nick)}</div>`}
-        </div>
-        <div class="nick glow-text">${esc(p.nick)}</div>
-        ${p.profession ? `<div class="prof">${esc(p.profession)}</div>` : ''}
-      </div>
-    `).join('');
-
-    if (filtered.length) {
-      grid.style.display = 'grid';
-      empty.style.display = 'none';
-    } else {
-      grid.style.display = 'none';
-      empty.style.display = 'block';
-      empty.querySelector('h3').textContent = players.length ? 'Ничего не найдено' : 'Дел пока нет';
-      empty.querySelector('p').textContent = players.length
-        ? 'Попробуйте изменить запрос поиска или фильтр.'
-        : (currentUser ? 'Нажмите «＋ Создать личное дело», чтобы добавить первого игрока.'
-                   : 'Войдите как админ и создайте первое личное дело игрока.');
-    }
-  }
-
-  // Инициализация данных
-  if (useLocalStorage) {
-    renderCards();
-  } else {
-    const { onSnapshot, query, orderBy, filesCollection } = window.fb;
-    onSnapshot(query(filesCollection, orderBy("updated", "desc")), (snapshot) => {
-      players = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      renderCards();
-      if($('#dossierModal').classList.contains('open') && currentDossier) {
-        openDossier(currentDossier.id, true);
-      }
-    });
-  }
-
-  // Создание дела
-  $('#btnCreate').onclick = () => {
-    if(!currentUser) {
-      toast('Войдите в аккаунт');
-      return;
-    }
-    openEditor(null);
-  };
-
-  function openEditor(id){
-    editingId = id;
-    const p = id ? players.find(x => x.id === id) : null;
-    
-    currentAvatarBase64 = p ? p.avatar : null;
-    currentPhotosBase64 = p ? (p.photos || []) : [];
-
-    $('#editorTitle').textContent = p ? 'Редактировать дело' : 'Новое личное дело';
-    $('#fNick').value = p ? p.nick : '';
-    $('#fProf').value = p ? p.profession : '';
-    $('#fKnown').value = p ? p.known : '';
-    $('#fDesc').value = p ? p.description : '';
-    
-    renderAvatarPreview();
-    renderThumbs();
-    openModal('#editorModal');
-  }
-
-  function renderAvatarPreview(){
-    const el = $('#avaPreview');
-    el.innerHTML = currentAvatarBase64 ? `<img src="${currentAvatarBase64}">` : `<span>нет<br>фото</span>`;
-  }
-
-  function renderThumbs(){
-    $('#thumbs').innerHTML = currentPhotosBase64.map((src, i) => `
-      <div class="thumb">
-        <img src="${src}" alt="">
-        <button type="button" data-rm="${i}" title="Удалить">✕</button>
-      </div>
-    `).join('');
-  }
-
-  $('#thumbs').onclick = e => {
-    const b = e.target.closest('[data-rm]');
-    if (!b) return;
-    currentPhotosBase64.splice(Number(b.dataset.rm), 1);
-    renderThumbs();
-  };
-
-  $('#fAvatar').onchange = async e => {
-    if(e.target.files[0]) {
-      currentAvatarBase64 = await compressImage(e.target.files[0], 300, 0.8, true);
-      renderAvatarPreview();
-    }
-  };
-  $('#fPhotos').onchange = async e => {
-    for(let f of e.target.files) currentPhotosBase64.push(await compressImage(f, 800, 0.7, false));
-    renderThumbs();
-  };
-
-  $('#btnSave').onclick = async () => {
-    const nick = $('#fNick').value.trim();
-    if (!nick) return toast('Укажите ник!');
-
-    const data = {
-      nick,
-      profession: $('#fProf').value.trim(),
-      known: $('#fKnown').value.trim(),
-      description: $('#fDesc').value.trim(),
-      avatar: currentAvatarBase64,
-      photos: currentPhotosBase64,
-      author: userProfile.nick,
-      authorId: currentUser.uid,
-      updated: useLocalStorage ? Date.now() : window.fb.serverTimestamp()
-    };
-
-    if (useLocalStorage) {
-      if (editingId) {
-        const i = players.findIndex(x => x.id === editingId);
-        if (i > -1) players[i] = { ...players[i], ...data };
-      } else {
-        data.id = Date.now().toString();
-        data.created = Date.now();
-        data.comments = [];
-        players.unshift(data);
-      }
-      localStorage.setItem('drp3_files', JSON.stringify(players));
-      renderCards();
-      closeModal('#editorModal');
-      toast('Сохранено локально');
-    } else {
-      try {
-        if (editingId) {
-          await window.fb.updateDoc(window.fb.doc(window.fb.db, "dossiers", editingId), data);
-          toast('Дело обновлено');
-        } else {
-          data.created = window.fb.serverTimestamp();
-          data.comments = [];
-          await window.fb.addDoc(window.fb.filesCollection, data);
-          toast('Дело создано');
-        }
-        closeModal('#editorModal');
-      } catch (e) {
-        console.error(e);
-        toast('Ошибка сохранения!');
-      }
-    }
-  };
-
-  $('#search').oninput = renderCards;
-
-  // ==== ФИЛЬТРЫ ПРОФЕССИЙ ====
-  document.querySelectorAll('.prof-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('.prof-btn').forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-      activeFilter = this.getAttribute('data-prof');
-      renderCards();
-    });
-  });
-
-  // ==== ПРОСМОТР ДЕЛА И КОММЕНТАРИИ ====
-  function openDossier(id, isRefresh = false) {
-    const p = players.find(x => x.id === id);
-    if (!p) return;
-    currentDossier = p;
-
-    if (isRefresh && $('#dossierModal').classList.contains('open')) {
-      updateCommentsUI(p);
-      return;
-    }
-
-    const canEditDossier = currentUser && (currentUser.isAdmin || currentUser.uid === p.authorId);
-
-    const photosHtml = (p.photos && p.photos.length) ? `
-      <div class="section">
-        <h4 class="glow-text">Фотографии</h4>
-        <div class="gallery">
-          ${p.photos.map((s,i) => `<img src="${s}" data-photo="${i}">`).join('')}
-        </div>
-      </div>
-    ` : '';
-
-    $('#dossierBody').innerHTML = `
-      <div class="dossier-head">
-        <div class="ava">
-          ${p.avatar ? `<img src="${p.avatar}">` : `<div class="initials">${initials(p.nick)}</div>`}
-        </div>
-        <div class="dossier-info">
-          <div class="dossier-nick glow-text">${esc(p.nick)}</div>
-          ${p.profession ? `<div class="dossier-prof-badge">${esc(p.profession)}</div>` : ''}
-          <div class="author-tag">Автор дела: <b>${esc(p.author || 'Система')}</b></div>
-        </div>
-      </div>
-      <div class="section">
-        <h4 class="glow-text">Досье — чем известен</h4>
-        <p>${p.known ? esc(p.known) : '—'}</p>
-      </div>
-      <div class="section">
-        <h4 class="glow-text">Описание</h4>
-        <p>${p.description ? esc(p.description) : '—'}</p>
-      </div>
-      ${photosHtml}
-      
-      ${canEditDossier ? `
-        <div class="dossier-actions">
-          <button class="btn btn-primary" id="btnEditDossier" data-id="${p.id}">✎ Редактировать</button>
-          <button class="btn btn-danger" id="btnDeleteDossier" data-id="${p.id}">🗑 Удалить</button>
-        </div>
-      ` : '<div style="height:20px"></div>'}
-
-      <div class="comments-section">
-        <h4 class="glow-text" style="margin-bottom:16px;">Комментарии (<span id="commentCount">${(p.comments || []).length}</span>)</h4>
-        <div id="commentsList"></div>
-        
-        ${currentUser ? `
-          <div class="comment-input-box">
-            <input type="text" id="newCommentInput" class="input" placeholder="Написать комментарий...">
-            <button class="btn btn-primary" id="btnPostComment">Отправить</button>
-          </div>
-        ` : `
-          <p style="font-size:12px; color:var(--muted); margin-top:16px; text-align:center;">Войдите в аккаунт, чтобы оставлять комментарии.</p>
-        `}
-      </div>
-    `;
-    
-    openModal('#dossierModal');
-    updateCommentsUI(p);
-    checkCooldown();
-
-    if(canEditDossier) {
-      $('#btnEditDossier').onclick = () => { closeModal('#dossierModal'); openEditor(p.id); };
-      $('#btnDeleteDossier').onclick = () => {
-        askConfirm('Удалить это дело?', async () => {
-          if (useLocalStorage) {
-            players = players.filter(x => x.id !== p.id);
-            localStorage.setItem('drp3_files', JSON.stringify(players));
-            renderCards();
-          } else {
-            await window.fb.deleteDoc(window.fb.doc(window.fb.db, "dossiers", p.id));
-          }
-          closeModal('#dossierModal');
-          toast('Удалено');
-        });
-      };
-    }
-
-    if (currentUser) {
-      $('#btnPostComment').onclick = async () => {
-        const text = $('#newCommentInput').value.trim();
-        if (!text) return;
-        
-        const now = Date.now();
-        const lastComment = Number(localStorage.getItem('lastCommentTime') || 0);
-        const cooldown = 15 * 60 * 1000; 
-
-        if (now - lastComment < cooldown) {
-          return toast('Вы не можете отправлять комментарии так часто!');
-        }
-        
-        const newComment = {
-          author: userProfile.nick,
-          authorAvatar: userProfile.avatar,
-          authorId: currentUser.uid,
-          text: text,
-          date: now
-        };
-        
-        const newComments = [...(p.comments || []), newComment];
-        $('#newCommentInput').value = ''; 
-        
-        if (useLocalStorage) {
-          p.comments = newComments;
-          localStorage.setItem('drp3_files', JSON.stringify(players));
-          localStorage.setItem('lastCommentTime', now);
-          updateCommentsUI(p);
-          checkCooldown();
-        } else {
-          try {
-            await window.fb.updateDoc(window.fb.doc(window.fb.db, "dossiers", p.id), { comments: newComments });
-            p.comments = newComments;
-            localStorage.setItem('lastCommentTime', now);
-            updateCommentsUI(p);
-            checkCooldown();
-            toast('Комментарий добавлен');
-          } catch (err) {
-            console.error(err);
-            toast('Ошибка при отправке');
-          }
-        }
-      };
-    }
-  }
-
-  function checkCooldown() {
-    const btn = $('#btnPostComment');
-    if (!btn) return;
-
-    const now = Date.now();
-    const lastComment = Number(localStorage.getItem('lastCommentTime') || 0);
-    const cooldown = 15 * 60 * 1000; 
-    const remaining = lastComment + cooldown - now;
-
-    if (remaining > 0) {
-      btn.disabled = true;
-      btn.style.opacity = '0.5';
-      btn.style.cursor = 'not-allowed';
-      
-      if (commentCooldownTimer) clearInterval(commentCooldownTimer);
-      
-      commentCooldownTimer = setInterval(() => {
-        const currentRemaining = lastComment + cooldown - Date.now();
-        if (currentRemaining <= 0) {
-          clearInterval(commentCooldownTimer);
-          btn.disabled = false;
-          btn.style.opacity = '1';
-          btn.style.cursor = 'pointer';
-          btn.textContent = 'Отправить';
-        } else {
-          const m = Math.floor(currentRemaining / 60000);
-          const s = Math.floor((currentRemaining % 60000) / 1000);
-          btn.textContent = `Отправить (${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s})`;
-        }
-      }, 1000);
-      
-      const m = Math.floor(remaining / 60000);
-      const s = Math.floor((remaining % 60000) / 1000);
-      btn.textContent = `Отправить (${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s})`;
-    } else {
-      btn.disabled = false;
-      btn.style.opacity = '1';
-      btn.style.cursor = 'pointer';
-      btn.textContent = 'Отправить';
-    }
-  }
-
-  function updateCommentsUI(p) {
-    const comments = p.comments || [];
-    $('#commentCount').textContent = comments.length;
-    
-    const commentsHtml = comments.map((c, i) => `
-      <div class="comment">
-        <div class="comment-ava">
-          ${c.authorAvatar ? `<img src="${c.authorAvatar}">` : initials(c.author)}
-        </div>
-        <div class="comment-content">
-          <div class="comment-head">
-            <span class="comment-author">${esc(c.author)}</span>
-            <div>
-              <span class="comment-date">${new Date(c.date).toLocaleString('ru-RU')}</span>
-              ${(currentUser && (currentUser.isAdmin || currentUser.uid === c.authorId)) ? `<button class="comment-del" data-cid="${i}">Удалить</button>` : ''}
-            </div>
-          </div>
-          <div class="comment-text">${esc(c.text)}</div>
-        </div>
-      </div>
-    `).join('');
-    
-    const list = $('#commentsList');
-    if (list) {
-      list.innerHTML = comments.length ? commentsHtml : '<p style="color:#7a6262; font-size:13px;">Комментариев пока нет...</p>';
-      bindCommentDelete(p);
-    }
-  }
-
-  function bindCommentDelete(p) {
-    $$('.comment-del').forEach(btn => {
-      btn.onclick = () => {
-        const idx = Number(btn.dataset.cid);
-        askConfirm('Удалить этот комментарий?', async () => {
-          const newComments = [...(p.comments || [])];
-          newComments.splice(idx, 1);
-          
-          if (useLocalStorage) {
-            p.comments = newComments;
-            localStorage.setItem('drp3_files', JSON.stringify(players));
-            updateCommentsUI(p);
-          } else {
-            await window.fb.updateDoc(window.fb.doc(window.fb.db, "dossiers", p.id), { comments: newComments });
-            p.comments = newComments; 
-            updateCommentsUI(p);
-          }
-          toast('Комментарий удален');
-        });
-      };
-    });
-  }
-
-  $('#grid').onclick = e => {
-    const card = e.target.closest('.card');
-    if (!card) return;
-    openDossier(card.dataset.id);
-  };
-
-  $('#dossierBody').onclick = e => {
-    if(e.target.dataset.photo !== undefined && currentDossier) {
-      $('#lightboxImg').src = currentDossier.photos[e.target.dataset.photo];
-      $('#lightbox').classList.add('open');
-    }
-  };
-  $('#lightbox').onclick = () => $('#lightbox').classList.remove('open');
-
-  // ================= НАСТРОЙКИ =================
-  function applyTheme(color) {
-    try {
-      if (!color || !color.startsWith('#')) return;
-      
-      document.documentElement.style.setProperty('--theme-color', color);
-      
-      const hex = color.replace('#', '');
-      const r = parseInt(hex.substring(0, 2), 16) || 224;
-      const g = parseInt(hex.substring(2, 4), 16) || 16;
-      const b = parseInt(hex.substring(4, 6), 16) || 32;
-      
-      document.documentElement.style.setProperty('--theme-rgb', `${r}, ${g}, ${b}`);
-      
-      const lightR = Math.min(255, r + 50);
-      const lightG = Math.min(255, g + 50);
-      const lightB = Math.min(255, b + 50);
-      document.documentElement.style.setProperty('--theme-color-light', `rgb(${lightR}, ${lightG}, ${lightB})`);
-      
-      const darkR = Math.floor(r * 0.3);
-      const darkG = Math.floor(g * 0.3);
-      const darkB = Math.floor(b * 0.3);
-      document.documentElement.style.setProperty('--theme-color-dark', `rgb(${darkR}, ${darkG}, ${darkB})`);
-      
-      const bgR = Math.floor(r * 0.05);
-      const bgG = Math.floor(g * 0.05);
-      const bgB = Math.floor(b * 0.05);
-      document.documentElement.style.setProperty('--bg', `rgb(${bgR}, ${bgG}, ${bgB})`);
-      
-      const panelR = Math.floor(r * 0.15);
-      const panelG = Math.floor(g * 0.15);
-      const panelB = Math.floor(b * 0.15);
-      document.documentElement.style.setProperty('--panel', `rgb(${panelR}, ${panelG}, ${panelB})`);
-      
-      localStorage.setItem('theme_color', color);
-    } catch(e) {
-      console.error("Theme Error:", e);
-    }
-  }
-
-  function applyBg(imageUrl) {
-    try {
-      const bg = $('#custom-bg');
-      if (imageUrl) {
-        localStorage.setItem('theme_bg', imageUrl);
-        bg.style.backgroundImage = `url(${imageUrl})`;
-        bg.classList.add('active');
-        document.body.classList.add('has-custom-bg');
-        customBgBase64 = imageUrl;
-      } else {
-        bg.style.backgroundImage = 'none';
-        bg.classList.remove('active');
-        document.body.classList.remove('has-custom-bg');
-        customBgBase64 = null;
-        localStorage.removeItem('theme_bg');
-      }
-    } catch(e) {
-      console.error("Bg Error:", e);
-      toast('Ошибка: фон слишком большой. Он будет работать до перезагрузки.');
-      const bg = $('#custom-bg');
-      bg.style.backgroundImage = `url(${imageUrl})`;
-      bg.classList.add('active');
-      document.body.classList.add('has-custom-bg');
-      customBgBase64 = imageUrl;
-      localStorage.removeItem('theme_bg');
-    }
-  }
-
-  // Загрузка сохраненных настроек при старте
-  try {
-    const savedColor = localStorage.getItem('theme_color');
-    if (savedColor) applyTheme(savedColor);
-    
-    const savedBg = localStorage.getItem('theme_bg');
-    if (savedBg) applyBg(savedBg);
-  } catch(e) { console.log(e); }
-
-  function renderSettings(){
-    const box = $('#settingsBox');
-    if (!box) return;
-
-    box.innerHTML = `
-      <div class="set-tabs">
-        <button class="set-tab ${currentSetTab === 'all' ? 'active' : ''}" data-tab="all">Для всех</button>
-        ${currentUser && currentUser.isAdmin ? `<button class="set-tab ${currentSetTab === 'admin' ? 'active' : ''}" data-tab="admin">Для админа</button>` : ''}
-      </div>
-      <div id="setContent"></div>
-    `;
-
-    $$('.set-tab').forEach(tab => {
-      tab.onclick = () => {
-        currentSetTab = tab.dataset.tab;
-        renderSettings();
-      };
-    });
-
-    const content = $('#setContent');
-
-    if (currentSetTab === 'all') {
-      content.innerHTML = `
-        <h3 class="set-title glow-text">Основной цвет сайта</h3>
-        <div class="set-row" style="align-items: flex-start; flex-direction: column;">
-          <div class="color-picker-wrapper">
-            <input type="color" id="themeColor" value="${localStorage.getItem('theme_color') || '#e01020'}">
-            <input class="input" type="text" id="themeColorText" placeholder="#e01020" value="${localStorage.getItem('theme_color') || '#e01020'}">
-            <button class="btn btn-primary" id="btnSaveColor">Применить</button>
-          </div>
-          <button class="btn" id="btnResetColor" style="margin-top:10px;">Сбросить на красный</button>
-        </div>
-
-        <h3 class="set-title glow-text" style="margin-top:30px;">Фон сайта (картинка или гифка)</h3>
-        <div class="set-row">
-          <label class="btn" style="cursor:pointer">
-            📷 Загрузить фон
-            <input type="file" accept="image/*" id="themeBg" hidden>
-          </label>
-          <button class="btn btn-danger" id="btnResetBg">Убрать фон</button>
-        </div>
-        <p class="hint">
-          <b>Рекомендуемый размер:</b> 1920x1080 (Full HD) или 2560x1440 (2K).<br>
-          <b>Если загружаешь гифку:</b> лучше до 1280x720 и весом до 5 МБ, иначе сайт будет лагать.
-        </p>
-      `;
-
-      $('#btnSaveColor').onclick = () => {
-        const col = $('#themeColor').value;
-        applyTheme(col);
-        $('#themeColorText').value = col;
-        toast('Цвет обновлен!');
-      };
-
-      $('#btnResetColor').onclick = () => {
-        const defaultColor = '#e01020';
-        applyTheme(defaultColor);
-        $('#themeColor').value = defaultColor;
-        $('#themeColorText').value = defaultColor;
-        toast('Цвет сброшен на красный!');
-      };
-
-      $('#themeColorText').oninput = (e) => {
-        const col = e.target.value;
-        if (col.match(/^#[0-9A-F]{6}$/i)) {
-          $('#themeColor').value = col;
-        }
-      };
-
-      $('#themeBg').onchange = async (e) => {
-        if (e.target.files[0]) {
-          try {
-            const base64 = await compressImage(e.target.files[0], 1920, 0.8, false);
-            applyBg(base64);
-            toast('Фон обновлен!');
-          } catch (err) {
-            toast('Ошибка загрузки фона');
-          }
-        }
-      };
-
-      $('#btnResetBg').onclick = () => {
-        applyBg(null);
-        toast('Фон сброшен');
-      };
-    } 
-    else if (currentSetTab === 'admin') {
-      content.innerHTML = `
-        <h3 class="set-title glow-text">Резервная копия базы дел</h3>
-        <div class="set-row">
-          <button class="btn" id="btnExport">⬇ Скачать JSON</button>
-          <label class="btn" style="cursor:pointer">
-            ⬆ Загрузить JSON
-            <input type="file" accept=".json,application/json" id="btnImport" hidden>
-          </label>
-        </div>
-        <p class="hint">Файл сохраняет все дела и фотографии (только для локального режима).</p>
-
-        <h3 class="set-title" style="color:#ff8b8b; margin-top:30px;">Опасная зона</h3>
-        <div class="set-row">
-          <button class="btn btn-danger" id="btnWipe">Удалить все дела</button>
-        </div>
-      `;
-
-      $('#btnExport').onclick = () => {
-        const blob = new Blob([JSON.stringify(players, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'darkrp3-files-' + new Date().toISOString().slice(0, 10) + '.json';
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-        toast('Резервная копия скачана');
-      };
-
-      $('#btnImport').onchange = e => {
-        const f = e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          try {
-            const arr = JSON.parse(r.result);
-            if (!Array.isArray(arr)) throw new Error('bad');
-            askConfirm(`Заменить все текущие дела загруженными (${arr.length} шт.)?`, () => {
-              players = arr;
-              localStorage.setItem('drp3_files', JSON.stringify(players));
-              renderCards();
-              renderSettings();
-              toast('Импортировано дел: ' + arr.length);
-            }, 'Заменить');
-          } catch(err){
-            toast('❌ Неверный файл резервной копии');
-          }
-        };
-        r.readAsText(f);
-        e.target.value = '';
-      };
-
-      $('#btnWipe').onclick = () => {
-        askConfirm('Удалить ВСЕ личные дела без возможности восстановления?', () => {
-          players = [];
-          localStorage.setItem('drp3_files', JSON.stringify(players));
-          renderCards();
-          renderSettings();
-          toast('Все дела удалены');
-        }, 'Удалить всё');
-      };
-    }
-  }
-
-  // Инициализация
-  try {
-    updateUI();
-    renderSettings();
-  } catch(e) {
-    console.error("Init Error", e);
-  }
-</script>
+<!-- ВПИШИТЕ СЮДА АДРЕС ВАШЕГО ВОРКЕРА (без / в конце) -->
+<script>window.WORKER_URL = "https://odrp3.deniskarpycev3.workers.dev";</script>
+<script type="module">const _0x45b5bc=_0x4c60;(function(_0x3587ab,_0x1ece1e){const _0x3f5c95=_0x4c60,_0x258938=_0x3587ab();while(!![]){try{const _0x244734=parseInt(_0x3f5c95(0x325))/0x1*(parseInt(_0x3f5c95(0x385))/0x2)+-parseInt(_0x3f5c95(0x424))/0x3+parseInt(_0x3f5c95(0x1b9))/0x4+-parseInt(_0x3f5c95(0x29d))/0x5*(parseInt(_0x3f5c95(0x26d))/0x6)+-parseInt(_0x3f5c95(0x25a))/0x7+parseInt(_0x3f5c95(0xe6))/0x8+-parseInt(_0x3f5c95(0x358))/0x9*(-parseInt(_0x3f5c95(0x2e7))/0xa);if(_0x244734===_0x1ece1e)break;else _0x258938['push'](_0x258938['shift']());}catch(_0x482bdf){_0x258938['push'](_0x258938['shift']());}}}(_0x2cd0,0x7473a));const firebaseConfig={'apiKey':_0x45b5bc(0x130)+_0x45b5bc(0x1f4)+_0x45b5bc(0x251)+_0x45b5bc(0x28d)+_0x45b5bc(0x232),'authDomain':_0x45b5bc(0x164)+_0x45b5bc(0x3a7)+_0x45b5bc(0x1c3)+_0x45b5bc(0x241),'projectId':_0x45b5bc(0x164)+_0x45b5bc(0x31a),'storageBucket':_0x45b5bc(0x164)+_0x45b5bc(0x3a7)+_0x45b5bc(0x197)+_0x45b5bc(0x1ae),'messagingSenderId':_0x45b5bc(0x13a)+_0x45b5bc(0x1de),'appId':_0x45b5bc(0x1f7)+_0x45b5bc(0x31e)+_0x45b5bc(0x3f1)+_0x45b5bc(0x30a)+_0x45b5bc(0x109)+'d','measurementId':_0x45b5bc(0x2c2)+_0x45b5bc(0x286)};let db,filesCollection,usersCollection,auth,onAuthStateChanged,signOut,signInWithCustomToken,useLocalStorage=![];try{const {initializeApp}=await import(_0x45b5bc(0x2c0)+_0x45b5bc(0x2e6)+_0x45b5bc(0xec)+_0x45b5bc(0x415)+_0x45b5bc(0x2ff)+_0x45b5bc(0x22f)+_0x45b5bc(0x383)+'s'),{getFirestore,collection,onSnapshot,addDoc,doc,updateDoc,deleteDoc,serverTimestamp,query,orderBy,getDoc,setDoc,getDocs,where}=await import(_0x45b5bc(0x2c0)+_0x45b5bc(0x2e6)+_0x45b5bc(0xec)+_0x45b5bc(0x415)+_0x45b5bc(0x2ff)+_0x45b5bc(0x22f)+_0x45b5bc(0x1a6)+_0x45b5bc(0x13e)),{getAuth,onAuthStateChanged:authState,signInWithCustomToken:signToken,signOut:signOutFn}=await import(_0x45b5bc(0x2c0)+_0x45b5bc(0x2e6)+_0x45b5bc(0xec)+_0x45b5bc(0x415)+_0x45b5bc(0x2ff)+_0x45b5bc(0x22f)+_0x45b5bc(0x1bd)+'js'),app=initializeApp(firebaseConfig);db=getFirestore(app),auth=getAuth(app),filesCollection=collection(db,_0x45b5bc(0x265)),usersCollection=collection(db,_0x45b5bc(0x285)),onAuthStateChanged=authState,signInWithCustomToken=signToken,signOut=signOutFn,window['fb']={'onSnapshot':onSnapshot,'addDoc':addDoc,'doc':doc,'updateDoc':updateDoc,'deleteDoc':deleteDoc,'serverTimestamp':serverTimestamp,'query':query,'orderBy':orderBy,'getDoc':getDoc,'setDoc':setDoc,'getDocs':getDocs,'where':where,'db':db,'filesCollection':filesCollection,'usersCollection':usersCollection};}catch(_0x581930){console[_0x45b5bc(0x1ff)](_0x45b5bc(0x404)+_0x45b5bc(0xcd)+_0x45b5bc(0x34f)+_0x45b5bc(0xdb)+_0x45b5bc(0x3d7)+_0x45b5bc(0x105),_0x581930),useLocalStorage=!![];}const $=_0x2a0603=>document[_0x45b5bc(0x38b)+_0x45b5bc(0x240)](_0x2a0603),$$=_0x917075=>[...document[_0x45b5bc(0x38b)+_0x45b5bc(0x19e)](_0x917075)];let players=JSON[_0x45b5bc(0x1e2)](localStorage[_0x45b5bc(0x16e)](_0x45b5bc(0xeb)+'es')||'[]'),currentUser=null,userProfile=null,isAdmin=![],editingId=null,currentAvatarBase64=null,currentPhotosBase64=[],currentDossier=null,confirmCb=null,profAvatarBase64=null,activeFilter=_0x45b5bc(0x293),commentCooldownTimer=null,customBgBase64=null,currentSetTab=_0x45b5bc(0x293);function compressImage(_0xb6011e,_0x12d0c5=0x320,_0x125468=0.7,_0x6f3430=![]){return new Promise((_0x5779e8,_0x1ecc24)=>{const _0x53522b=_0x4c60;if(_0xb6011e[_0x53522b(0xd0)]===_0x53522b(0x354)+'f'){const _0x34f9ff=new FileReader();_0x34f9ff[_0x53522b(0x329)]=_0x15910b=>_0x5779e8(_0x15910b[_0x53522b(0x1f5)][_0x53522b(0x236)]),_0x34f9ff[_0x53522b(0x2fa)]=_0x1ecc24,_0x34f9ff[_0x53522b(0x183)+_0x53522b(0x301)](_0xb6011e);return;}const _0x37c67f=new FileReader();_0x37c67f[_0x53522b(0x329)]=()=>{const _0x30f6f7=_0x53522b,_0x4109a5=new Image();_0x4109a5[_0x30f6f7(0x329)]=()=>{const _0x5599c7=_0x30f6f7,_0x5c2b69=document[_0x5599c7(0x346)+_0x5599c7(0x40b)](_0x5599c7(0x222)),_0x23ebf9=_0x5c2b69[_0x5599c7(0x177)+'xt']('2d');if(_0x6f3430){const _0x49d55b=Math[_0x5599c7(0x1df)](_0x4109a5[_0x5599c7(0x112)],_0x4109a5[_0x5599c7(0x37f)]);_0x5c2b69[_0x5599c7(0x112)]=Math[_0x5599c7(0x1df)](_0x12d0c5,_0x49d55b),_0x5c2b69[_0x5599c7(0x37f)]=_0x5c2b69[_0x5599c7(0x112)],_0x23ebf9[_0x5599c7(0x176)+'e'](_0x4109a5,(_0x4109a5[_0x5599c7(0x112)]-_0x49d55b)/0x2,(_0x4109a5[_0x5599c7(0x37f)]-_0x49d55b)/0x2,_0x49d55b,_0x49d55b,0x0,0x0,_0x5c2b69[_0x5599c7(0x112)],_0x5c2b69[_0x5599c7(0x37f)]);}else{const _0xd71727=Math[_0x5599c7(0x1df)](_0x12d0c5/_0x4109a5[_0x5599c7(0x112)],_0x12d0c5/_0x4109a5[_0x5599c7(0x37f)],0x1);_0x5c2b69[_0x5599c7(0x112)]=Math[_0x5599c7(0x221)](_0x4109a5[_0x5599c7(0x112)]*_0xd71727),_0x5c2b69[_0x5599c7(0x37f)]=Math[_0x5599c7(0x221)](_0x4109a5[_0x5599c7(0x37f)]*_0xd71727),_0x23ebf9[_0x5599c7(0x176)+'e'](_0x4109a5,0x0,0x0,_0x5c2b69[_0x5599c7(0x112)],_0x5c2b69[_0x5599c7(0x37f)]);}_0x5779e8(_0x5c2b69[_0x5599c7(0x25e)+'L'](_0x5599c7(0x16b)+'eg',_0x125468));},_0x4109a5[_0x30f6f7(0x124)]=_0x37c67f[_0x30f6f7(0x236)];},_0x37c67f[_0x53522b(0x183)+_0x53522b(0x301)](_0xb6011e);});}window[_0x45b5bc(0x3a4)]=function(_0x1397eb){const _0x45bc71=_0x45b5bc,_0x111f6f=document[_0x45bc71(0x346)+_0x45bc71(0x40b)](_0x45bc71(0x345));_0x111f6f[_0x45bc71(0x320)+'e']=_0x45bc71(0x3a4),_0x111f6f[_0x45bc71(0x43f)+_0x45bc71(0x2a4)]=_0x1397eb,document[_0x45bc71(0x21b)][_0x45bc71(0x39e)+_0x45bc71(0x14f)](_0x111f6f),requestAnimationFrame(()=>_0x111f6f[_0x45bc71(0x1be)+'t'][_0x45bc71(0x319)](_0x45bc71(0xc3))),setTimeout(()=>{const _0x1c6e3a=_0x45bc71;_0x111f6f[_0x1c6e3a(0x1be)+'t'][_0x1c6e3a(0x3db)](_0x1c6e3a(0xc3)),setTimeout(()=>_0x111f6f[_0x1c6e3a(0x3db)](),0x12c);},0xbb8);};function esc(_0x42fffb){const _0x2f1792=_0x45b5bc;return String(_0x42fffb??'')[_0x2f1792(0x1e8)](/[&<>"']/g,_0x1978bd=>({'&':_0x2f1792(0x258),'<':_0x2f1792(0x334),'>':_0x2f1792(0xc8),'\x22':_0x2f1792(0x3e5),'\x27':_0x2f1792(0x175)}[_0x1978bd]));}function initials(_0x374219){const _0x5dae13=_0x45b5bc;return((_0x374219||'?')[_0x5dae13(0x1e8)](/[^a-zA-Zа-яА-Я0-9]/g,'')[_0x5dae13(0x17e)](0x0,0x2)||'?')[_0x5dae13(0x2c9)+_0x5dae13(0xf7)]();}function openModal(_0x14f94e){const _0x2eee5c=_0x45b5bc;$(_0x14f94e)[_0x2eee5c(0x1be)+'t'][_0x2eee5c(0x319)](_0x2eee5c(0x40d));}function closeModal(_0x4c3661){const _0x3f30cb=_0x45b5bc;$(_0x4c3661)[_0x3f30cb(0x1be)+'t'][_0x3f30cb(0x3db)](_0x3f30cb(0x40d));}document[_0x45b5bc(0x226)+_0x45b5bc(0xc4)](_0x45b5bc(0x1ea),_0x39942b=>{const _0x283ac4=_0x45b5bc;if(_0x39942b[_0x283ac4(0x1f5)][_0x283ac4(0x261)](_0x283ac4(0x35b)+_0x283ac4(0x18d)))_0x39942b[_0x283ac4(0x1f5)][_0x283ac4(0x261)](_0x283ac4(0xf2))[_0x283ac4(0x1be)+'t'][_0x283ac4(0x3db)](_0x283ac4(0x40d));if(_0x39942b[_0x283ac4(0x1f5)][_0x283ac4(0x1be)+'t'][_0x283ac4(0x3bf)](_0x283ac4(0x2b9)))_0x39942b[_0x283ac4(0x1f5)][_0x283ac4(0x1be)+'t'][_0x283ac4(0x3db)](_0x283ac4(0x40d));}),document[_0x45b5bc(0x226)+_0x45b5bc(0xc4)](_0x45b5bc(0x450),_0x421a70=>{const _0x2e0511=_0x45b5bc;_0x421a70[_0x2e0511(0x310)]===_0x2e0511(0x10a)&&($$(_0x2e0511(0x24a)+_0x2e0511(0x353))[_0x2e0511(0x1cb)](_0x494916=>_0x494916[_0x2e0511(0x1be)+'t'][_0x2e0511(0x3db)](_0x2e0511(0x40d))),$(_0x2e0511(0x208)+'x')[_0x2e0511(0x1be)+'t'][_0x2e0511(0x3db)](_0x2e0511(0x40d)));});function askConfirm(_0x3e8868,_0x5603d4,_0x1307f6=_0x45b5bc(0x137)){const _0x44ca20=_0x45b5bc;$(_0x44ca20(0x218)+_0x44ca20(0x2f0))[_0x44ca20(0x43f)+_0x44ca20(0x2a4)]=_0x3e8868,$(_0x44ca20(0x1cd)+_0x44ca20(0xf9))[_0x44ca20(0x43f)+_0x44ca20(0x2a4)]=_0x1307f6,confirmCb=_0x5603d4,openModal(_0x44ca20(0x218)+_0x44ca20(0x138));}$(_0x45b5bc(0x1cd)+_0x45b5bc(0xf9))[_0x45b5bc(0x359)]=()=>{const _0x1eb469=_0x45b5bc;if(confirmCb)confirmCb();closeModal(_0x1eb469(0x218)+_0x1eb469(0x138));},$$(_0x45b5bc(0x2cb))[_0x45b5bc(0x1cb)](_0x374964=>{const _0x345607=_0x45b5bc;_0x374964[_0x345607(0x226)+_0x345607(0xc4)](_0x345607(0x1ea),()=>{const _0x1e2b87=_0x345607;$$(_0x1e2b87(0x2cb))[_0x1e2b87(0x1cb)](_0x4aa2db=>_0x4aa2db[_0x1e2b87(0x1be)+'t'][_0x1e2b87(0x3db)](_0x1e2b87(0x163))),$$(_0x1e2b87(0xf3)+_0x1e2b87(0x3a9))[_0x1e2b87(0x1cb)](_0x5a8309=>_0x5a8309[_0x1e2b87(0x1be)+'t'][_0x1e2b87(0x3db)](_0x1e2b87(0x163))),_0x374964[_0x1e2b87(0x1be)+'t'][_0x1e2b87(0x319)](_0x1e2b87(0x163));const _0x183726=_0x1e2b87(0x1e9)+_0x374964[_0x1e2b87(0x174)][_0x1e2b87(0x227)],_0x4c4da2=document[_0x1e2b87(0x390)+_0x1e2b87(0x45e)](_0x183726);if(_0x4c4da2)_0x4c4da2[_0x1e2b87(0x1be)+'t'][_0x1e2b87(0x319)](_0x1e2b87(0x163));if(_0x374964[_0x1e2b87(0x174)][_0x1e2b87(0x227)]===_0x1e2b87(0x28e))renderSettings();});}),$(_0x45b5bc(0x172)+_0x45b5bc(0x13c)+'r')[_0x45b5bc(0x359)]=_0x42e2a1=>{const _0xbfe88c=_0x45b5bc;_0x42e2a1[_0xbfe88c(0x413)+_0xbfe88c(0x28b)](),$(_0xbfe88c(0x3cb)+_0xbfe88c(0x388))[_0xbfe88c(0x2db)][_0xbfe88c(0x21a)]=_0xbfe88c(0x451),$(_0xbfe88c(0x393)+_0xbfe88c(0x328))[_0xbfe88c(0x2db)][_0xbfe88c(0x21a)]=_0xbfe88c(0x34a),$(_0xbfe88c(0x3bb)+'le')[_0xbfe88c(0x43f)+_0xbfe88c(0x2a4)]=_0xbfe88c(0x3d3)+_0xbfe88c(0x2be);},$(_0x45b5bc(0x172)+_0x45b5bc(0x17b))[_0x45b5bc(0x359)]=_0x461962=>{const _0x20851e=_0x45b5bc;_0x461962[_0x20851e(0x413)+_0x20851e(0x28b)](),$(_0x20851e(0x393)+_0x20851e(0x328))[_0x20851e(0x2db)][_0x20851e(0x21a)]=_0x20851e(0x451),$(_0x20851e(0x3cb)+_0x20851e(0x388))[_0x20851e(0x2db)][_0x20851e(0x21a)]=_0x20851e(0x34a),$(_0x20851e(0x3bb)+'le')[_0x20851e(0x43f)+_0x20851e(0x2a4)]=_0x20851e(0x12c);};function _0x4c60(_0x531191,_0xe5fa0f){_0x531191=_0x531191-0xbd;const _0x2cd075=_0x2cd0();let _0x4c6012=_0x2cd075[_0x531191];if(_0x4c60['USwxqr']===undefined){var _0x2c2e42=function(_0x5339d8){const _0x415589='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x539692='',_0x581930='';for(let _0x2a0603=0x0,_0x917075,_0xb6011e,_0x12d0c5=0x0;_0xb6011e=_0x5339d8['charAt'](_0x12d0c5++);~_0xb6011e&&(_0x917075=_0x2a0603%0x4?_0x917075*0x40+_0xb6011e:_0xb6011e,_0x2a0603++%0x4)?_0x539692+=String['fromCharCode'](0xff&_0x917075>>(-0x2*_0x2a0603&0x6)):0x0){_0xb6011e=_0x415589['indexOf'](_0xb6011e);}for(let _0x125468=0x0,_0x6f3430=_0x539692['length'];_0x125468<_0x6f3430;_0x125468++){_0x581930+='%'+('00'+_0x539692['charCodeAt'](_0x125468)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x581930);};_0x4c60['bZdmkO']=_0x2c2e42,_0x4c60['AozwWm']={},_0x4c60['USwxqr']=!![];}const _0xc890ac=_0x2cd075[0x0];_0x4c60['dNsDOb']!==_0xc890ac&&(_0x4c60['AozwWm']={},_0x4c60['dNsDOb']=_0xc890ac);const _0x185db3=_0x4c60['AozwWm'][_0x531191];return _0x185db3===undefined?(_0x4c6012=_0x4c60['bZdmkO'](_0x4c6012),_0x4c60['AozwWm'][_0x531191]=_0x4c6012):_0x4c6012=_0x185db3,_0x4c6012;}async function callWorker(_0x1eeeec,_0x3bdaa7){const _0x1a9f5e=_0x45b5bc,_0x113589=await fetch(window[_0x1a9f5e(0x35a)+'RL']+_0x1eeeec,{'method':_0x1a9f5e(0x1fb),'headers':{'Content-Type':_0x1a9f5e(0x16c)+_0x1a9f5e(0x21d)},'body':JSON[_0x1a9f5e(0x3e9)+'y'](_0x3bdaa7)});return _0x113589[_0x1a9f5e(0x2bb)]();}$(_0x45b5bc(0x335)+_0x45b5bc(0x201))[_0x45b5bc(0x359)]=async()=>{const _0x1985d9=_0x45b5bc,_0x5840a7=$(_0x1985d9(0x2ca)+'er')[_0x1985d9(0x40a)][_0x1985d9(0x2f3)](),_0x4c7883=$(_0x1985d9(0x1f1)+'ss')[_0x1985d9(0x40a)][_0x1985d9(0x2f3)]();if(!_0x5840a7||!_0x4c7883)return toast(_0x1985d9(0x367)+_0x1985d9(0x23b)+'ля');if(useLocalStorage)return toast(_0x1985d9(0x364)+_0x1985d9(0x3c3)+_0x1985d9(0x3a1)+'а');try{const _0x5be980=await callWorker(_0x1985d9(0x30c),{'login':_0x5840a7,'password':_0x4c7883});if(_0x5be980[_0x1985d9(0x3aa)])return toast(_0x5be980[_0x1985d9(0x3aa)]);await signInWithCustomToken(auth,_0x5be980[_0x1985d9(0x39c)]),$(_0x1985d9(0x1f1)+'ss')[_0x1985d9(0x40a)]='',closeModal(_0x1985d9(0x41e)+'al'),toast(_0x1985d9(0x3e3)+'!');}catch(_0x25f7e6){console[_0x1985d9(0x3aa)](_0x25f7e6),toast(_0x1985d9(0x3d0)+_0x1985d9(0x348));}},$(_0x45b5bc(0x398)+_0x45b5bc(0x1f2))[_0x45b5bc(0x359)]=async()=>{const _0x3499dd=_0x45b5bc,_0x351d2c=$(_0x3499dd(0x189))[_0x3499dd(0x40a)][_0x3499dd(0x2f3)](),_0x549dd8=$(_0x3499dd(0x1ec))[_0x3499dd(0x40a)][_0x3499dd(0x2f3)]();if(!_0x351d2c||!_0x549dd8)return toast(_0x3499dd(0x367)+_0x3499dd(0x23b)+'ля');if(_0x549dd8[_0x3499dd(0xd8)]<0x6)return toast(_0x3499dd(0x168)+_0x3499dd(0x165)+_0x3499dd(0x3ea)+_0x3499dd(0x2f8)+_0x3499dd(0x410));if(useLocalStorage)return toast(_0x3499dd(0x364)+_0x3499dd(0x3c3)+_0x3499dd(0x3a1)+'а');try{const _0x5ab793=await callWorker(_0x3499dd(0xd4)+'r',{'login':_0x351d2c,'password':_0x549dd8});if(_0x5ab793[_0x3499dd(0x3aa)])return toast(_0x5ab793[_0x3499dd(0x3aa)]);toast(_0x3499dd(0x21e)+_0x3499dd(0x154)+_0x3499dd(0x2ed)),$(_0x3499dd(0x172)+_0x3499dd(0x17b))[_0x3499dd(0x1ea)](),$(_0x3499dd(0x2ca)+'er')[_0x3499dd(0x40a)]=_0x351d2c,$(_0x3499dd(0x1f1)+'ss')[_0x3499dd(0x40a)]=_0x549dd8;}catch(_0x5615cb){console[_0x3499dd(0x3aa)](_0x5615cb),toast(_0x3499dd(0x1e0)+_0x3499dd(0x14a)+'ии');}},$$(_0x45b5bc(0x202)+_0x45b5bc(0x3cd)+'in')[_0x45b5bc(0x1cb)](_0x2e0a85=>_0x2e0a85[_0x45b5bc(0x359)]=()=>{const _0x5398f2=_0x45b5bc,_0x1ef1e5=crypto[_0x5398f2(0x10f)+'ID']();sessionStorage[_0x5398f2(0x22e)](_0x5398f2(0x17c)+_0x5398f2(0x153),_0x1ef1e5),location[_0x5398f2(0x429)]=window[_0x5398f2(0x35a)+'RL']+(_0x5398f2(0x356)+_0x5398f2(0x36e)+'=')+_0x1ef1e5;}),$(_0x45b5bc(0x417)+_0x45b5bc(0x210))[_0x45b5bc(0x446)]=async _0x2e8808=>{const _0x3ad746=_0x45b5bc;_0x2e8808[_0x3ad746(0x1f5)][_0x3ad746(0x29f)][0x0]&&(profAvatarBase64=await compressImage(_0x2e8808[_0x3ad746(0x1f5)][_0x3ad746(0x29f)][0x0],0x12c,0.8,!![]),$(_0x3ad746(0x417)+_0x3ad746(0x419))[_0x3ad746(0x2d4)+'L']=(_0x3ad746(0xe8)+'=\x22')[_0x3ad746(0x3f9)](esc(profAvatarBase64),'\x22>'));},$(_0x45b5bc(0x115)+_0x45b5bc(0x27d))[_0x45b5bc(0x359)]=async()=>{const _0x4afe60=_0x45b5bc,_0x4a3a81=$(_0x4afe60(0x107)+'k')[_0x4afe60(0x40a)][_0x4afe60(0x2f3)]();if(!_0x4a3a81)return toast(_0x4afe60(0x33c)+_0x4afe60(0x44a));if(useLocalStorage||!currentUser)return;try{await window['fb'][_0x4afe60(0x12e)+'c'](window['fb'][_0x4afe60(0x302)](window['fb']['db'],_0x4afe60(0x285),currentUser[_0x4afe60(0x2f2)]),{'nick':_0x4a3a81,'avatar':profAvatarBase64}),userProfile[_0x4afe60(0x29b)]=_0x4a3a81,userProfile[_0x4afe60(0x391)]=profAvatarBase64,currentUser[_0x4afe60(0x29b)]=_0x4a3a81,toast(_0x4afe60(0x423)+_0x4afe60(0x32d)),closeModal(_0x4afe60(0xc5)+_0x4afe60(0x138)),updateUI(),renderCards();}catch(_0x431afa){toast(_0x4afe60(0x1ca)+_0x4afe60(0x18c)+_0x4afe60(0xc7)+'я');}};function updateUI(){const _0x50b523=_0x45b5bc,_0x5251d3=$(_0x50b523(0x281)+_0x50b523(0x20b));_0x5251d3[_0x50b523(0x2d4)+'L']='',userProfile&&(_0x5251d3[_0x50b523(0x2d4)+'L']+=(_0x50b523(0xf1)+_0x50b523(0x3e1)+_0x50b523(0x223)+_0x50b523(0x1b4)+_0x50b523(0x110)+_0x50b523(0x30f))[_0x50b523(0x3f9)](esc(userProfile[_0x50b523(0x29b)]),_0x50b523(0x342)+_0x50b523(0x420))),!currentUser?(_0x5251d3[_0x50b523(0x2d4)+'L']+=_0x50b523(0x100)+_0x50b523(0x26a)+_0x50b523(0x1d8)+_0x50b523(0x276)+_0x50b523(0x3d5)+_0x50b523(0x134)+_0x50b523(0x2b0)+_0x50b523(0x225),$(_0x50b523(0x246)+_0x50b523(0x43c))[_0x50b523(0x359)]=()=>{const _0x3104cd=_0x50b523;$(_0x3104cd(0x3cb)+_0x3104cd(0x388))[_0x3104cd(0x2db)][_0x3104cd(0x21a)]=_0x3104cd(0x34a),$(_0x3104cd(0x393)+_0x3104cd(0x328))[_0x3104cd(0x2db)][_0x3104cd(0x21a)]=_0x3104cd(0x451),$(_0x3104cd(0x3bb)+'le')[_0x3104cd(0x43f)+_0x3104cd(0x2a4)]=_0x3104cd(0x12c),openModal(_0x3104cd(0x41e)+'al');},$(_0x50b523(0x368)+'te')[_0x50b523(0x2db)][_0x50b523(0x21a)]=_0x50b523(0x451)):(_0x5251d3[_0x50b523(0x2d4)+'L']+=_0x50b523(0x100)+_0x50b523(0x26a)+_0x50b523(0xea)+_0x50b523(0x300)+_0x50b523(0x200)+_0x50b523(0x36f)+_0x50b523(0x1a0)+_0x50b523(0x23c)+_0x50b523(0x2d0)+_0x50b523(0x283)+_0x50b523(0x287),currentUser[_0x50b523(0x1e3)]?(_0x5251d3[_0x50b523(0x2d4)+'L']=_0x50b523(0x3b3)+_0x50b523(0x392)+_0x50b523(0x209)+_0x50b523(0xfa)+_0x50b523(0x2ea)+_0x50b523(0x33a)+_0x50b523(0x169)+_0x50b523(0x309)+_0x50b523(0x249)+_0x50b523(0x35d)+_0x50b523(0x3da)+'>'+_0x5251d3[_0x50b523(0x2d4)+'L'],$(_0x50b523(0x368)+'te')[_0x50b523(0x2db)][_0x50b523(0x21a)]=_0x50b523(0x14d)+_0x50b523(0x3d8)):$(_0x50b523(0x368)+'te')[_0x50b523(0x2db)][_0x50b523(0x21a)]=_0x50b523(0x451)),$(_0x50b523(0x3a2)+_0x50b523(0x454))&&($(_0x50b523(0x3a2)+_0x50b523(0x454))[_0x50b523(0x359)]=()=>{const _0x22ecbe=_0x50b523;$(_0x22ecbe(0x107)+'k')[_0x22ecbe(0x40a)]=userProfile[_0x22ecbe(0x29b)],$(_0x22ecbe(0xf6)+_0x22ecbe(0x1a2)+'y')[_0x22ecbe(0x43f)+_0x22ecbe(0x2a4)]=currentUser[_0x22ecbe(0x389)][_0x22ecbe(0x463)+'th'](_0x22ecbe(0x117))?_0x22ecbe(0x375)+_0x22ecbe(0x295)+'rd':currentUser[_0x22ecbe(0x389)],profAvatarBase64=userProfile[_0x22ecbe(0x391)],$(_0x22ecbe(0x417)+_0x22ecbe(0x419))[_0x22ecbe(0x2d4)+'L']=profAvatarBase64?(_0x22ecbe(0xe8)+'=\x22')[_0x22ecbe(0x3f9)](esc(profAvatarBase64),'\x22>'):_0x22ecbe(0x3f4)+_0x22ecbe(0x24d),openModal(_0x22ecbe(0xc5)+_0x22ecbe(0x138));}),$(_0x50b523(0x30d)+'ut')&&($(_0x50b523(0x30d)+'ut')[_0x50b523(0x359)]=async()=>{const _0x228a4b=_0x50b523;await signOut(auth),toast(_0x228a4b(0x1c9));});}function renderCards(){const _0x4f3c4b=_0x45b5bc,_0x1c0d55=($(_0x4f3c4b(0x1f6))[_0x4f3c4b(0x40a)]||'')[_0x4f3c4b(0x351)+_0x4f3c4b(0xf7)](),_0x4f893c=players[_0x4f3c4b(0x36a)](_0x2f3eef=>{const _0x11c9d5=_0x4f3c4b,_0x79757f=(_0x2f3eef[_0x11c9d5(0x29b)]||'')[_0x11c9d5(0x351)+_0x11c9d5(0xf7)]()[_0x11c9d5(0x3f8)](_0x1c0d55)||(_0x2f3eef[_0x11c9d5(0x440)+'on']||'')[_0x11c9d5(0x351)+_0x11c9d5(0xf7)]()[_0x11c9d5(0x3f8)](_0x1c0d55),_0x5c6d8c=activeFilter===_0x11c9d5(0x293)||(_0x2f3eef[_0x11c9d5(0x440)+'on']||'')[_0x11c9d5(0x2f3)]()===activeFilter;return _0x79757f&&_0x5c6d8c;}),_0x4595e5=$(_0x4f3c4b(0x32e)),_0xc8e990=$(_0x4f3c4b(0x2d9));_0x4595e5[_0x4f3c4b(0x2d4)+'L']=_0x4f893c[_0x4f3c4b(0x27f)](_0x2b105d=>(_0x4f3c4b(0x1eb)+_0x4f3c4b(0x1c7)+_0x4f3c4b(0x431)+_0x4f3c4b(0x340)+'=\x22')[_0x4f3c4b(0x3f9)](esc(_0x2b105d['id']),_0x4f3c4b(0x22b)+_0x4f3c4b(0x290)+_0x4f3c4b(0x3c6)+_0x4f3c4b(0x102)+_0x4f3c4b(0xc9))[_0x4f3c4b(0x3f9)](_0x2b105d[_0x4f3c4b(0x391)]?(_0x4f3c4b(0xe8)+'=\x22')[_0x4f3c4b(0x3f9)](esc(_0x2b105d[_0x4f3c4b(0x391)]),_0x4f3c4b(0x362)+'>'):(_0x4f3c4b(0x3af)+_0x4f3c4b(0x259)+_0x4f3c4b(0x214))[_0x4f3c4b(0x3f9)](initials(_0x2b105d[_0x4f3c4b(0x29b)]),_0x4f3c4b(0x2e8)),_0x4f3c4b(0xf1)+_0x4f3c4b(0x366)+_0x4f3c4b(0x2ab)+_0x4f3c4b(0x3af)+_0x4f3c4b(0x1d6)+_0x4f3c4b(0x17a)+_0x4f3c4b(0x3fd))[_0x4f3c4b(0x3f9)](esc(_0x2b105d[_0x4f3c4b(0x29b)]),_0x4f3c4b(0x3c7)+_0x4f3c4b(0xc9))[_0x4f3c4b(0x3f9)](_0x2b105d[_0x4f3c4b(0x440)+'on']?(_0x4f3c4b(0x3af)+_0x4f3c4b(0xc6)+'\x22>')[_0x4f3c4b(0x3f9)](esc(_0x2b105d[_0x4f3c4b(0x440)+'on']),_0x4f3c4b(0x2e8)):'',_0x4f3c4b(0x1eb)+_0x4f3c4b(0x402)+'\x20\x20'))[_0x4f3c4b(0x39f)](''),_0x4f893c[_0x4f3c4b(0xd8)]?(_0x4595e5[_0x4f3c4b(0x2db)][_0x4f3c4b(0x21a)]=_0x4f3c4b(0x1d2),_0xc8e990[_0x4f3c4b(0x2db)][_0x4f3c4b(0x21a)]=_0x4f3c4b(0x451)):(_0x4595e5[_0x4f3c4b(0x2db)][_0x4f3c4b(0x21a)]=_0x4f3c4b(0x451),_0xc8e990[_0x4f3c4b(0x2db)][_0x4f3c4b(0x21a)]=_0x4f3c4b(0x34a),_0xc8e990[_0x4f3c4b(0x38b)+_0x4f3c4b(0x240)]('h3')[_0x4f3c4b(0x43f)+_0x4f3c4b(0x2a4)]=players[_0x4f3c4b(0xd8)]?_0x4f3c4b(0x3df)+_0x4f3c4b(0x36b)+'о':_0x4f3c4b(0x12f)+_0x4f3c4b(0x207),_0xc8e990[_0x4f3c4b(0x38b)+_0x4f3c4b(0x240)]('p')[_0x4f3c4b(0x43f)+_0x4f3c4b(0x2a4)]=players[_0x4f3c4b(0xd8)]?_0x4f3c4b(0x26e)+_0x4f3c4b(0x257)+_0x4f3c4b(0x15e)+_0x4f3c4b(0x2a5)+_0x4f3c4b(0x400)+_0x4f3c4b(0x3c2):currentUser?_0x4f3c4b(0x32a)+_0x4f3c4b(0x425)+_0x4f3c4b(0x40e)+_0x4f3c4b(0x461)+_0x4f3c4b(0x142)+_0x4f3c4b(0x37e)+_0x4f3c4b(0x44f)+_0x4f3c4b(0x2ad):_0x4f3c4b(0x2d7)+_0x4f3c4b(0x39a)+_0x4f3c4b(0x33b)+_0x4f3c4b(0x3b7)+_0x4f3c4b(0x344)+_0x4f3c4b(0x41a)+_0x4f3c4b(0x2ad));}function _0x2cd0(){const _0x252859=['mJqWCKnLAeXt','C3bHBIbJBge','zMLSzxm','0l3qTngd0lxqVngl0lKG','BhvLpsi','DhrVBIbJBge','CNnVCJPWB2K','zw50','0l7rGsdqV9c+0lJrGDc6','0jlrIYdqVDc1inc80l4','0lxqU9cWinc4inge0l4','pc9ZCgfUpGO','zw50lwnVBNq','ihr5Cgu9iMm','icaGicaGica','0ldqTDgi0yWG0lpqUnge','0lJqS9ga0l7qUTcWlG','0yVqTsdqTnc10lVqSca','i2vKAxrVCLq','pTcs0l7qUDgc0lG8lW','yNrUlwrHBMC','ChvZAa','zt0Iy29SB3i','CZOGzMXLEc0','0ldrGnc40lGUpc9W','0lhqVTgc0ldrGTgminc0','oInMzJHIogi','yMvSpGOGica','Bw9KywW','B2rHBa','ANnVBG','0llqVTgb0yhrGTcW0l3qVG','iIb0AxrSzt0','0yBqUngp','Dxr0B24Gy2W','Ahr0Chm6lY8','0lRqVTc80lZqTDc90ylqSa','rY1yntbnu1O','Dw5ZAgLMDa','0lRrGTc40ydqVTcY0ldrGG','qM9KEq','Ahq6mJbWEci','0j7rInc40lhqUTcWoIa','zg93BMXVywq','Dg9vChbLCKm','i2XVz2LUvxm','lNrHyG','0y8G0lRqVTc/0lJrJYa','iMzPBguIige','C3vIC3rYAw4','lNbYB2yTyNq','oJHWEdSIpTcs','B3n0q29TBwu','C3jJpsi','zsiGywnJzxa','Aw5Uzxjive0','0ydqUnc5inc00l7qSDcW','Dg9ju09tDhi','0jlqVTc50ltqUngc0luG','Dgv4Da','i2vTChr5','0lGG0lFqSncZ0ydrG9c2','C3r5Bgu','BgfZDenVBw0','B25PBNb1Da','DxrOB3iTDge','B3CIpGOGica','iIbKyxrHlxq','z2v0qxr0CMK','icaGphaGC3q','Dxr0B24+','iMDSB3CTDgu','pGOGicaG','D3D3lMDZDge','mJyWyvLZtfHS','pc9KAxy+','0kpqUTcW0lBqUngc0luG','iM1HCMDPBI0','y3vYC29Y','B21Tzw50lwq','0jlqVTc50ltqUngc0luU','ysi+cIaGica','BNqIpTcE0ylqV9ga','vgv4Da','BM93','DwLK','DhjPBq','icaGpha+','0lxqVDc90yVqVnc4icG','BtOXnNb4oYi','iIbKyxrHlwK','0l3qTDc1idyG0yhqUa','icaGpc9KAxy','B25LCNjVCG','0lhrGnc+0yhqUngc0yWG','Bgv4lwrPCMu','0ldqVDc40lu8l2G0','0l4G0lVqVTc60ldqU9gm','ANmVmtaUoc4','yw5NzxiIigK','DgfvuKW','zg9J','0lZqTDc90ylqSnga0lJqUq','BIi+0jtqU9gpincW','y2nLChq9iMK','EdSIpTcE0l/qSngb','i2j0BKv4Cg8','0llqU9c10l0H','BIbJBgfZCZ0','mMvMy2fKnMm','0yFqSngb0ylqVIe','l2XVz2LU','i2j0BKXVz28','DgHLBG','AwXLiJ7WN5gKia','A2v5','ica8yNv0Dg8','0laG0lFqSncZ0ydrG9c2','CZ0IC2v0lxq','pTcG0lxqT9c10ydqSTc9','0ydrG9c30lJrGTgmieO','ywrTAw4','lgfWCgXPy2e','BIbIDg4TChi','ywrK','ogu1','DJ4kcIaGica','C0jVEa','Axn0iJ48l2q','ntaYmJK2oNC','icaGicaGpgG','y2XHC3noyw0','EdeWodaGkey','idXSywjLBca','0ytqUnc70yW','AwvYlxbYB2y','m2TiAwfftG','0yhqUTcW0yFqSnc90la','i3nLDhrPBMC','CLnLy3rPB24','B25SB2fK','0j3qSnc20lZqUngc0luG','0khqUngb0ylqTDc80la','yxrHCG','0l7qSDc90l7qSTc70lxqVq','i2DYAwq','ls10AgvTzs0','z2v0swruB2S','mYbJBgfZCZ0','CZ0IC2vJDgK','B21Tzw50C0W','jMX0oW','i2j0BKrVtg8','DhLSzt0IywW','Dg5jBxbVCNq','Dg5fEhbVCNq','C3m9iNnLDc0','CMLNAhq6mta','0l0G0lGG0yhqVTc30lq','0jlqSTc10ltqUngc0luG','icaGidXOmYa','0kBqSTc10yiG0yhqSDga','DgLVBI9QC28','igrHDgeTAwq','AgfZlwn1C3q','pc9IDxr0B24','C2vYDMvYvgK','0llqVTc1inc70lJrH9c9','zgL2','y3jLyxrLrwW','zg9JCW','0yxqVTc00laU','y29SB3iTzge','yMXVy2S','EhqIihbSywm','iJ7qMTc+0lZqVnc10l0','ywXSzxj5iJ4','l2XHyMvSpGO','incF0lxrGnc10yxqVTc0','psjJB2XVCJO','Dg9mB3DLCKm','sYKUpgjYpGO','CgvU','Aw1Hz2uVz2K','0lxrGIdqSTgb0luG0lq','l2rPC2nVCMq','0ytqVTc90la','mtC3nde3yK90zMTX','B25JBgLJAW','v09ss0vsx1u','w2rHDgeTy2W','ywjZiJ4kica','C3bHBJ7qKncu0jW','B24IpGOGica','Bg9Yvgv4Da','yxnZpsjZzxq','icaGpc9WpGO','iIbHBhq9iIi','0ylqVTcZ0ydqSnge0lJqUa','0jhqSnc30laG0ltqSnc9','EhqIpTcE0l/qUngb','idWVzgL2pGO','0jFqSnc/0l7qU9c90lJrGG','i2j0BKnYzwe','i2j0BKvKAxq','zMLSDgvY','0luG0l3qSnc50ltqTDc9','oYb0zxH0lwe','AdqGy2XHC3m','l3n0yxj0p24','z291DciGC3q','zw50iJ4kica','0yhrJcdqT9cW0lprGngd','zujNiIbOAwq','0kpqTncW0lVqUngc0yWG','iIbPzd0IBMu','0jlrHDc+0lqG0yFqTDga','inc40lVqUcdqS9c40yq','EwXLpsjMB24','icaGica8zgK','CgfUigLKpsi','y2XHC3m9iMm','ig1HCMDPBI0','CNuTuLu','B3CTDgv4Dci','0l7qSDcW0llqUngc0yWG','AgvPz2H0','ingh0ylqVTcX0ySG0l4','Dc1YB3CIihm','0kBqSTc10yiG0l7qSDc9','C2uTyxbWlMO','lwrHBMDLCIi','ndi5oda2A2LNrgvT','cGOGicaGica','0jtqTDc70l4G0l7qSDc9','y3rPB24','Bg9NAw4','DgLVBIi+cIa','CxvLCNLtzwW','Cgu9iNrLEhq','i3nLDenVBNq','0jlrGDc1inc00lxqU9cW','ideYodb4nZi','z2v0rwXLBwu','yxzHDgfY','yxnZpsjHzg0','i3jLz2LZDgu','AxyGy2XHC3m','0yu8l2j1DhrV','inc60l7qVnc80lxqVDgc','0jtqTDc70l4G0yhqVTc3','i2j0BKrVuMu','Aw9U','0lRqSnc6incW0ltqVnc4','i2j0BLbVC3q','Dg9Rzw4','zxiTAgvHzci','yxbWzw5Kq2G','AM9PBG','iIbKyxrHlxa','0l7qTnc60lVrJTgh0lxqVq','i2j0BLbYB2y','Bg9N','Dg9HC3q','BgfZCZ0IC2u','B2XVCIiGC3q','ogu1lMzPCMu','Dd0IlMPZB24','DgvUDa','zxjYB3i','0l7qUTcWinc90lxrGI4','lw11DgvKktS','zxqTDgL0Bgu','nd4kicaGica','pgrPDIbJBge','0ydqSnc30lZqTDgaoJW','lMnHCMq','yNv0Dg9UiIa','phnWyw4Gy2W','0j7rGTc/0ydqSncY0lJrGG','Cgf0Ag5HBwu','zsi+','0ldqUDgc0luG0l/qTDga','C3m9iMrVC3m','0jJqS9ga0l7qUG','psjIDg4Iihm','i2f1DgHuAxq','BNqIpTcK0ldqUDc7','ica8Cd4','lMnVBw1LBNq','y29UDgfPBNm','ys1Pzd0I','psj0AgvTzum','0lVrJngc0yaU','0l3rI9gfinc90luG0l8','Awq9iNrOzw0','icaGicaGpgi','y2XHC3m9iMe','pc9KAxy+cIa','zw50vgLTzq','Dg4Iihn0EwW','B3vUDci+','i2XVz2LUu2u','iInLmdeWmJa','y29Yzc1SB2C','y29SB3iTBgK','CMvWBgfJzvm','0j7rInc40lhqUTcWincY','0l4G0l/qTDga0lxqT9cW','BgfZCZ0IAw4','0kdqTDcZ0lJrGDgc0ydqSa','Aw4TyM90Dg8','Awq9iMj0BK8','l2i+ide5mJa','0yZqVDgl0lKG0ydqTDc2','Bgv4','0ydqUcdqVTgc0l/rGncW','0jJqNtWVC3bHBG','CMvTB3zL','0yxqVTc00laG0yFqTDga','0l7rInc10l0G0l3qSca','0ylrJcdqUTc+0lZqVnc1','0j3qUngh0lxqS9c+inc9','Bg9Y','idXIDxr0B24','AxnJB3jKiq','0jlrIYdqSTc+0yJqU9c4','Awq9iMj0BLa','jNf1B3q7','zw50sw5WDxq','AgfZ','Ag90BZ0I','C3rYAw5NAwy','0ylrJcdqVDc1inc80lu','CgHVDg8','C2v0uhjVCgu','pJWVzgL2pGO','icaGidXKAxy','lwnPzd0I','0lRrGncW0yhqVDgl0lKH','zwi6zJK4yJK','igLKpsjZzxq','DgHLBwvFy28','phnWyw4+0l3qTq','0ydqTDc20lJqVncWks4','0ltqVnc40l3qSdWVyG','0l3qScdqUTga0ldrGDc9','Aw5JBhvKzxm','y29Uy2f0','0yWG0llrGDc1inc00lu','CJPWB2LUDgu','y3jLyxrLt2i','EhqIpG','yJ7qOnc10lRqVTc80lu','icaGicaGpc8','0laG0lJqU9c4inge0lG','pc9WpGOkica','l2rPDJ4kica','rwrPDerVC3m','0j7rInc40lhqUTcWiey','B2XVCIiGAwq','zgvUpGOGica','zgf0ys1YBt0','CMvHzefZvgu','phaGC3r5Bgu','DMfSDwu','zw1LBNq','CZ0Iy29TBwu','B3bLBG','0ylrJcdqU9c40yFqVDc+','zgfYA3jWmY0','0lZqSTc+0lVqVTcY','incY0yhqTsdrGTc10lO','0j3qVTcY0l7qTsdqU9c4','ChjLDMvUDeq','lxjVDYi+cIa','zMLYzwjHC2u','BgfZCZ0Iz2W','i3bYB2zbDMe','Ede0ndaGkdi','uhjLDMLLDW','0l7qTsdqTnc10lVqVIa','iIb2ywX1zt0','iJ7INi4G0kdqTDc00la','BgfZCZ0Iyxy','i2f1DgHnB2q','0yVqUsdrHncW0lNqUYa','pGOGicaGica','z2v0','Bwf0y2G','0j/rGnc+0ytqUnc70yWG','mtGYnJuXn1rHu2TVEa','WQVVViSG0khqVTc30ltqSa','y2XHC3m9iMC','0ydqUnc5ingd0ltqSnc7','BIiGAwq9iMi','AhjLzG','0l48l3nWyw4+','icaGica','icaGpgG0igm','BgvJDgLVBG','iNnLy3rPB24','0jRqVTc80lZqTDc90ylqSa','lwjHzgDLiJ4','CZ0Iy2fYzci','i2j0BLjLC2u','iJ7IRiCG0khqUTcW0yC','CMv2B2TLt2i','iMrVC3nPzxi','0kdqTDc00ldqUTgc0lJrGa','icaGica8yNu','0yhrGTcW0llqU9gp0ylrJa','lxrHyIa','i25LD0nVBw0','ingh0lxqVcdqUnc30li','qxv0Aa','ChjPBwfYEsi','y2XHC3m9iNm','Dgv4DenVBNq','ChjVzMvZC2K','ingb0ldqUDgc0laGka','D2vK','0lhqTDc3incY0l7qT9c8','icaGidWVBge','ChG7iJ7qPnc+0l0','B25JAgfUz2u','igLKpsjIDg4','lwrLBa','B3iIpG','0l3qUnc6','y2f0y2G','B21Tzw50lwK','AwvYiIbKyxq','yxnZpsjKB3m','0l/qTDga0llqVTcZ0l4G','A2v5zg93BG','BM9Uzq','z2LUlxrVCdO','0ytqVTc9pc9IDxq','AwXL','zurVC3nPzxi','y2LK','C3m9iMnVBw0','i2j0BKrLBgu','Aw5WDxqGy2W','icaGidXWigm','0lxrGDgc0lxqVtWVAa','0ytqVTc9ingb0lVqUngi','0yW8l2j1DhrV','BNrcEuLK','zgvZyW','yxv0Ag9Yswq','0luG0ltqTDc70l7cUYW','i2zbDMf0yxi','C3rHCNrZv2K','pTcJ0lhrGncW0ylrJca','u3rYAw5N','pTcF0ydqUnc80lxqVDc4','zt0Iy3vYC28','ingb0l7rHDga0ldqVDgp','0khqVTgf0ydqSnc90lxqVq','oYbTyxjNAw4','pJWVzgL2pG','iNnLDc10Axq','C2HVDW','tgLZDgvUzxi','i3bYB2zPBgu','C3m9iNbYB2y','0y8G0l/rGnc+0ytqUnc7','jMD0oW','icaGicaGia','pc9IpJWVzgK','0ydqSncY0lVrJ9gc0yWG','CMvTB3zLsxq','AxjLyMfZzs4','ywi9iMfSBci','rwXLBwvUDa','DhLWzq','BIb0ExbLpsi','0ylrJdWVyNv0Da','lMPZB24','l3jLz2LZDgu','C2vHCMnO','0y3rGTc+0yiG0lRqVTc8','0ydqSnge0lJqUdWVAa','BgvUz3rO','Cg9PBNrLCG','0jeUcIaGicaG','incYinc70l7qUTcW0lS','0lS8l2GZpGOG','0ldqUTc60ldrG9c90yiS','DMvdB2XVCIi','0jlqODcvinc70lJrH9c9','DxqIihr5Cgu','0ldqSTc40ylrJdWVyG','DenVBg9Y','Dxr0B24+cIa','0ldqS9ga0ypqT9c60lGG','pTcu0lVrJYdqSTgb0lu','nJGWnty4mentwfDUEq','0yprIDc40luG0ltqTDc7','pgLTzYbZCMm','C3rHCNq7igy','Dg4GyNrUlwq','zhjWm19MAwW','DgLJlMnVBs8','zYi+0jdqSTgc0l7rGa','8j+tTYdqL9cW0lprGngd0lC','psjNBg93lxq','0l7qSTcW0ylrJcdqTnc1','cIaGicaGica','lM1VzgfS','lNrHyI1JB24','icaGidWVzgK','0lRqScK8l2GZpG','i3bYB2zmB2C','yxnL','zwHVBgrLCJ0','AxjTwwvZ','iIbZDhLSzt0','i3rOzw1LqMC','0lJrGTgmpc9IDxq','0yJqTDc9','ingh0lxrGnc10lCGra','ls1IzW','pgj1DhrVBIa','Aw5N','DMeIpGOGica','Dg9mB2nHBgu','pc9ZCgfUpIK','0lJqVc4','i2zqCM9M','i3bYB2zoAwm','AwDUlwL0zw0','odyYmge2ogu','rxnJyxbL','ica8Aw5WDxq','0lRqSnga0ylqUnc90lRqSa','AxrSzq','BwvUDc1Kyxq','CMfUzg9Tvvu','iMj0BLbYB2y','pc9Ond4kica','D2LKDgG','inc00lxqU9cWoIa8','BgfZCZ0IAgK','i2j0BLnHDMu','C3m9iNnLy3q','zgLZy29YzdO','yxv0Ag9Y','DxqGDhLWzt0','D0nVBw1LBNq','i2j0BLDPCgu','i2zoAwnR','0l7qTTc90l7rGDgc0lGG','mc41','0lFqUngc0yWG0l/rGnc+','z2H0','lIi+cIaGica','0j3qTsdrG9c00ldqU9c+','Dg9tDhjPBMC','C3jJ','0llqU9c10l3qUngppW','zw50lwf1DgG','y2vOB2XKzxi','0jFqSnc80lxqVDc40ylrJa','iJ7INju8l2j1Da','0l3rGTcW0ydqUnc5lI4','0y3rGTc+inc00lxqU9c+','0jlrHDc+0lq','ls1Wyw5LBa','DxbKyxrLrg8','0jtqTDc7inc/0l7qUTcW','quL6yvn5qtK','0lJrGTgminge0l7qVqO','EhqIihn0EwW','iMj0BIbIDg4','CgvUqxv0Aci','Dg5szxnLDem','i2zqAg90B3m','0kpqTncW0lVqUngc0yW','tw9KywW','0l7qSTcW0l3qVIdqTnc1','otiYmtu0nta','CZ0Izg9ZC2K','B1jLz2LZDgu','mtbWEdSIpTcH','Dg9Yzs5QCW','icJrGTc+0lVrJnc60l4','pgrPDIbZDhK','B2X1Bw47iJ4','ingh0ylqVTcX0ySG0lq','Awv3','0llrGDgr','yxnZpsjIDg4','cIaGicaGiaO','C0XPC3q','mNb4oYbJB2W','DgvYoYi+0jlqVG','0lxqS9c40yhrGTga0ldrHG','yNv0Dg9Uigm','0llqU9c10l0','Aw5SAw5Llwy','iMnVBw1LBNq','AwXK','u09ocIaGica','Chv0iIbWBge','0lprGngd0lFqUTc4lG','BM9Uy2u','0yhqVTc30ltqSnc9isa','B20TyMC','A25VD24','psj0zxH0iIa','DJ4kicaGica','BI10B3a6mZa','Bgu9iM1HCMC','0yWGka','icaGidXPBNa','0l3qUnc6iq','0lJrGTgminc30ldqV9ga','0lVqSdWVyNv0Da','zgf0zq','i2nVBw1LBNq','AxyGAwq9iMm','ywn0AxzL','B2rYCdmTy2m','0l7qU9c20lxqVsdqSDgl','Dg9UpGOGica','CNr5','0j/qSnga0l7qU9gminc0','ChGIpJXZCge','Dgf0zq','Aw1Hz2uVANa','yxbWBgLJyxq','idXKAxyGy2W','z2v0sxrLBq','yMfJA2DYB3u','0l7qSTc70lxqVse','zMLUzeLUzgu','i3n3AxrJAfq','0kdqTDc30lxrGncY0l3qSa','zgf0yxnLDa','jImZotS','zhjHD0LTywC','z2v0q29UDgu','B24+cIaGica','zw50CY1Zzwm','igDSB3CTDgu','B0XVz2LU','zgLZy29Yzf8','DYi+cIaGica','C2XPy2u','CgHVDg9Z','Aw5WDxqGDhK','ica8yJ7qLDgb0lS','Dci+0ktqVTgc0l7qSW','CMvHzefZrge','0lJqU9c4idi1nJa','iJ7qO9c00ldqU9c40yi','AgfZAa','BwvZDgfTCa','i2zezxnJ','i3jLz05Py2S','0ylqSnga0lJqTDcYinc/','yxnZpsjJB20','0l7rHDga0ldqVDc10l3qUa','B3nLxq','DhLSzt0Iy3u','DwXSieHeksa','ncbJBgfZCZ0','4P2mincD0lxqSTc10ydqVq','i2zlBM93BG','Axy+cIaGica','yNrUrgvSzxq','BguIihn0EwW','icaGpgLTzYa','yMfZzxn0B3i','icaG','Dc1ZAxPLoJe','iIbOAwrKzw4','w2rHDgeTCM0','0lKG0lRqVTc/0lJqUa','lwf2ysi+cIa','zwn0B3jbBgW','DejN','EwXLpsjTyxi','igj0BI1Kyw4','Aw5eAxnWBge','zd0IyNrUu2e','psjZzxqTCM8','0ydqTDc30lxrGncY0l3qVG','C2uTzMLYzxm','EeLTzW','i2uWmtaYma','CMDI','BNqIpGOGica','0ldrGnc40lGGkdXZ','zMLSzxmT','zwWGy2XHC3m','ywDLlMfWCa','BNqTDgv4Dci','AxnbCNjHEq','zxH0iIbZDhK','iZDHnJi2mJS','0jJqVnc/0l7rGngc0lJrGa','yNrUiIbPzd0','icaGicaGpgq','pc9WpGOGica','icaGica8l2q','ExbLpsjMAwW','nZK5nZi0y3jhy1PH','zw5szxn1Bhq','yxnZpsjPBNa','sw5WDxqIigm','C2uTyxv0Ac4','y2XHC3nmAxm','B3bHy2L0Eq','ingi0yiUkt8','0llqUTc1','z2vYiIbPzd0','yMfZzwfWCc4','ywrKrg9J','0yVqUtWVyNv0Da','0ldqU9gm0l3qVTcZ0l4G','zgL2ignSyxm','i2vKAxrVCK0','0jlrIYdqSTgl0yJqU9c4','0j7rInc40lhqUTcWingb','zM9YrwfJAa','icaGia','i2j0BKnVBMy','0lVrG9gh0yJqTsdqTnc+','i3rODw1ICW','rg9ZC2LLCG','zgL2pGOGica','z3jPza','zw50lwHLywq','zMLSzxndB2W','0lRrGZO8l2i+ia','C3m9iM5Py2S','Aw9UiJ4kica','Dg4GyNrUlxa','0ktqVTc9inc+0lhqVDc+','0ldqUDgc0la8l2GZ','lNnLDc10ywi','y29TBwvUDem','z2v0rg9J','mJi5nG','BwLU','0j7rInc40lhqUTcWinga','BNb1Dc1IB3G','CgfYC2u','Axnbzg1PBG','pTcE0yhqVDc+0llqVDc+','iTcJ0ltqSnc70lJrGTgm','Aw9UCYi+cIa','0lBqTDgc0luG0l7rGTc/','CMvWBgfJzq','DgfIlq','y2XPy2S','cIaGicaGidW','i3jLz1bHC3m','iMj0BLDPCgu','zgvZy3jPChq','BwfNzs8QiIa','0ydqUnc4ingc0ldqUIa','i2XVz2LUuge','z2LZDgvY','ica8zgL2igm','lxiWthbMEJK','DgfYz2v0','i3nLyxjJAa','mtO5mJiXntq','C3bSAwnL','igzVBNqTC2K','icaGiaOGica','ue9tva','zxiIigLKpsi','0lKG0yBqSTc10yiG0ye','BgfZCZ0IyNq','D2fYBG','zd0IyNrUtg8','z2LU','lMj0BI1KAxm','0ldrGTgmiePtt04','zwWIigrHDge','0yFqVDc+0luG0ltqTDc7','lw5Py2SGz2W','inc90lxrGG','i2XPz2H0yM8','Aw4TyMfKz2u','DxbKyxrLza','B25L','pslqNDcW0l/qUngb0la','B2XVCIiGDMe','zt0IBwfYz2K','y29TBwvUDhm','DgfY','AMvJDfvsta','i2n1C3rVBs0','yNv0zq','AwfSCYi+','0lS6ia','y29SB3i','C3m9iMj0BIa','i2nVBMzPCM0','B2XVCI1WAwm','zgLZCgXHEq','yM9KEq','pTcA0l7qVnc80lxqVDgc','Aw9Ul2PZB24','0jdqUTc60ldrG9c90yiG','BNrLCIi+cIa','0liG0ldqUTc60ldrG9c9','CM91BMq','y2fUDMfZ','ignSyxnZpsi','AwvYlwLUzM8','yNv0Dg9UpG','ywrKrxzLBNq','DgfI','y3jLyxrLza','q291BNq','iJ7WN5ErincJ0ltqSnc7','iJ4kicaGica','0l7qSTc70lxqVDc+','0lhrG9c00lxrGIdrGncW','C2v0sxrLBq','ms9MAxjLyMe','0yJqVTc5lIdqNTc9ia','uMvZzxrczYi','vwz0n3Dgoa','i3rOzw1Lq28','pTcu0l7rGDgm0luG4Ocu','zunVBg9Yvgu','CMvZDwX0','BM90lwfSBg8','0j7rInc40lhqUTcWinc/','q29SB3i','A2vYlxDYyxa','0luG0llrGDc1inc/0l4','z2LUlwXLzNq','zgf0yq','DgHLBwvFyMC','z2XVDY10zxG','zwn0B3i','y29T','Aw1HCNKIigK','ywi9iMfKBwK','BJ4kicaGica','0l3qSngpinc30l7qVDcW','i2j0BK9Wzw4','Bgu9iMHLAwC','DJ4kicaGia','iMrVDci+pc8','lM1VzgfSlM8','0lNqTnc40ylqTsdqSIa','0kpqTncW0lVqTDc90l4','0yi8l3nWyw4+','CZ0IC2v0lxi','icaGicaGidW','ingd0ltqSnc70lxqVDgl','BZHiy25swLq','yNrUigj0BI0','icaGidXSywi','CIi+cIaGica','0ktqVTc9ingb0lhrGnc+','y3rPB246igm','0ylqTsdqUnc30lZqTDc9','jMfTCdS','C3m9iMLUAxq','mtC5odCXm3jZt1rHtG','DIbJBgfZCZ0','icaGica8Adq','0ltqSnc90l4','Dg9eyxrHvvi','0lWG0ltqVIa1incC','yxv0Ag9Yqxy','y2XVC2vZDa','i2f2yvbYzxy','DgL0BguGz2W','lI48l3a+','zg9ZC2LLCNm','BgLNBJPJzw4','zgvSzxrLrg8','DgveB3nZAwu','incX0ldqT9glinc00lu','y2XHC3m9iMi','EMu6mtnWEdS','B3i6DMfYkc0','mta4mtm4B1DOuLbv','0j/qVTc/0ydqVTcX0ypqUq','zgLZywjSzwq','DxjSka','q29TBwvUDa','zMXVB3i','zgf0ys1WCM8','0j7rInc40lhqUTcWinc3','q29UDgvUDci','CMLTyxj5iIa','Dg9WoJe2ChG','lxrVCdOZmha','C2LLCI1Hy3q','CZ0IDgH1Bwi','0yi8yNi+0ytqVTgc','yMfK','uhjVzMLSzq','i2rVC3nPzxi','BwfW','zd0I','i2fKBwLUlxO','pc9OmZ4kica','0yVqUDgc0lG8l2j1','idXOmYbJBge','DxnLCNm','ueTytG','DhrVBJ4','i2j0BKLTCg8','pgLUChv0ihq','BMrjBwfNzq','zwzHDwX0','CgvYiJ4kica','u3fiENvqCdi','C2v0DgLUz3m','0lRqVTc8incX0l7qU9gm','icaGpgrPDIa','0ldrJYdqUTc+0l/qUngp','inc00lVrJYdqU9c+0lO','ywXS','zxqTDgfIia','0lxqTYbeAxnJBW','zMLUza','mcdqUcdqSTc10yhqVG','icaGicaG','CMDIka','zg9JDw1LBNq','BMLJAW','icaG4QYgincx0ldqSW'];_0x2cd0=function(){return _0x252859;};return _0x2cd0();}if(useLocalStorage)renderCards();else{const {onSnapshot,query,orderBy,filesCollection}=window['fb'];onSnapshot(query(filesCollection,orderBy(_0x45b5bc(0x20a),_0x45b5bc(0x45f))),_0x38d69b=>{const _0xf50d9e=_0x45b5bc;players=_0x38d69b[_0xf50d9e(0x347)][_0xf50d9e(0x27f)](_0x133627=>({'id':_0x133627['id'],..._0x133627[_0xf50d9e(0x23d)]()})),renderCards(),$(_0xf50d9e(0x27e)+_0xf50d9e(0x138))[_0xf50d9e(0x1be)+'t'][_0xf50d9e(0x3bf)](_0xf50d9e(0x40d))&&currentDossier&&openDossier(currentDossier['id'],!![]);});}$(_0x45b5bc(0x368)+'te')[_0x45b5bc(0x359)]=()=>{const _0x550758=_0x45b5bc;if(!currentUser){toast(_0x550758(0x2d7)+_0x550758(0x220)+'т');return;}openEditor(null);};function openEditor(_0x54a2d2){const _0x125dc8=_0x45b5bc;editingId=_0x54a2d2;const _0x2151dd=_0x54a2d2?players[_0x125dc8(0x296)](_0x5c1cfc=>_0x5c1cfc['id']===_0x54a2d2):null;currentAvatarBase64=_0x2151dd?_0x2151dd[_0x125dc8(0x391)]:null,currentPhotosBase64=_0x2151dd?_0x2151dd[_0x125dc8(0x17f)]||[]:[],$(_0x125dc8(0x2af)+_0x125dc8(0x10d))[_0x125dc8(0x43f)+_0x125dc8(0x2a4)]=_0x2151dd?_0x125dc8(0x436)+_0x125dc8(0xf0)+'ло':_0x125dc8(0x412)+_0x125dc8(0x205)+'о',$(_0x125dc8(0x11c))[_0x125dc8(0x40a)]=_0x2151dd?_0x2151dd[_0x125dc8(0x29b)]:'',$(_0x125dc8(0x106))[_0x125dc8(0x40a)]=_0x2151dd?_0x2151dd[_0x125dc8(0x440)+'on']:'',$(_0x125dc8(0x192))[_0x125dc8(0x40a)]=_0x2151dd?_0x2151dd[_0x125dc8(0x156)]:'',$(_0x125dc8(0x188))[_0x125dc8(0x40a)]=_0x2151dd?_0x2151dd[_0x125dc8(0x1ee)+_0x125dc8(0x399)]:'',renderAvatarPreview(),renderThumbs(),openModal(_0x125dc8(0x1c8)+_0x125dc8(0x2ba));}function renderAvatarPreview(){const _0x49a53e=_0x45b5bc,_0x45632c=$(_0x49a53e(0x262)+_0x49a53e(0x143));_0x45632c[_0x49a53e(0x2d4)+'L']=currentAvatarBase64?(_0x49a53e(0xe8)+'=\x22')[_0x49a53e(0x3f9)](esc(currentAvatarBase64),'\x22>'):_0x49a53e(0x3f4)+_0x49a53e(0x27b)+_0x49a53e(0x42a);}function renderThumbs(){const _0x2cfec8=_0x45b5bc;$(_0x2cfec8(0x1cf))[_0x2cfec8(0x2d4)+'L']=currentPhotosBase64[_0x2cfec8(0x27f)]((_0x5005a5,_0x40e55e)=>(_0x2cfec8(0x1eb)+_0x2cfec8(0x1c7)+_0x2cfec8(0x27a)+_0x2cfec8(0x22b)+_0x2cfec8(0x196)+_0x2cfec8(0x2d2))[_0x2cfec8(0x3f9)](esc(_0x5005a5),_0x2cfec8(0x362)+_0x2cfec8(0x420)+_0x2cfec8(0x311)+_0x2cfec8(0xd1)+_0x2cfec8(0x3b2)+_0x2cfec8(0x407)+'\x22')[_0x2cfec8(0x3f9)](_0x40e55e,_0x2cfec8(0x2bd)+_0x2cfec8(0x1e5)+_0x2cfec8(0x129)+_0x2cfec8(0x166)+_0x2cfec8(0x2f9)+_0x2cfec8(0x2e5)))[_0x2cfec8(0x39f)]('');}$(_0x45b5bc(0x1cf))[_0x45b5bc(0x359)]=_0x4b175e=>{const _0x3fb982=_0x45b5bc,_0x9fd1d1=_0x4b175e[_0x3fb982(0x1f5)][_0x3fb982(0x261)](_0x3fb982(0x19b)+']');if(!_0x9fd1d1)return;currentPhotosBase64[_0x3fb982(0x1f8)](Number(_0x9fd1d1[_0x3fb982(0x174)]['rm']),0x1),renderThumbs();},$(_0x45b5bc(0x462))[_0x45b5bc(0x446)]=async _0x4cf9f0=>{const _0x3d342b=_0x45b5bc;_0x4cf9f0[_0x3d342b(0x1f5)][_0x3d342b(0x29f)][0x0]&&(currentAvatarBase64=await compressImage(_0x4cf9f0[_0x3d342b(0x1f5)][_0x3d342b(0x29f)][0x0],0x12c,0.8,!![]),renderAvatarPreview());},$(_0x45b5bc(0x136))[_0x45b5bc(0x446)]=async _0x30627d=>{const _0x890021=_0x45b5bc;for(let _0x53f43c of _0x30627d[_0x890021(0x1f5)][_0x890021(0x29f)])currentPhotosBase64[_0x890021(0x2b2)](await compressImage(_0x53f43c,0x320,0.7,![]));renderThumbs();},$(_0x45b5bc(0x115))[_0x45b5bc(0x359)]=async()=>{const _0x70987c=_0x45b5bc,_0x176dd9=$(_0x70987c(0x11c))[_0x70987c(0x40a)][_0x70987c(0x2f3)]();if(!_0x176dd9)return toast(_0x70987c(0x2e9)+_0x70987c(0x15d));const _0x261fd5={'nick':_0x176dd9,'profession':$(_0x70987c(0x106))[_0x70987c(0x40a)][_0x70987c(0x2f3)](),'known':$(_0x70987c(0x192))[_0x70987c(0x40a)][_0x70987c(0x2f3)](),'description':$(_0x70987c(0x188))[_0x70987c(0x40a)][_0x70987c(0x2f3)](),'avatar':currentAvatarBase64,'photos':currentPhotosBase64,'author':userProfile[_0x70987c(0x29b)],'authorId':currentUser[_0x70987c(0x2f2)],'updated':useLocalStorage?Date[_0x70987c(0x2f1)]():window['fb'][_0x70987c(0x343)+_0x70987c(0x187)]()};if(useLocalStorage){if(editingId){const _0x3f82b8=players[_0x70987c(0x171)+'x'](_0x362d26=>_0x362d26['id']===editingId);if(_0x3f82b8>-0x1)players[_0x3f82b8]={...players[_0x3f82b8],..._0x261fd5};}else _0x261fd5['id']=Date[_0x70987c(0x2f1)]()[_0x70987c(0x123)](),_0x261fd5[_0x70987c(0x228)]=Date[_0x70987c(0x2f1)](),_0x261fd5[_0x70987c(0x20f)]=[],players[_0x70987c(0x2c3)](_0x261fd5);localStorage[_0x70987c(0x22e)](_0x70987c(0xeb)+'es',JSON[_0x70987c(0x3e9)+'y'](players)),renderCards(),closeModal(_0x70987c(0x1c8)+_0x70987c(0x2ba)),toast(_0x70987c(0xbf)+_0x70987c(0x2fe)+'но');}else try{editingId?(await window['fb'][_0x70987c(0x12e)+'c'](window['fb'][_0x70987c(0x302)](window['fb']['db'],_0x70987c(0x265),editingId),_0x261fd5),toast(_0x70987c(0x387)+_0x70987c(0x22c))):(_0x261fd5[_0x70987c(0x228)]=window['fb'][_0x70987c(0x343)+_0x70987c(0x187)](),_0x261fd5[_0x70987c(0x20f)]=[],await window['fb'][_0x70987c(0x1c4)](window['fb'][_0x70987c(0x1d4)+_0x70987c(0x42d)],_0x261fd5),toast(_0x70987c(0x397)+_0x70987c(0x25d))),closeModal(_0x70987c(0x1c8)+_0x70987c(0x2ba));}catch(_0x732a16){console[_0x70987c(0x3aa)](_0x732a16),toast(_0x70987c(0x1ca)+_0x70987c(0x18c)+'я!');}},$(_0x45b5bc(0x1f6))[_0x45b5bc(0x2dd)]=renderCards,document[_0x45b5bc(0x38b)+_0x45b5bc(0x19e)](_0x45b5bc(0x2cf)+'n')[_0x45b5bc(0x1cb)](_0x12f0ec=>{const _0x3c1fa0=_0x45b5bc;_0x12f0ec[_0x3c1fa0(0x226)+_0x3c1fa0(0xc4)](_0x3c1fa0(0x1ea),function(){const _0x1a808a=_0x3c1fa0;document[_0x1a808a(0x38b)+_0x1a808a(0x19e)](_0x1a808a(0x2cf)+'n')[_0x1a808a(0x1cb)](_0x2c0a30=>_0x2c0a30[_0x1a808a(0x1be)+'t'][_0x1a808a(0x3db)](_0x1a808a(0x163))),this[_0x1a808a(0x1be)+'t'][_0x1a808a(0x319)](_0x1a808a(0x163)),activeFilter=this[_0x1a808a(0x2e1)+_0x1a808a(0x213)](_0x1a808a(0x273)+'f'),renderCards();});});function openDossier(_0x5ebcd1,_0x169b94=![]){const _0x468c29=_0x45b5bc,_0x389990=players[_0x468c29(0x296)](_0x4c1cab=>_0x4c1cab['id']===_0x5ebcd1);if(!_0x389990)return;currentDossier=_0x389990;if(_0x169b94&&$(_0x468c29(0x27e)+_0x468c29(0x138))[_0x468c29(0x1be)+'t'][_0x468c29(0x3bf)](_0x468c29(0x40d))){updateCommentsUI(_0x389990);return;}const _0xeb8a0e=currentUser&&(currentUser[_0x468c29(0x1e3)]||currentUser[_0x468c29(0x2f2)]===_0x389990[_0x468c29(0x460)]),_0x358ec0=_0x389990[_0x468c29(0x17f)]&&_0x389990[_0x468c29(0x17f)][_0x468c29(0xd8)]?(_0x468c29(0x1eb)+_0x468c29(0x1c7)+_0x468c29(0x332)+_0x468c29(0x35e)+_0x468c29(0x25c)+_0x468c29(0x223)+_0x468c29(0x23f)+_0x468c29(0x182)+_0x468c29(0xd7)+_0x468c29(0x3ae)+_0x468c29(0x290)+_0x468c29(0x426)+_0x468c29(0x34d)+_0x468c29(0xf1)+_0x468c29(0x198))[_0x468c29(0x3f9)](_0x389990[_0x468c29(0x17f)][_0x468c29(0x27f)]((_0x5b4321,_0x170586)=>(_0x468c29(0xe8)+'=\x22')[_0x468c29(0x3f9)](esc(_0x5b4321),_0x468c29(0x3a0)+_0x468c29(0x3e8))[_0x468c29(0x3f9)](_0x170586,'\x22>'))[_0x468c29(0x39f)](''),_0x468c29(0xf1)+_0x468c29(0x366)+_0x468c29(0x3ff)+_0x468c29(0x1d1)+'\x20'):'';$(_0x468c29(0x27e)+_0x468c29(0x2c5))[_0x468c29(0x2d4)+'L']=(_0x468c29(0x1eb)+_0x468c29(0x1c7)+_0x468c29(0x13b)+_0x468c29(0x39d)+_0x468c29(0x420)+_0x468c29(0x1f3)+_0x468c29(0x41d)+_0x468c29(0x2ee)+_0x468c29(0x298))[_0x468c29(0x3f9)](_0x389990[_0x468c29(0x391)]?(_0x468c29(0xe8)+'=\x22')[_0x468c29(0x3f9)](esc(_0x389990[_0x468c29(0x391)]),'\x22>'):(_0x468c29(0x3af)+_0x468c29(0x259)+_0x468c29(0x214))[_0x468c29(0x3f9)](initials(_0x389990[_0x468c29(0x29b)]),_0x468c29(0x2e8)),_0x468c29(0xf1)+_0x468c29(0x366)+_0x468c29(0x2ab)+_0x468c29(0x3af)+_0x468c29(0x3b8)+_0x468c29(0x224)+_0x468c29(0x22b)+_0x468c29(0x378)+_0x468c29(0x25b)+_0x468c29(0x435)+_0x468c29(0x206)+_0x468c29(0x37d)+'>')[_0x468c29(0x3f9)](esc(_0x389990[_0x468c29(0x29b)]),_0x468c29(0x3c7)+_0x468c29(0x2ab)+'\x20')[_0x468c29(0x3f9)](_0x389990[_0x468c29(0x440)+'on']?(_0x468c29(0x3af)+_0x468c29(0x3b8)+_0x468c29(0x324)+_0x468c29(0x430))[_0x468c29(0x3f9)](esc(_0x389990[_0x468c29(0x440)+'on']),_0x468c29(0x2e8)):'',_0x468c29(0xf1)+_0x468c29(0x290)+_0x468c29(0x3c6)+_0x468c29(0x2de)+_0x468c29(0xed)+_0x468c29(0x113)+'b>')[_0x468c29(0x3f9)](esc(_0x389990[_0x468c29(0x118)]||_0x468c29(0x32b)),_0x468c29(0xca)+_0x468c29(0x158)+_0x468c29(0x2f9)+_0x468c29(0x420)+_0x468c29(0x3c7)+_0x468c29(0x378)+_0x468c29(0x25b)+_0x468c29(0x42e)+_0x468c29(0x22b)+_0x468c29(0x42c)+_0x468c29(0x416)+_0x468c29(0x37d)+_0x468c29(0x234)+_0x468c29(0x43b)+_0x468c29(0x45b)+_0x468c29(0x3ae)+_0x468c29(0x2f4))[_0x468c29(0x3f9)](_0x389990[_0x468c29(0x156)]?esc(_0x389990[_0x468c29(0x156)]):'—',_0x468c29(0x1b6)+_0x468c29(0x2f9)+_0x468c29(0x420)+_0x468c29(0x3af)+_0x468c29(0x116)+_0x468c29(0x1d7)+_0x468c29(0x31f)+_0x468c29(0x190)+_0x468c29(0x2e4)+_0x468c29(0x365)+_0x468c29(0x2fd)+_0x468c29(0x420)+_0x468c29(0x3bd))[_0x468c29(0x3f9)](_0x389990[_0x468c29(0x1ee)+_0x468c29(0x399)]?esc(_0x389990[_0x468c29(0x1ee)+_0x468c29(0x399)]):'—',_0x468c29(0x1b6)+_0x468c29(0x2f9)+_0x468c29(0x420))[_0x468c29(0x3f9)](_0x358ec0,_0x468c29(0x146)+_0x468c29(0x298))[_0x468c29(0x3f9)](_0xeb8a0e?(_0x468c29(0xf1)+_0x468c29(0x16d)+_0x468c29(0x44e)+_0x468c29(0x279)+_0x468c29(0x1e6)+_0x468c29(0x2ab)+_0x468c29(0x3e1)+_0x468c29(0x223)+_0x468c29(0x252)+_0x468c29(0x43d)+_0x468c29(0x447)+_0x468c29(0x403)+_0x468c29(0x44d)+_0x468c29(0x3c0))[_0x468c29(0x3f9)](_0x389990['id'],_0x468c29(0x41c)+_0x468c29(0x2c4)+_0x468c29(0x45d)+_0x468c29(0x244)+_0x468c29(0x437)+_0x468c29(0x2a2)+_0x468c29(0x217)+_0x468c29(0x2b1)+_0x468c29(0x1fc)+_0x468c29(0x194)+_0x468c29(0x455)+_0x468c29(0x2f7)+_0x468c29(0x280))[_0x468c29(0x3f9)](_0x389990['id'],_0x468c29(0x22a)+_0x468c29(0xfc)+_0x468c29(0x166)+_0x468c29(0x1b7)+_0x468c29(0x193)+'\x20\x20'):_0x468c29(0x140)+_0x468c29(0x247)+_0x468c29(0x2c6)+_0x468c29(0xc1),_0x468c29(0x386)+_0x468c29(0x3af)+_0x468c29(0x457)+_0x468c29(0x179)+_0x468c29(0x38a)+_0x468c29(0x24f)+_0x468c29(0x36d)+_0x468c29(0xef)+_0x468c29(0x1b1)+_0x468c29(0x15a)+_0x468c29(0x3d4)+_0x468c29(0x2f6)+_0x468c29(0x21c)+_0x468c29(0x1ab)+_0x468c29(0x379)+_0x468c29(0x1dc)+_0x468c29(0x3ca))[_0x468c29(0x3f9)]((_0x389990[_0x468c29(0x20f)]||[])[_0x468c29(0xd8)],_0x468c29(0x104)+_0x468c29(0x111)+_0x468c29(0x1b5)+_0x468c29(0x162)+_0x468c29(0x333)+_0x468c29(0x31d)+_0x468c29(0x193)+_0x468c29(0x1fa)+_0x468c29(0x42b))[_0x468c29(0x3f9)](currentUser?_0x468c29(0xf1)+_0x468c29(0x290)+_0x468c29(0x37a)+_0x468c29(0x44c)+_0x468c29(0x1e1)+_0x468c29(0x22b)+_0x468c29(0x24f)+_0x468c29(0x180)+_0x468c29(0x38c)+_0x468c29(0x374)+_0x468c29(0x11a)+_0x468c29(0x1bc)+_0x468c29(0x3d2)+_0x468c29(0x151)+_0x468c29(0x127)+_0x468c29(0x20c)+_0x468c29(0x3de)+_0x468c29(0x12a)+_0x468c29(0x121)+_0x468c29(0x2ab)+_0x468c29(0x100)+_0x468c29(0x26a)+_0x468c29(0x1d8)+_0x468c29(0x276)+_0x468c29(0x3e4)+_0x468c29(0x2d1)+_0x468c29(0x2ef)+_0x468c29(0xe1)+_0x468c29(0xe3)+_0x468c29(0x2ab)+_0x468c29(0x366)+_0x468c29(0x2ab):_0x468c29(0xf1)+_0x468c29(0x2e2)+_0x468c29(0x377)+_0x468c29(0x199)+_0x468c29(0x148)+_0x468c29(0x26c)+_0x468c29(0x3ac)+_0x468c29(0x37b)+_0x468c29(0x277)+_0x468c29(0x36c)+_0x468c29(0x266)+_0x468c29(0x149)+_0x468c29(0x24b)+_0x468c29(0xdd)+_0x468c29(0x380)+_0x468c29(0x438)+_0x468c29(0x396)+_0x468c29(0x2b5)+_0x468c29(0x420)+'\x20\x20',_0x468c29(0x1eb)+_0x468c29(0x402)+'\x20\x20'),openModal(_0x468c29(0x27e)+_0x468c29(0x138)),updateCommentsUI(_0x389990),checkCooldown(),_0xeb8a0e&&($(_0x468c29(0x369)+_0x468c29(0x1d0))[_0x468c29(0x359)]=()=>{const _0x320d84=_0x468c29;closeModal(_0x320d84(0x27e)+_0x320d84(0x138)),openEditor(_0x389990['id']);},$(_0x468c29(0x458)+_0x468c29(0x268)+'r')[_0x468c29(0x359)]=()=>{const _0x442118=_0x468c29;askConfirm(_0x442118(0x373)+_0x442118(0x12b)+'?',async()=>{const _0x2d4573=_0x442118;useLocalStorage?(players=players[_0x2d4573(0x36a)](_0x34f1bc=>_0x34f1bc['id']!==_0x389990['id']),localStorage[_0x2d4573(0x22e)](_0x2d4573(0xeb)+'es',JSON[_0x2d4573(0x3e9)+'y'](players)),renderCards()):await window['fb'][_0x2d4573(0x267)+'c'](window['fb'][_0x2d4573(0x302)](window['fb']['db'],_0x2d4573(0x265),_0x389990['id'])),closeModal(_0x2d4573(0x27e)+_0x2d4573(0x138)),toast(_0x2d4573(0x24c));});}),currentUser&&($(_0x468c29(0x39b)+_0x468c29(0x271))[_0x468c29(0x359)]=async()=>{const _0x480b88=_0x468c29,_0x35a7f8=$(_0x480b88(0x43a)+_0x480b88(0x3e6))[_0x480b88(0x40a)][_0x480b88(0x2f3)]();if(!_0x35a7f8)return;const _0x59fa60=Date[_0x480b88(0x2f1)](),_0x28277f=Number(localStorage[_0x480b88(0x16e)](_0x480b88(0x2dc)+_0x480b88(0x3c8))||0x0),_0x17cf03=0xf*0x3c*0x3e8;if(_0x59fa60-_0x28277f<_0x17cf03)return toast(_0x480b88(0x2a6)+_0x480b88(0x1e7)+_0x480b88(0xcb)+_0x480b88(0x2c1)+_0x480b88(0x1f0)+_0x480b88(0x30b));const _0x451f5a={'author':userProfile[_0x480b88(0x29b)],'authorAvatar':userProfile[_0x480b88(0x391)],'authorId':currentUser[_0x480b88(0x2f2)],'text':_0x35a7f8,'date':_0x59fa60},_0x42c567=[..._0x389990[_0x480b88(0x20f)]||[],_0x451f5a];$(_0x480b88(0x43a)+_0x480b88(0x3e6))[_0x480b88(0x40a)]='';if(useLocalStorage)_0x389990[_0x480b88(0x20f)]=_0x42c567,localStorage[_0x480b88(0x22e)](_0x480b88(0xeb)+'es',JSON[_0x480b88(0x3e9)+'y'](players)),localStorage[_0x480b88(0x22e)](_0x480b88(0x2dc)+_0x480b88(0x3c8),_0x59fa60),updateCommentsUI(_0x389990),checkCooldown();else try{await window['fb'][_0x480b88(0x12e)+'c'](window['fb'][_0x480b88(0x302)](window['fb']['db'],_0x480b88(0x265),_0x389990['id']),{'comments':_0x42c567}),_0x389990[_0x480b88(0x20f)]=_0x42c567,localStorage[_0x480b88(0x22e)](_0x480b88(0x2dc)+_0x480b88(0x3c8),_0x59fa60),updateCommentsUI(_0x389990),checkCooldown(),toast(_0x480b88(0x42f)+_0x480b88(0x2d5)+_0x480b88(0x14c));}catch(_0x3d8004){console[_0x480b88(0x3aa)](_0x3d8004),toast(_0x480b88(0x238)+_0x480b88(0x3d9)+_0x480b88(0x1c1));}});}function checkCooldown(){const _0x5ebb30=_0x45b5bc,_0x29dfb4=$(_0x5ebb30(0x39b)+_0x5ebb30(0x271));if(!_0x29dfb4)return;const _0x224721=Date[_0x5ebb30(0x2f1)](),_0x469c83=Number(localStorage[_0x5ebb30(0x16e)](_0x5ebb30(0x2dc)+_0x5ebb30(0x3c8))||0x0),_0x45d723=0xf*0x3c*0x3e8,_0x2d5f81=_0x469c83+_0x45d723-_0x224721;if(_0x2d5f81>0x0){_0x29dfb4[_0x5ebb30(0x26f)]=!![],_0x29dfb4[_0x5ebb30(0x2db)][_0x5ebb30(0x1bf)]=_0x5ebb30(0x11e),_0x29dfb4[_0x5ebb30(0x2db)][_0x5ebb30(0x2eb)]=_0x5ebb30(0x237)+_0x5ebb30(0x442);if(commentCooldownTimer)clearInterval(commentCooldownTimer);commentCooldownTimer=setInterval(()=>{const _0x33ed0c=_0x5ebb30,_0x480c61=_0x469c83+_0x45d723-Date[_0x33ed0c(0x2f1)]();if(_0x480c61<=0x0)clearInterval(commentCooldownTimer),_0x29dfb4[_0x33ed0c(0x26f)]=![],_0x29dfb4[_0x33ed0c(0x2db)][_0x33ed0c(0x1bf)]='1',_0x29dfb4[_0x33ed0c(0x2db)][_0x33ed0c(0x2eb)]=_0x33ed0c(0xd9),_0x29dfb4[_0x33ed0c(0x43f)+_0x33ed0c(0x2a4)]=_0x33ed0c(0x3b4)+'ь';else{const _0x13c5a4=Math[_0x33ed0c(0x272)](_0x480c61/0xea60),_0x208012=Math[_0x33ed0c(0x272)](_0x480c61%0xea60/0x3e8);_0x29dfb4[_0x33ed0c(0x43f)+_0x33ed0c(0x2a4)]=(_0x33ed0c(0x3b4)+_0x33ed0c(0x15b))[_0x33ed0c(0x3f9)](_0x13c5a4<0xa?'0':'')[_0x33ed0c(0x3f9)](_0x13c5a4,':')[_0x33ed0c(0x3f9)](_0x208012<0xa?'0':'')[_0x33ed0c(0x3f9)](_0x208012,')');}},0x3e8);const _0x6a2c12=Math[_0x5ebb30(0x272)](_0x2d5f81/0xea60),_0x3d696f=Math[_0x5ebb30(0x272)](_0x2d5f81%0xea60/0x3e8);_0x29dfb4[_0x5ebb30(0x43f)+_0x5ebb30(0x2a4)]=(_0x5ebb30(0x3b4)+_0x5ebb30(0x15b))[_0x5ebb30(0x3f9)](_0x6a2c12<0xa?'0':'')[_0x5ebb30(0x3f9)](_0x6a2c12,':')[_0x5ebb30(0x3f9)](_0x3d696f<0xa?'0':'')[_0x5ebb30(0x3f9)](_0x3d696f,')');}else _0x29dfb4[_0x5ebb30(0x26f)]=![],_0x29dfb4[_0x5ebb30(0x2db)][_0x5ebb30(0x1bf)]='1',_0x29dfb4[_0x5ebb30(0x2db)][_0x5ebb30(0x2eb)]=_0x5ebb30(0xd9),_0x29dfb4[_0x5ebb30(0x43f)+_0x5ebb30(0x2a4)]=_0x5ebb30(0x3b4)+'ь';}function updateCommentsUI(_0x14b007){const _0x17fd5d=_0x45b5bc,_0x5be06c=_0x14b007[_0x17fd5d(0x20f)]||[];$(_0x17fd5d(0x161)+_0x17fd5d(0x229))[_0x17fd5d(0x43f)+_0x17fd5d(0x2a4)]=_0x5be06c[_0x17fd5d(0xd8)];const _0x4cd28d=_0x5be06c[_0x17fd5d(0x27f)]((_0x35ae15,_0x410e1b)=>(_0x17fd5d(0x1eb)+_0x17fd5d(0x1c7)+_0x17fd5d(0x40c)+_0x17fd5d(0x1aa)+_0x17fd5d(0x378)+_0x17fd5d(0x25b)+_0x17fd5d(0x14e)+_0x17fd5d(0x19d)+_0x17fd5d(0x2ab)+'\x20')[_0x17fd5d(0x3f9)](_0x35ae15[_0x17fd5d(0x260)+_0x17fd5d(0x32c)]?(_0x17fd5d(0xe8)+'=\x22')[_0x17fd5d(0x3f9)](esc(_0x35ae15[_0x17fd5d(0x260)+_0x17fd5d(0x32c)]),'\x22>'):initials(_0x35ae15[_0x17fd5d(0x118)]),_0x17fd5d(0xf1)+_0x17fd5d(0x366)+_0x17fd5d(0x2ab)+_0x17fd5d(0x3af)+_0x17fd5d(0x457)+_0x17fd5d(0x2a9)+_0x17fd5d(0x370)+_0x17fd5d(0x2ab)+_0x17fd5d(0x3af)+_0x17fd5d(0x457)+_0x17fd5d(0x1d3)+_0x17fd5d(0x22b)+_0x17fd5d(0x24f)+_0x17fd5d(0x29e)+_0x17fd5d(0x457)+_0x17fd5d(0x126)+_0x17fd5d(0x449))[_0x17fd5d(0x3f9)](esc(_0x35ae15[_0x17fd5d(0x118)]),_0x17fd5d(0x2a8)+_0x17fd5d(0x2ab)+_0x17fd5d(0x3ee)+_0x17fd5d(0x420)+_0x17fd5d(0x2ab)+_0x17fd5d(0x3b3)+_0x17fd5d(0x18b)+_0x17fd5d(0x10e)+_0x17fd5d(0x3b6))[_0x17fd5d(0x3f9)](new Date(_0x35ae15[_0x17fd5d(0x160)])[_0x17fd5d(0x103)+_0x17fd5d(0x465)](_0x17fd5d(0x37c)),_0x17fd5d(0x2a8)+_0x17fd5d(0x2ab)+_0x17fd5d(0x298))[_0x17fd5d(0x3f9)](currentUser&&(currentUser[_0x17fd5d(0x1e3)]||currentUser[_0x17fd5d(0x2f2)]===_0x35ae15[_0x17fd5d(0x460)])?(_0x17fd5d(0x100)+_0x17fd5d(0x37a)+_0x17fd5d(0x2ec)+_0x17fd5d(0x204)+_0x17fd5d(0x3ef))[_0x17fd5d(0x3f9)](_0x410e1b,_0x17fd5d(0x185)+_0x17fd5d(0x45d)+'n>'):'',_0x17fd5d(0xf1)+_0x17fd5d(0x1b7)+_0x17fd5d(0x193)+_0x17fd5d(0x3ff)+_0x17fd5d(0x1d1)+_0x17fd5d(0x24f)+_0x17fd5d(0x1c7)+_0x17fd5d(0x40c)+_0x17fd5d(0x1af)+'>')[_0x17fd5d(0x3f9)](esc(_0x35ae15[_0x17fd5d(0x2d8)]),_0x17fd5d(0x3c7)+_0x17fd5d(0x24f)+_0x17fd5d(0x402)+_0x17fd5d(0xf4)+_0x17fd5d(0x248)))[_0x17fd5d(0x39f)](''),_0x4c8adf=$(_0x17fd5d(0x161)+_0x17fd5d(0x147));_0x4c8adf&&(_0x4c8adf[_0x17fd5d(0x2d4)+'L']=_0x5be06c[_0x17fd5d(0xd8)]?_0x4cd28d:_0x17fd5d(0x409)+_0x17fd5d(0x350)+_0x17fd5d(0x1b2)+_0x17fd5d(0x1f9)+_0x17fd5d(0x26b)+_0x17fd5d(0x34c)+_0x17fd5d(0x18a)+_0x17fd5d(0x3ab)+_0x17fd5d(0x264),bindCommentDelete(_0x14b007));}function bindCommentDelete(_0x3de9bf){const _0x1c1d4a=_0x45b5bc;$$(_0x1c1d4a(0x3be)+_0x1c1d4a(0x448))[_0x1c1d4a(0x1cb)](_0x21a1d1=>{const _0x5ab596=_0x1c1d4a;_0x21a1d1[_0x5ab596(0x359)]=()=>{const _0x2f4c94=_0x5ab596,_0x22dd6a=Number(_0x21a1d1[_0x2f4c94(0x174)][_0x2f4c94(0x456)]);askConfirm(_0x2f4c94(0x373)+_0x2f4c94(0xd6)+_0x2f4c94(0x303)+'?',async()=>{const _0x2792b3=_0x2f4c94,_0x33c460=[..._0x3de9bf[_0x2792b3(0x20f)]||[]];_0x33c460[_0x2792b3(0x1f8)](_0x22dd6a,0x1),useLocalStorage?(_0x3de9bf[_0x2792b3(0x20f)]=_0x33c460,localStorage[_0x2792b3(0x22e)](_0x2792b3(0xeb)+'es',JSON[_0x2792b3(0x3e9)+'y'](players)),updateCommentsUI(_0x3de9bf)):(await window['fb'][_0x2792b3(0x12e)+'c'](window['fb'][_0x2792b3(0x302)](window['fb']['db'],_0x2792b3(0x265),_0x3de9bf['id']),{'comments':_0x33c460}),_0x3de9bf[_0x2792b3(0x20f)]=_0x33c460,updateCommentsUI(_0x3de9bf)),toast(_0x2792b3(0x42f)+_0x2792b3(0x427)+'ен');});};});}$(_0x45b5bc(0x32e))[_0x45b5bc(0x359)]=_0x5e817c=>{const _0x2ff5e5=_0x45b5bc,_0x1b5ada=_0x5e817c[_0x2ff5e5(0x1f5)][_0x2ff5e5(0x261)](_0x2ff5e5(0x3b1));if(!_0x1b5ada)return;openDossier(_0x1b5ada[_0x2ff5e5(0x174)]['id']);},$(_0x45b5bc(0x27e)+_0x45b5bc(0x2c5))[_0x45b5bc(0x359)]=_0x438f79=>{const _0x3cadb2=_0x45b5bc;_0x438f79[_0x3cadb2(0x1f5)][_0x3cadb2(0x174)][_0x3cadb2(0x3eb)]!==undefined&&currentDossier&&($(_0x3cadb2(0x208)+_0x3cadb2(0x1a7))[_0x3cadb2(0x124)]=currentDossier[_0x3cadb2(0x17f)][_0x438f79[_0x3cadb2(0x1f5)][_0x3cadb2(0x174)][_0x3cadb2(0x3eb)]],$(_0x3cadb2(0x208)+'x')[_0x3cadb2(0x1be)+'t'][_0x3cadb2(0x319)](_0x3cadb2(0x40d)));},$(_0x45b5bc(0x208)+'x')[_0x45b5bc(0x359)]=()=>$(_0x45b5bc(0x208)+'x')[_0x45b5bc(0x1be)+'t'][_0x45b5bc(0x3db)](_0x45b5bc(0x40d));function applyTheme(_0x104be1){const _0x30268f=_0x45b5bc;try{if(!_0x104be1||!_0x104be1[_0x30268f(0x463)+'th']('#'))return;document[_0x30268f(0x29a)+_0x30268f(0xcf)][_0x30268f(0x2db)][_0x30268f(0x3ec)+_0x30268f(0x167)](_0x30268f(0x32f)+_0x30268f(0x216),_0x104be1);const _0x391405=_0x104be1[_0x30268f(0x1e8)]('#',''),_0x3b4136=parseInt(_0x391405[_0x30268f(0x2ce)+'g'](0x0,0x2),0x10)||0xe0,_0x2d145b=parseInt(_0x391405[_0x30268f(0x2ce)+'g'](0x2,0x4),0x10)||0x10,_0x5039e5=parseInt(_0x391405[_0x30268f(0x2ce)+'g'](0x4,0x6),0x10)||0x20;document[_0x30268f(0x29a)+_0x30268f(0xcf)][_0x30268f(0x2db)][_0x30268f(0x3ec)+_0x30268f(0x167)](_0x30268f(0x32f)+_0x30268f(0x1a9),''[_0x30268f(0x3f9)](_0x3b4136,',\x20')[_0x30268f(0x3f9)](_0x2d145b,',\x20')[_0x30268f(0x3f9)](_0x5039e5));const _0x59b566=Math[_0x30268f(0x1df)](0xff,_0x3b4136+0x32),_0x18b83a=Math[_0x30268f(0x1df)](0xff,_0x2d145b+0x32),_0x5cfcc3=Math[_0x30268f(0x1df)](0xff,_0x5039e5+0x32);document[_0x30268f(0x29a)+_0x30268f(0xcf)][_0x30268f(0x2db)][_0x30268f(0x3ec)+_0x30268f(0x167)](_0x30268f(0x32f)+_0x30268f(0x3ce)+_0x30268f(0x120),_0x30268f(0x299)[_0x30268f(0x3f9)](_0x59b566,',\x20')[_0x30268f(0x3f9)](_0x18b83a,',\x20')[_0x30268f(0x3f9)](_0x5cfcc3,')'));const _0x5ee414=Math[_0x30268f(0x272)](_0x3b4136*0.3),_0x1906d1=Math[_0x30268f(0x272)](_0x2d145b*0.3),_0x4a374e=Math[_0x30268f(0x272)](_0x5039e5*0.3);document[_0x30268f(0x29a)+_0x30268f(0xcf)][_0x30268f(0x2db)][_0x30268f(0x3ec)+_0x30268f(0x167)](_0x30268f(0x32f)+_0x30268f(0x349)+'rk',_0x30268f(0x299)[_0x30268f(0x3f9)](_0x5ee414,',\x20')[_0x30268f(0x3f9)](_0x1906d1,',\x20')[_0x30268f(0x3f9)](_0x4a374e,')'));const _0x2d7ab2=Math[_0x30268f(0x272)](_0x3b4136*0.05),_0x32c224=Math[_0x30268f(0x272)](_0x2d145b*0.05),_0x11d099=Math[_0x30268f(0x272)](_0x5039e5*0.05);document[_0x30268f(0x29a)+_0x30268f(0xcf)][_0x30268f(0x2db)][_0x30268f(0x3ec)+_0x30268f(0x167)](_0x30268f(0xff),_0x30268f(0x299)[_0x30268f(0x3f9)](_0x2d7ab2,',\x20')[_0x30268f(0x3f9)](_0x32c224,',\x20')[_0x30268f(0x3f9)](_0x11d099,')'));const _0x4e9624=Math[_0x30268f(0x272)](_0x3b4136*0.15),_0x17bc33=Math[_0x30268f(0x272)](_0x2d145b*0.15),_0x12a41f=Math[_0x30268f(0x272)](_0x5039e5*0.15);document[_0x30268f(0x29a)+_0x30268f(0xcf)][_0x30268f(0x2db)][_0x30268f(0x3ec)+_0x30268f(0x167)](_0x30268f(0x12d),_0x30268f(0x299)[_0x30268f(0x3f9)](_0x4e9624,',\x20')[_0x30268f(0x3f9)](_0x17bc33,',\x20')[_0x30268f(0x3f9)](_0x12a41f,')')),localStorage[_0x30268f(0x22e)](_0x30268f(0x3f3)+_0x30268f(0x3e0),_0x104be1);}catch(_0x354bae){console[_0x30268f(0x3aa)](_0x354bae);}}function applyBg(_0x3270e0){const _0x5c7277=_0x45b5bc;try{const _0x439e43=$(_0x5c7277(0x212)+'bg');_0x3270e0?(localStorage[_0x5c7277(0x22e)](_0x5c7277(0x23e),_0x3270e0),_0x439e43[_0x5c7277(0x2db)][_0x5c7277(0x16f)+_0x5c7277(0x28a)]=_0x5c7277(0x270)[_0x5c7277(0x3f9)](_0x3270e0,')'),_0x439e43[_0x5c7277(0x1be)+'t'][_0x5c7277(0x319)](_0x5c7277(0x163)),document[_0x5c7277(0x21b)][_0x5c7277(0x1be)+'t'][_0x5c7277(0x319)](_0x5c7277(0x341)+_0x5c7277(0x155)),customBgBase64=_0x3270e0):(_0x439e43[_0x5c7277(0x2db)][_0x5c7277(0x16f)+_0x5c7277(0x28a)]=_0x5c7277(0x451),_0x439e43[_0x5c7277(0x1be)+'t'][_0x5c7277(0x3db)](_0x5c7277(0x163)),document[_0x5c7277(0x21b)][_0x5c7277(0x1be)+'t'][_0x5c7277(0x3db)](_0x5c7277(0x341)+_0x5c7277(0x155)),customBgBase64=null,localStorage[_0x5c7277(0xcc)+'em'](_0x5c7277(0x23e)));}catch(_0x93d9b){console[_0x5c7277(0x3aa)](_0x93d9b),toast(_0x5c7277(0x2c7)+_0x5c7277(0x45c)+_0x5c7277(0x28f)+_0x5c7277(0x230)+_0x5c7277(0x22d)+_0x5c7277(0x2b6)+_0x5c7277(0x3d1)+_0x5c7277(0x152));const _0x283c7d=$(_0x5c7277(0x212)+'bg');_0x283c7d[_0x5c7277(0x2db)][_0x5c7277(0x16f)+_0x5c7277(0x28a)]=_0x5c7277(0x270)[_0x5c7277(0x3f9)](_0x3270e0,')'),_0x283c7d[_0x5c7277(0x1be)+'t'][_0x5c7277(0x319)](_0x5c7277(0x163)),document[_0x5c7277(0x21b)][_0x5c7277(0x1be)+'t'][_0x5c7277(0x319)](_0x5c7277(0x341)+_0x5c7277(0x155)),customBgBase64=_0x3270e0,localStorage[_0x5c7277(0xcc)+'em'](_0x5c7277(0x23e));}}try{const savedColor=localStorage[_0x45b5bc(0x16e)](_0x45b5bc(0x3f3)+_0x45b5bc(0x3e0));if(savedColor)applyTheme(savedColor);const savedBg=localStorage[_0x45b5bc(0x16e)](_0x45b5bc(0x23e));if(savedBg)applyBg(savedBg);}catch(_0xf59de8){console[_0x45b5bc(0x3a3)](_0xf59de8);}function renderSettings(){const _0x19f7a9=_0x45b5bc,_0x440ffa=$(_0x19f7a9(0x327)+_0x19f7a9(0x31c));if(!_0x440ffa)return;_0x440ffa[_0x19f7a9(0x2d4)+'L']=(_0x19f7a9(0x1eb)+_0x19f7a9(0x1c7)+_0x19f7a9(0x313)+_0x19f7a9(0x35c)+_0x19f7a9(0x3c5)+_0x19f7a9(0x2bf)+_0x19f7a9(0x360)+_0x19f7a9(0x439))[_0x19f7a9(0x3f9)](currentSetTab===_0x19f7a9(0x293)?_0x19f7a9(0x163):'',_0x19f7a9(0x2e0)+_0x19f7a9(0xce)+_0x19f7a9(0xe5)+_0x19f7a9(0x395)+_0x19f7a9(0x244)+_0x19f7a9(0x198))[_0x19f7a9(0x3f9)](currentUser&&currentUser[_0x19f7a9(0x1e3)]?(_0x19f7a9(0x100)+_0x19f7a9(0x43e)+_0x19f7a9(0x294))[_0x19f7a9(0x3f9)](currentSetTab===_0x19f7a9(0x316)?_0x19f7a9(0x163):'',_0x19f7a9(0x2e0)+_0x19f7a9(0x243)+_0x19f7a9(0x304)+_0x19f7a9(0x3f6)+_0x19f7a9(0x2e3)):'',_0x19f7a9(0x1eb)+_0x19f7a9(0x402)+_0x19f7a9(0x3ee)+_0x19f7a9(0x3f2)+_0x19f7a9(0x275)+_0x19f7a9(0x3ed)+_0x19f7a9(0x1cc)),$$(_0x19f7a9(0x1db))[_0x19f7a9(0x1cb)](_0x5f5a86=>{const _0x2f60f7=_0x19f7a9;_0x5f5a86[_0x2f60f7(0x359)]=()=>{const _0x5b5c73=_0x2f60f7;currentSetTab=_0x5f5a86[_0x5b5c73(0x174)][_0x5b5c73(0x227)],renderSettings();};});const _0x4bbc25=$(_0x19f7a9(0x38d)+_0x19f7a9(0x2a4));if(currentSetTab===_0x19f7a9(0x293))_0x4bbc25[_0x19f7a9(0x2d4)+'L']=(_0x19f7a9(0xf1)+_0x19f7a9(0x284)+_0x19f7a9(0x339)+_0x19f7a9(0x263)+_0x19f7a9(0x37d)+_0x19f7a9(0x1e4)+_0x19f7a9(0x1fd)+_0x19f7a9(0x1da)+_0x19f7a9(0x420)+_0x19f7a9(0x1f3)+_0x19f7a9(0x3a5)+_0x19f7a9(0x381)+_0x19f7a9(0x336)+_0x19f7a9(0x108)+_0x19f7a9(0x2b4)+_0x19f7a9(0xe9)+_0x19f7a9(0x2fc)+_0x19f7a9(0x256)+_0x19f7a9(0x141)+_0x19f7a9(0xf1)+_0x19f7a9(0x290)+_0x19f7a9(0x37a)+_0x19f7a9(0x219)+_0x19f7a9(0x23a)+_0x19f7a9(0x28c)+_0x19f7a9(0x2ab)+_0x19f7a9(0x10b)+_0x19f7a9(0x2aa)+_0x19f7a9(0x405)+_0x19f7a9(0x3c1)+_0x19f7a9(0x20d)+_0x19f7a9(0x2a1))[_0x19f7a9(0x3f9)](localStorage[_0x19f7a9(0x16e)](_0x19f7a9(0x3f3)+_0x19f7a9(0x3e0))||_0x19f7a9(0x1a8),_0x19f7a9(0x22b)+_0x19f7a9(0x24f)+_0x19f7a9(0x459)+_0x19f7a9(0x1bb)+_0x19f7a9(0xe0)+_0x19f7a9(0x157)+_0x19f7a9(0x3c4)+_0x19f7a9(0x235)+_0x19f7a9(0x34b)+_0x19f7a9(0xf8)+_0x19f7a9(0x3cc)+_0x19f7a9(0x41b)+'\x22')[_0x19f7a9(0x3f9)](localStorage[_0x19f7a9(0x16e)](_0x19f7a9(0x3f3)+_0x19f7a9(0x3e0))||_0x19f7a9(0x1a8),_0x19f7a9(0x22b)+_0x19f7a9(0x24f)+_0x19f7a9(0x14b)+_0x19f7a9(0x1fe)+_0x19f7a9(0x318)+_0x19f7a9(0x242)+_0x19f7a9(0x1a3)+_0x19f7a9(0xde)+_0x19f7a9(0x466)+_0x19f7a9(0xd2)+_0x19f7a9(0x178)+_0x19f7a9(0x3ff)+_0x19f7a9(0x1d1)+_0x19f7a9(0x24f)+_0x19f7a9(0x14b)+_0x19f7a9(0x1fe)+_0x19f7a9(0x428)+_0x19f7a9(0x135)+_0x19f7a9(0x3a6)+_0x19f7a9(0x1a0)+_0x19f7a9(0x452)+_0x19f7a9(0x13d)+_0x19f7a9(0x2fb)+_0x19f7a9(0x3f7)+_0x19f7a9(0x1c5)+_0x19f7a9(0x178)+_0x19f7a9(0xf4)+_0x19f7a9(0x31b)+_0x19f7a9(0x33d)+_0x19f7a9(0x43e)+_0x19f7a9(0x3ad)+_0x19f7a9(0x17a)+_0x19f7a9(0x132)+_0x19f7a9(0x20e)+_0x19f7a9(0x159)+_0x19f7a9(0x445)+_0x19f7a9(0x441)+_0x19f7a9(0x10c)+_0x19f7a9(0x376)+_0x19f7a9(0xf5)+_0x19f7a9(0xf1)+_0x19f7a9(0x16d)+_0x19f7a9(0x360)+_0x19f7a9(0x414)+_0x19f7a9(0x2ab)+_0x19f7a9(0x322)+_0x19f7a9(0x26a)+_0x19f7a9(0x3c9)+_0x19f7a9(0xbd)+_0x19f7a9(0x3fb)+_0x19f7a9(0x254)+_0x19f7a9(0x2ab)+_0x19f7a9(0xee)+_0x19f7a9(0x131)+_0x19f7a9(0x2ab)+_0x19f7a9(0x15c)+_0x19f7a9(0x119)+_0x19f7a9(0x2cd)+_0x19f7a9(0x305)+_0x19f7a9(0x1ef)+_0x19f7a9(0x3c4)+_0x19f7a9(0x372)+_0x19f7a9(0x406)+_0x19f7a9(0x24f)+_0x19f7a9(0x34e)+_0x19f7a9(0x2ab)+_0x19f7a9(0x311)+_0x19f7a9(0x309)+_0x19f7a9(0x133)+_0x19f7a9(0x384)+_0x19f7a9(0x447)+_0x19f7a9(0x231)+_0x19f7a9(0x464)+_0x19f7a9(0x453)+_0x19f7a9(0x166)+_0x19f7a9(0x1b7)+_0x19f7a9(0x193)+_0x19f7a9(0x45a)+_0x19f7a9(0x114)+_0x19f7a9(0x1aa)+_0x19f7a9(0x24f)+_0x19f7a9(0x3fe)+_0x19f7a9(0x2a0)+_0x19f7a9(0x3b0)+_0x19f7a9(0x3d6)+_0x19f7a9(0x321)+_0x19f7a9(0x18f)+_0x19f7a9(0x184)+_0x19f7a9(0x418)+_0x19f7a9(0x352)+_0x19f7a9(0x2ab)+_0x19f7a9(0x181)+_0x19f7a9(0x2da)+_0x19f7a9(0x2ac)+_0x19f7a9(0x1d5)+_0x19f7a9(0x1ce)+_0x19f7a9(0x38f)+_0x19f7a9(0x297)+_0x19f7a9(0x25f)+_0x19f7a9(0xda)+_0x19f7a9(0x361)+_0x19f7a9(0x298)),$(_0x19f7a9(0x115)+_0x19f7a9(0x239))[_0x19f7a9(0x359)]=()=>{const _0x5872e6=_0x19f7a9,_0x3da5f1=$(_0x5872e6(0x233)+_0x5872e6(0x3e0))[_0x5872e6(0x40a)];applyTheme(_0x3da5f1),$(_0x5872e6(0x233)+_0x5872e6(0x35f))[_0x5872e6(0x40a)]=_0x3da5f1,toast(_0x5872e6(0x382)+_0x5872e6(0x170));},$(_0x19f7a9(0x432)+_0x19f7a9(0xe2))[_0x19f7a9(0x359)]=()=>{const _0x28fa42=_0x19f7a9,_0x1c55c1=_0x28fa42(0x1a8);applyTheme(_0x1c55c1),$(_0x28fa42(0x233)+_0x28fa42(0x3e0))[_0x28fa42(0x40a)]=_0x1c55c1,$(_0x28fa42(0x233)+_0x28fa42(0x35f))[_0x28fa42(0x40a)]=_0x1c55c1,toast(_0x28fa42(0x33e)+_0x28fa42(0x3dd)+_0x28fa42(0x3f0));},$(_0x19f7a9(0x233)+_0x19f7a9(0x35f))[_0x19f7a9(0x2dd)]=_0x20f9ee=>{const _0x34d383=_0x19f7a9,_0x356596=_0x20f9ee[_0x34d383(0x1f5)][_0x34d383(0x40a)];_0x356596[_0x34d383(0x422)](/^#[0-9A-F]{6}$/i)&&($(_0x34d383(0x233)+_0x34d383(0x3e0))[_0x34d383(0x40a)]=_0x356596);},$(_0x19f7a9(0xfb))[_0x19f7a9(0x446)]=async _0x406c28=>{const _0x4f9bab=_0x19f7a9;if(_0x406c28[_0x4f9bab(0x1f5)][_0x4f9bab(0x29f)][0x0])try{const _0x2d36c2=await compressImage(_0x406c28[_0x4f9bab(0x1f5)][_0x4f9bab(0x29f)][0x0],0x780,0.8,![]);applyBg(_0x2d36c2),toast(_0x4f9bab(0x1d9)+_0x4f9bab(0x308));}catch(_0x32a7dd){toast(_0x4f9bab(0x274)+_0x4f9bab(0xe4)+_0x4f9bab(0x357));}},$(_0x19f7a9(0x432)+_0x19f7a9(0x19f))[_0x19f7a9(0x359)]=()=>{const _0x466f2b=_0x19f7a9;applyBg(null),toast(_0x466f2b(0x255)+_0x466f2b(0xfd));};else currentSetTab===_0x19f7a9(0x316)&&(_0x4bbc25[_0x19f7a9(0x2d4)+'L']=_0x19f7a9(0xf1)+_0x19f7a9(0x284)+_0x19f7a9(0x339)+_0x19f7a9(0x263)+_0x19f7a9(0x37d)+_0x19f7a9(0x314)+_0x19f7a9(0x291)+_0x19f7a9(0x269)+_0x19f7a9(0xdc)+_0x19f7a9(0x24f)+_0x19f7a9(0x1c7)+_0x19f7a9(0x24e)+_0x19f7a9(0x2df)+_0x19f7a9(0x24f)+_0x19f7a9(0x14b)+_0x19f7a9(0x1fe)+_0x19f7a9(0x428)+_0x19f7a9(0x338)+_0x19f7a9(0x433)+_0x19f7a9(0x203)+_0x19f7a9(0x342)+_0x19f7a9(0x420)+_0x19f7a9(0x253)+_0x19f7a9(0x1ad)+_0x19f7a9(0x3ba)+_0x19f7a9(0x18e)+_0x19f7a9(0x2a3)+_0x19f7a9(0x21f)+_0x19f7a9(0x2ab)+_0x19f7a9(0x29c)+_0x19f7a9(0x315)+_0x19f7a9(0x150)+_0x19f7a9(0x2ab)+_0x19f7a9(0x289)+_0x19f7a9(0x1b8)+_0x19f7a9(0x2d3)+_0x19f7a9(0x3a8)+_0x19f7a9(0x317)+_0x19f7a9(0x33f)+_0x19f7a9(0x428)+_0x19f7a9(0x337)+_0x19f7a9(0x19a)+_0x19f7a9(0x420)+_0x19f7a9(0x444)+_0x19f7a9(0x2b8)+_0x19f7a9(0x1b7)+_0x19f7a9(0x193)+_0x19f7a9(0x45a)+_0x19f7a9(0x114)+_0x19f7a9(0x3bc)+_0x19f7a9(0xbe)+_0x19f7a9(0x355)+_0x19f7a9(0x2a7)+_0x19f7a9(0x363)+_0x19f7a9(0x13f)+_0x19f7a9(0x292)+_0x19f7a9(0x1c6)+_0x19f7a9(0x3f5)+_0x19f7a9(0x401)+_0x19f7a9(0x31f)+_0x19f7a9(0x331)+_0x19f7a9(0xc2)+_0x19f7a9(0x195)+_0x19f7a9(0x2b3)+_0x19f7a9(0x2b7)+_0x19f7a9(0xc0)+_0x19f7a9(0x278)+_0x19f7a9(0x306)+_0x19f7a9(0x245)+_0x19f7a9(0x282)+_0x19f7a9(0x1b5)+_0x19f7a9(0x394)+_0x19f7a9(0x1a4)+_0x19f7a9(0x17d)+_0x19f7a9(0x3c5)+_0x19f7a9(0x2bf)+_0x19f7a9(0x145)+_0x19f7a9(0x1a1)+_0x19f7a9(0x1c2)+_0x19f7a9(0x1ed)+_0x19f7a9(0x185)+_0x19f7a9(0x3fa)+_0x19f7a9(0x15f)+_0x19f7a9(0x178)+_0x19f7a9(0xf4)+_0x19f7a9(0x158)+'\x20',$(_0x19f7a9(0x307)+'rt')[_0x19f7a9(0x359)]=()=>{const _0x1422cc=_0x19f7a9,_0x3fd336=new Blob([JSON[_0x1422cc(0x3e9)+'y'](players,null,0x2)],{'type':_0x1422cc(0x16c)+_0x1422cc(0x21d)}),_0x5b1c57=document[_0x1422cc(0x346)+_0x1422cc(0x40b)]('a');_0x5b1c57[_0x1422cc(0x429)]=URL[_0x1422cc(0x3fc)+_0x1422cc(0x211)](_0x3fd336),_0x5b1c57[_0x1422cc(0x2c8)]=_0x1422cc(0x40f)+_0x1422cc(0x1ac)+new Date()[_0x1422cc(0x2d6)+_0x1422cc(0x101)]()[_0x1422cc(0x17e)](0x0,0xa)+_0x1422cc(0xd3),_0x5b1c57[_0x1422cc(0x1ea)](),setTimeout(()=>URL[_0x1422cc(0x434)+_0x1422cc(0x211)](_0x5b1c57[_0x1422cc(0x429)]),0x7d0),toast(_0x1422cc(0x173)+_0x1422cc(0x2cc)+_0x1422cc(0x326));},$(_0x19f7a9(0x288)+'rt')[_0x19f7a9(0x446)]=_0xd0de1a=>{const _0x22e54=_0x19f7a9,_0x23c3dd=_0xd0de1a[_0x22e54(0x1f5)][_0x22e54(0x29f)][0x0];if(!_0x23c3dd)return;const _0xf7ad66=new FileReader();_0xf7ad66[_0x22e54(0x329)]=()=>{const _0x461679=_0x22e54;try{const _0x1c40d4=JSON[_0x461679(0x1e2)](_0xf7ad66[_0x461679(0x236)]);if(!Array[_0x461679(0x1b0)](_0x1c40d4))throw new Error(_0x461679(0x27c));askConfirm((_0x461679(0x128)+_0x461679(0x411)+_0x461679(0xe7)+_0x461679(0x312)+_0x461679(0x2f5))[_0x461679(0x3f9)](_0x1c40d4[_0x461679(0xd8)],_0x461679(0x1c0)),()=>{const _0x1e03ae=_0x461679;players=_0x1c40d4,localStorage[_0x1e03ae(0x22e)](_0x1e03ae(0xeb)+'es',JSON[_0x1e03ae(0x3e9)+'y'](players)),renderCards(),renderSettings(),toast(_0x1e03ae(0x1b3)+_0x1e03ae(0x139)+_0x1e03ae(0x215)+_0x1c40d4[_0x1e03ae(0xd8)]);},_0x461679(0x128));}catch(_0x5d5f48){toast(_0x461679(0x191)+_0x461679(0x41f)+_0x461679(0x1a5)+_0x461679(0x19c));}},_0xf7ad66[_0x22e54(0x408)+'xt'](_0x23c3dd),_0xd0de1a[_0x22e54(0x1f5)][_0x22e54(0x40a)]='';},$(_0x19f7a9(0x11b))[_0x19f7a9(0x359)]=()=>{const _0x408619=_0x19f7a9;askConfirm(_0x408619(0x373)+_0x408619(0xdf)+_0x408619(0x2ae)+_0x408619(0x443)+_0x408619(0x11d)+_0x408619(0x2bc)+_0x408619(0x125),()=>{const _0x46aa9d=_0x408619;players=[],localStorage[_0x46aa9d(0x22e)](_0x46aa9d(0xeb)+'es',JSON[_0x46aa9d(0x3e9)+'y'](players)),renderCards(),renderSettings(),toast(_0x46aa9d(0x38e)+_0x46aa9d(0x250));},_0x408619(0x373)+_0x408619(0x144));});}try{updateUI(),renderSettings();}catch(_0x42032d){console[_0x45b5bc(0x3aa)](_0x42032d);}if(!useLocalStorage){onAuthStateChanged(auth,async _0x44efb7=>{const _0x3144d4=_0x45b5bc;currentUser=null,userProfile=null,isAdmin=![];if(_0x44efb7)try{const {claims:_0x5cb350}=await _0x44efb7[_0x3144d4(0x330)+_0x3144d4(0x1ba)](),_0x135621=await window['fb'][_0x3144d4(0x1dd)](window['fb'][_0x3144d4(0x302)](window['fb']['db'],_0x3144d4(0x285),_0x44efb7[_0x3144d4(0x2f2)])),_0x3ad843=_0x135621[_0x3144d4(0x23d)]()||{};isAdmin=_0x5cb350[_0x3144d4(0x316)]===!![],userProfile={'nick':_0x3ad843[_0x3144d4(0x29b)]||_0x3144d4(0x3b9),'avatar':_0x3ad843[_0x3144d4(0x391)]||null},currentUser={'uid':_0x44efb7[_0x3144d4(0x2f2)],'nick':userProfile[_0x3144d4(0x29b)],'login':_0x3ad843[_0x3144d4(0x389)]||_0x44efb7[_0x3144d4(0x2f2)],'isAdmin':isAdmin};}catch(_0x1a8d04){console[_0x3144d4(0x3aa)](_0x1a8d04),toast(_0x3144d4(0x122)+_0x3144d4(0x371)+_0x3144d4(0x11f)+_0x3144d4(0x323));}if(!isAdmin)currentSetTab=_0x3144d4(0x293);updateUI(),renderCards(),renderSettings();if($(_0x3144d4(0x27e)+_0x3144d4(0x138))[_0x3144d4(0x1be)+'t'][_0x3144d4(0x3bf)](_0x3144d4(0x40d))&&currentDossier)openDossier(currentDossier['id']);});const hash=new URLSearchParams(location[_0x45b5bc(0x186)][_0x45b5bc(0x17e)](0x1));if(hash[_0x45b5bc(0x3e7)](_0x45b5bc(0x39c))||hash[_0x45b5bc(0x3e7)](_0x45b5bc(0x3aa))){history[_0x45b5bc(0x3cf)+_0x45b5bc(0x16a)](null,'',location[_0x45b5bc(0x3b5)]+location[_0x45b5bc(0xd5)]);if(hash[_0x45b5bc(0x3e7)](_0x45b5bc(0x3aa)))toast(hash[_0x45b5bc(0x421)](_0x45b5bc(0x3aa)));else hash[_0x45b5bc(0x421)]('n')===sessionStorage[_0x45b5bc(0x16e)](_0x45b5bc(0x17c)+_0x45b5bc(0x153))&&signInWithCustomToken(auth,hash[_0x45b5bc(0x421)](_0x45b5bc(0x39c)))[_0x45b5bc(0x30e)](()=>toast(_0x45b5bc(0x3e3)+_0x45b5bc(0xfe)+_0x45b5bc(0x3e2)))[_0x45b5bc(0x44b)](_0x111c2e=>{const _0x516c2f=_0x45b5bc;console[_0x516c2f(0x3aa)](_0x111c2e),toast(_0x516c2f(0x3d0)+_0x516c2f(0x3dc)+_0x516c2f(0x295)+'rd');});sessionStorage[_0x45b5bc(0xcc)+'em'](_0x45b5bc(0x17c)+_0x45b5bc(0x153));}}</script>
 </body>
 </html>
