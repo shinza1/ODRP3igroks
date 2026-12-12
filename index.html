@@ -245,8 +245,9 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .modal.open{display:flex;animation:fadeIn .2s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
+/* УВЕЛИЧИЛИ ОКНО ПРОСМОТРА ДЕЛА */
 .modal-box{
-  width:100%;max-width:640px;max-height:88vh;overflow-y:auto;
+  width:100%;max-width:750px;max-height:90vh;overflow-y:auto;
   background:linear-gradient(180deg,#1c0909,#0e0404);
   border:1px solid var(--border-2);border-radius:18px;position:relative;
   box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 60px rgba(224,16,32,.15);
@@ -312,47 +313,50 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .thumb button:hover{background:#ff2d3f;transform:scale(1.1)}
 
 /* ---------- DOSSIER ---------- */
-.dossier-head{display:flex;gap:18px;align-items:center;padding:26px 26px 8px}
+.dossier-head{display:flex;gap:24px;align-items:flex-start;padding:30px 30px 10px}
 .dossier-head .ava{
-  width:92px;height:92px;flex:0 0 auto;border-radius:50%;
-  border:2px solid var(--border-2);padding:3px;background:#0d0404;
-  box-shadow:0 0 30px rgba(224,16,32,.25);
+  width:100px;height:100px;flex:0 0 auto;border-radius:50%;
+  border:2px solid var(--border-2);padding:4px;background:#0d0404;
+  box-shadow:0 0 35px rgba(224,16,32,.3);
 }
 .dossier-head .ava img,.dossier-head .ava .initials{
   width:100%;height:100%;border-radius:50%;object-fit:cover;
 }
+.dossier-info { flex: 1; }
 .dossier-nick{
-  font-family:'Oswald',sans-serif;font-size:26px;letter-spacing:1px;
+  font-family:'Oswald',sans-serif;font-size:28px;letter-spacing:1px;
   text-transform:uppercase;color:#fff;line-height:1.15;
-  text-shadow:0 0 24px rgba(224,16,32,.5);word-break:break-word;
+  text-shadow:0 0 24px rgba(224,16,32,.5);word-break:break-word; margin-bottom: 8px;
 }
 .dossier-prof{
-  margin-top:10px;display:inline-block;font-size:11.5px;letter-spacing:1px;
-  text-transform:uppercase;color:#ff9aa4;background:rgba(224,16,32,.12);
-  border:1px solid rgba(224,16,32,.35);padding:5px 12px;border-radius:999px;
+  display:inline-block;font-size:12px;letter-spacing:1px;
+  text-transform:uppercase;color:#ff9aa4;background:rgba(224,16,32,.15);
+  border:1px solid rgba(224,16,32,.4);padding:6px 14px;border-radius:999px;
+  margin-bottom: 12px;
 }
 .author-tag{
-  font-size:12px;color:var(--muted);margin-top:12px;
+  font-size:13px;color:var(--muted); margin-bottom: 20px;
 }
 .author-tag b{color:#fff;}
-.section{padding:6px 26px 20px}
+
+.section{padding:0 30px 24px}
 .section h4{
-  font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:2.5px;
-  text-transform:uppercase;color:#ff7d88;margin-bottom:10px;
+  font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2.5px;
+  text-transform:uppercase;color:#ff7d88;margin-bottom:12px;
   display:flex;align-items:center;gap:10px;
 }
 .section h4::after{
   content:"";flex:1;height:1px;
   background:linear-gradient(90deg,rgba(224,16,32,.45),transparent);
 }
-.section p{font-size:14.5px;line-height:1.7;color:#d9c7c7;white-space:pre-wrap;word-break:break-word}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.section p{font-size:15px;line-height:1.7;color:#d9c7c7;white-space:pre-wrap;word-break:break-word}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
 .gallery img{
-  width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;
+  width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;
   border:1px solid var(--border);cursor:zoom-in;transition:.2s;
 }
-.gallery img:hover{border-color:var(--red);box-shadow:0 0 20px rgba(224,16,32,.4);transform:scale(1.03)}
-.dossier-actions{display:flex;gap:10px;padding:4px 26px 26px;flex-wrap:wrap}
+.gallery img:hover{border-color:var(--red);box-shadow:0 0 25px rgba(224,16,32,.4);transform:scale(1.03)}
+.dossier-actions{display:flex;gap:12px;padding:10px 30px 30px;flex-wrap:wrap}
 
 /* ---------- SETTINGS ---------- */
 .set-title{
@@ -394,8 +398,12 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   .brand h1{font-size:16px;letter-spacing:1.2px}
   .brand span{font-size:10px;letter-spacing:2px}
   .logo{width:40px;height:40px;font-size:19px}
-  .dossier-head{flex-direction:column;text-align:center;gap:14px}
-  .dossier-nick{font-size:21px}
+  .dossier-head{flex-direction:column;text-align:center;gap:16px;padding:24px 20px 10px}
+  .dossier-info { text-align: center; }
+  .dossier-nick{font-size:22px}
+  .dossier-prof{margin: 0 auto 12px auto; display: inline-block;}
+  .section { padding: 0 20px 20px; }
+  .dossier-actions { padding: 10px 20px 20px; justify-content: center;}
   .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 }
 </style>
@@ -431,7 +439,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
           <input id="search" class="input" placeholder="Поиск игрока по нику...">
         </div>
         
-        <!-- Кнопка запроса (Дискорд) -->
         <button class="btn btn-discord" onclick="window.open('https://discord.gg/Z39aUtdKJJ', '_blank')">
           <svg width="18" height="18" viewBox="0 0 127.14 96.36" fill="currentColor">
             <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
@@ -562,8 +569,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       <h3>Подтверждение</h3>
       <button class="x" data-close>✕</button>
     </div>
-    <div class="modal-body">
-      <p id="confirmText" style="font-size:14.5px;line-height:1.65;color:#d9c7c7
     <div class="modal-body">
       <p id="confirmText" style="font-size:14.5px;line-height:1.65;color:#d9c7c7"></p>
     </div>
@@ -928,7 +933,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         <div class="ava">
           ${p.avatar ? `<img src="${p.avatar}">` : `<div class="initials">${initials(p.nick)}</div>`}
         </div>
-        <div>
+        <div class="dossier-info">
           <div class="dossier-nick">${esc(p.nick)}</div>
           ${p.profession ? `<div class="dossier-prof">${esc(p.profession)}</div>` : ''}
           <div class="author-tag">Автор дела: <b>${esc(p.author || 'Система')}</b></div>
