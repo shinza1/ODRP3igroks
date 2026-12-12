@@ -11,16 +11,20 @@
 *{margin:0;padding:0;box-sizing:border-box}
 
 :root{
-  --bg:#030101;
-  --panel:#120505;
-  --panel-2:#1a0808;
-  --border:#2b0f0f;
-  --border-2:#451515;
-  --red:#e01020;
-  --red-2:#ff2d3f;
-  --red-dark:#8a0510;
-  --text:#f2e9e9;
-  --muted:#a38787;
+  /* Основные цвета (будут меняться через JS) */
+  --theme-color: #e01020;
+  --theme-color-dark: #8a0510;
+  --theme-color-light: #ff2d3f;
+  --theme-rgb: 224, 16, 32;
+  
+  /* Цвета текста и панелей (по умолчанию темные) */
+  --bg: #030101;
+  --panel: #120505;
+  --panel-2: #1a0808;
+  --border: #2b0f0f;
+  --border-2: #451515;
+  --text: #f2e9e9;
+  --muted: #a38787;
 }
 
 html,body{min-height:100%}
@@ -28,26 +32,37 @@ html,body{min-height:100%}
 body{
   font-family:'Inter',system-ui,sans-serif;
   color:var(--text);
-  background-color: var(--bg);
+  background: radial-gradient(circle at 50% 100%, rgba(var(--theme-rgb), 0.15) 0%, transparent 70%), var(--bg);
   min-height:100vh;
   padding-bottom:70px;
   overflow-x:hidden;
   position: relative;
+  transition: background 0.3s;
 }
 
-/* --- АНИМИРОВАННЫЙ ОГОНЬ НА ФОНЕ --- */
+/* --- ФОН (АНИМИРОВАННЫЙ ОГОНЬ ИЛИ СВОЯ КАРТИНКА) --- */
+#custom-bg {
+  position: fixed; inset: 0; z-index: -3; pointer-events: none;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  display: none;
+}
+#custom-bg.active { display: block; }
+
 body::before {
   content: "";
   position: fixed;
   inset: -10%;
   background: 
-    radial-gradient(circle at 50% 100%, rgba(224,16,32,0.15) 0%, transparent 60%),
-    radial-gradient(circle at 20% 80%, rgba(120,0,10,0.1) 0%, transparent 40%),
-    radial-gradient(circle at 80% 90%, rgba(138,5,16,0.1) 0%, transparent 40%);
+    radial-gradient(circle at 50% 100%, rgba(var(--theme-rgb),0.15) 0%, transparent 60%),
+    radial-gradient(circle at 20% 80%, rgba(var(--theme-rgb),0.1) 0%, transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(var(--theme-rgb),0.1) 0%, transparent 40%);
   z-index: -2;
   pointer-events: none;
   animation: fireMove 10s infinite alternate ease-in-out;
+  opacity: var(--fire-opacity, 1);
+  transition: opacity .3s;
 }
+body.has-custom-bg::before { opacity: 0; }
 
 body::after {
   content: "";
@@ -56,12 +71,15 @@ body::after {
   left: 0;
   right: 0;
   height: 70vh;
-  background: radial-gradient(ellipse at 50% 100%, rgba(224,16,32,0.2) 0%, rgba(0,0,0,0) 70%);
+  background: radial-gradient(ellipse at 50% 100%, rgba(var(--theme-rgb),0.2) 0%, rgba(0,0,0,0) 70%);
   filter: blur(50px);
   z-index: -1;
   pointer-events: none;
   animation: firePulse 6s infinite alternate ease-in-out;
+  opacity: var(--fire-opacity, 1);
+  transition: opacity .3s;
 }
+body.has-custom-bg::after { opacity: 0; }
 
 @keyframes fireMove {
   0% { transform: scale(1) translate(0, 0); opacity: 0.8; }
@@ -86,7 +104,7 @@ body::after {
 
 /* ---------- ПЕРЕЛИВАЮЩИЙСЯ ТЕКСТ ---------- */
 .glow-text {
-  background: linear-gradient(90deg, #ff2d3f, #ff8a94, #ff2d3f, #ff8a94);
+  background: linear-gradient(90deg, var(--theme-color), var(--theme-color-light), var(--theme-color), var(--theme-color-light));
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -101,9 +119,9 @@ body::after {
 
 /* ---------- SCROLLBAR ---------- */
 ::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:#050101}
-::-webkit-scrollbar-thumb{background:#2b0f0f;border-radius:8px;border:2px solid #050101}
-::-webkit-scrollbar-thumb:hover{background:var(--red-dark)}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--theme-color-dark)}
 
 /* ---------- TOPBAR ---------- */
 .topbar{
@@ -113,15 +131,15 @@ body::after {
   background:rgba(5,1,1,.85);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--border);
-  box-shadow:0 8px 30px rgba(0,0,0,.8), 0 1px 0 rgba(255,45,63,.15);
+  box-shadow:0 8px 30px rgba(0,0,0,.8), 0 1px 0 rgba(var(--theme-rgb),.15);
 }
 .brand{display:flex;align-items:center;gap:14px}
 .logo{
   width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
-  font-size:22px;color:var(--red-2);overflow:hidden;
-  background:linear-gradient(145deg,#1a0505,#0a0202);
+  font-size:22px;color:var(--theme-color);overflow:hidden;
+  background:linear-gradient(145deg,var(--panel),var(--bg));
   border:1px solid var(--border-2);
-  box-shadow:0 0 20px rgba(224,16,32,.25), inset 0 0 14px rgba(224,16,32,.1);
+  box-shadow:0 0 20px rgba(var(--theme-rgb),.25), inset 0 0 14px rgba(var(--theme-rgb),.1);
 }
 .logo img { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
 .brand h1{
@@ -136,22 +154,22 @@ body::after {
   font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;
   padding:10px 18px;border-radius:10px;
   border:1px solid var(--border-2);
-  background:linear-gradient(180deg,#1c0808,#0d0303);
+  background:linear-gradient(180deg,var(--panel),var(--bg));
   color:var(--text);cursor:pointer;transition:.2s;
   display:inline-flex;align-items:center;gap:8px;letter-spacing:.3px;
   white-space:nowrap;
 }
-.btn:hover{border-color:var(--red);box-shadow:0 0 18px rgba(224,16,32,.3);transform:translateY(-1px)}
+.btn:hover{border-color:var(--theme-color);box-shadow:0 0 18px rgba(var(--theme-rgb),.3);transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
 .btn-primary{
-  background:linear-gradient(180deg,#e81227,#9b0410);
-  border-color:#ff2d3f;
-  box-shadow:0 6px 22px rgba(224,16,32,.35), inset 0 1px 0 rgba(255,255,255,.15);
+  background:linear-gradient(180deg,var(--theme-color-light),var(--theme-color-dark));
+  border-color:var(--theme-color-light);
+  box-shadow:0 6px 22px rgba(var(--theme-rgb),.35), inset 0 1px 0 rgba(255,255,255,.15);
   color: #fff;
 }
-.btn-primary:hover{box-shadow:0 8px 30px rgba(255,45,63,.55), inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-primary:hover{box-shadow:0 8px 30px rgba(var(--theme-rgb),.55), inset 0 1px 0 rgba(255,255,255,.2)}
 .btn-danger{background:linear-gradient(180deg,#2a0606,#140202);color:#ff9a9a;border-color:#451515}
-.btn-danger:hover{border-color:var(--red);color:#fff}
+.btn-danger:hover{border-color:var(--theme-color);color:#fff}
 
 /* --- СИНЯЯ КНОПКА DISCORD --- */
 .btn-discord {
@@ -170,7 +188,7 @@ body::after {
 .tabs{
   display:flex;gap:8px;flex-wrap:wrap;
   padding:22px 28px 0;max-width:1280px;margin:0 auto;
-  position:relative;z-index:1;
+  position:relative;z-index:10;
 }
 .tab{
   font-family:'Oswald',sans-serif;letter-spacing:1.2px;text-transform:uppercase;
@@ -188,8 +206,8 @@ body::after {
 }
 .tab.active::after{
   content:"";position:absolute;left:14px;right:14px;top:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--red-2),transparent);
-  border-radius:2px;box-shadow:0 0 12px var(--red-2);
+  background:linear-gradient(90deg,transparent,var(--theme-color-light),transparent);
+  border-radius:2px;box-shadow:0 0 12px var(--theme-color-light);
 }
 
 /* ---------- MAIN ---------- */
@@ -207,26 +225,56 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
 }
 
+/* ---------- FILTERS & SEARCH ---------- */
 .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
 .search-wrap{position:relative;flex:1;min-width:220px}
 .search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted);pointer-events:none}
 .search-wrap .input{padding-left:42px}
 
+.prof-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+.prof-btn {
+  background: linear-gradient(180deg, var(--panel), var(--bg));
+  border: 1px solid var(--border-2);
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.prof-btn:hover { border-color: var(--theme-color); color: #fff; }
+.prof-btn.active {
+  background: var(--theme-color);
+  border-color: var(--theme-color-light);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(var(--theme-rgb),.4);
+}
+
 /* ---------- INPUTS ---------- */
 .input,textarea.input{
   width:100%;padding:12px 16px;
-  background:#0a0303;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;
   color:var(--text);font-family:inherit;font-size:14px;
   transition:.2s;outline:none;resize:vertical;
 }
-.input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(224,16,32,.1),0 0 20px rgba(224,16,32,.1);background:#0d0303}
-.input::placeholder{color:#5c4545}
+.input:focus{border-color:var(--theme-color);box-shadow:0 0 0 3px rgba(var(--theme-rgb),.1),0 0 20px rgba(var(--theme-rgb),.1);background:var(--panel)}
+.input::placeholder{color:var(--muted)}
 
 /* ---------- GRID / CARDS ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .card{
   position:relative;
-  background:linear-gradient(165deg,#150707,#0a0303);
+  background:linear-gradient(165deg,var(--panel),var(--bg));
   border:1px solid var(--border);border-radius:16px;
   padding:24px 14px 18px;text-align:center;cursor:pointer;
   transition:transform .22s,border-color .22s,box-shadow .22s;
@@ -234,24 +282,24 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 }
 .card::before{
   content:"";position:absolute;inset:0 0 auto 0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--red),transparent);
+  background:linear-gradient(90deg,transparent,var(--theme-color),transparent);
   opacity:.3;transition:.25s;
 }
 .card:hover{transform:translateY(-5px);border-color:var(--border-2);
-  box-shadow:0 16px 40px rgba(0,0,0,.7),0 0 28px rgba(224,16,32,.15)}
+  box-shadow:0 16px 40px rgba(0,0,0,.7),0 0 28px rgba(var(--theme-rgb),.15)}
 .card:hover::before{opacity:1}
 
 .card .ava{
   width:86px;height:86px;margin:0 auto 14px;border-radius:50%;
-  border:2px solid var(--border-2);padding:3px;background:#050101;
-  transition:.25s;box-shadow:0 0 0 4px rgba(224,16,32,.04);
+  border:2px solid var(--border-2);padding:3px;background:var(--bg);
+  transition:.25s;box-shadow:0 0 0 4px rgba(var(--theme-rgb),.04);
 }
-.card:hover .ava{border-color:var(--red);box-shadow:0 0 24px rgba(224,16,32,.35)}
+.card:hover .ava{border-color:var(--theme-color);box-shadow:0 0 24px rgba(var(--theme-rgb),.35)}
 .card .ava img,.card .ava .initials{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .initials{
   display:grid;place-items:center;font-family:'Oswald',sans-serif;
-  font-size:30px;font-weight:600;color:#ff8b95;
-  background:radial-gradient(circle at 50% 30%,#2a0a0a,#0a0202);
+  font-size:30px;font-weight:600;color:var(--theme-color-light);
+  background:radial-gradient(circle at 50% 30%,var(--panel-2),var(--bg));
 }
 .card .nick{
   font-family:'Oswald',sans-serif;font-size:16.5px;letter-spacing:.8px;
@@ -259,18 +307,18 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .card .prof{
-  font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#ff9aa4;
-  background:rgba(224,16,32,.1);border:1px solid rgba(224,16,32,.2);
+  font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--theme-color-light);
+  background:rgba(var(--theme-rgb),.1);border:1px solid rgba(var(--theme-rgb),.2);
   padding:4px 10px;border-radius:999px;display:inline-block;
   max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 
 /* ---------- EMPTY ---------- */
 .empty{text-align:center;padding:70px 20px;color:var(--muted)}
-.empty .ico{font-size:54px;opacity:.55;margin-bottom:14px;filter:drop-shadow(0 0 20px rgba(224,16,32,.3))}
+.empty .ico{font-size:54px;opacity:.55;margin-bottom:14px;filter:drop-shadow(0 0 20px rgba(var(--theme-rgb),.3))}
 .empty h3{
   font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:1.6px;
-  text-transform:uppercase;color:#c9a6a6;margin-bottom:8px;font-size:16px;
+  text-transform:uppercase;color:var(--text);margin-bottom:8px;font-size:16px;
 }
 .empty p{font-size:13.5px;line-height:1.6}
 
@@ -286,9 +334,9 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 
 .modal-box{
   width:100%;max-width:750px;max-height:90vh;overflow-y:auto;
-  background:linear-gradient(180deg,#140606,#080202);
+  background:linear-gradient(180deg,var(--panel),var(--bg));
   border:1px solid var(--border-2);border-radius:18px;position:relative;
-  box-shadow:0 30px 90px rgba(0,0,0,.9),0 0 60px rgba(224,16,32,.1);
+  box-shadow:0 30px 90px rgba(0,0,0,.9),0 0 60px rgba(var(--theme-rgb),.1);
   animation:pop .25s cubic-bezier(.2,.9,.3,1.2);
   display: flex;
   flex-direction: column;
@@ -297,7 +345,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 @keyframes pop{from{transform:scale(.95) translateY(10px);opacity:0}to{transform:none;opacity:1}}
 .modal-box::before{
   content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:18px 18px 0 0;
-  background:linear-gradient(90deg,transparent,var(--red-2),transparent);
+  background:linear-gradient(90deg,transparent,var(--theme-color-light),transparent);
 }
 .modal-head{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -311,10 +359,10 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px 20px}
 .x{
   width:34px;height:34px;border-radius:9px;border:1px solid var(--border);
-  background:#0f0404;color:#c98f8f;cursor:pointer;font-size:14px;
+  background:var(--panel);color:var(--muted);cursor:pointer;font-size:14px;
   transition:.2s;display:grid;place-items:center;flex:0 0 auto;
 }
-.x:hover{border-color:var(--red);color:#fff;box-shadow:0 0 16px rgba(224,16,32,.3)}
+.x:hover{border-color:var(--theme-color);color:#fff;box-shadow:0 0 16px rgba(var(--theme-rgb),.3)}
 .x.floating{position:absolute;top:14px;right:14px;z-index:5}
 
 /* ---------- FORMS ---------- */
@@ -322,42 +370,42 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .form-row:last-child{margin-bottom:0}
 .form-label{
   display:block;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;
-  color:#c78c8c;margin:0 0 7px 2px;font-weight:600;
+  color:var(--muted);margin:0 0 7px 2px;font-weight:600;
 }
-.hint{font-size:12px;color:#8a6f6f;margin-top:10px;line-height:1.6}
-.hint b{color:#ff9aa4}
+.hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+.hint b{color:var(--theme-color-light)}
 
 .avatar-edit{display:flex;gap:14px;align-items:center}
 .ava-preview{
   width:80px;height:80px;flex:0 0 auto;border-radius:50%;overflow:hidden;
   border:2px solid var(--border-2);display:grid;place-items:center;
-  font-size:10px;color:var(--muted);background:#050101;text-align:center;
+  font-size:10px;color:var(--muted);background:var(--bg);text-align:center;
 }
 .ava-preview img{width:100%;height:100%;object-fit:cover}
 
 .upload{
   display:block;border:1.5px dashed var(--border-2);border-radius:12px;
   padding:16px;text-align:center;cursor:pointer;transition:.2s;
-  color:var(--muted);font-size:13px;background:rgba(224,16,32,.01);
+  color:var(--muted);font-size:13px;background:rgba(var(--theme-rgb),.01);
 }
-.upload:hover{border-color:var(--red);color:#ffb3ba;background:rgba(224,16,32,.05)}
+.upload:hover{border-color:var(--theme-color);color:#fff;background:rgba(var(--theme-rgb),.05)}
 
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:10px}
 .thumb{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb button{
   position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;
-  border:none;background:rgba(224,16,32,.92);color:#fff;font-size:11px;
+  border:none;background:rgba(var(--theme-rgb),.92);color:#fff;font-size:11px;
   cursor:pointer;display:grid;place-items:center;transition:.15s;
 }
-.thumb button:hover{background:#ff2d3f;transform:scale(1.1)}
+.thumb button:hover{background:var(--theme-color-light);transform:scale(1.1)}
 
 /* ---------- DOSSIER ---------- */
 .dossier-head{display:flex;gap:24px;align-items:center;padding:30px 30px 20px}
 .dossier-head .ava{
   width:100px;height:100px;flex:0 0 auto;border-radius:50%;
-  border:2px solid var(--border-2);padding:4px;background:#050101;
-  box-shadow:0 0 35px rgba(224,16,32,.2);
+  border:2px solid var(--border-2);padding:4px;background:var(--bg);
+  box-shadow:0 0 35px rgba(var(--theme-rgb),.2);
 }
 .dossier-head .ava img,.dossier-head .ava .initials{
   width:100%;height:100%;border-radius:50%;object-fit:cover;
@@ -370,9 +418,9 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 }
 .dossier-prof-badge {
   display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: 1px;
-  text-transform: uppercase; color: #fff; background: rgba(224,16,32,.2);
-  border: 1px solid rgba(224,16,32,.6); padding: 8px 18px; border-radius: 8px;
-  margin-bottom: 14px; box-shadow: 0 0 20px rgba(224,16,32,.3);
+  text-transform: uppercase; color: #fff; background: rgba(var(--theme-rgb),.2);
+  border: 1px solid rgba(var(--theme-rgb),.6); padding: 8px 18px; border-radius: 8px;
+  margin-bottom: 14px; box-shadow: 0 0 20px rgba(var(--theme-rgb),.3);
   text-shadow: 0 0 10px rgba(255,255,255,0.4);
 }
 .author-tag{
@@ -388,7 +436,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 }
 .section h4::after{
   content:"";flex:1;height:1px;
-  background:linear-gradient(90deg,rgba(224,16,32,.3),transparent);
+  background:linear-gradient(90deg,rgba(var(--theme-rgb),.3),transparent);
 }
 .section p{font-size:15px;line-height:1.7;color:#d9c7c7;white-space:pre-wrap;word-break:break-word}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
@@ -396,12 +444,12 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;
   border:1px solid var(--border);cursor:zoom-in;transition:.2s;
 }
-.gallery img:hover{border-color:var(--red);box-shadow:0 0 25px rgba(224,16,32,.3);transform:scale(1.03)}
+.gallery img:hover{border-color:var(--theme-color);box-shadow:0 0 25px rgba(var(--theme-rgb),.3);transform:scale(1.03)}
 .dossier-actions{display:flex;gap:12px;padding:10px 30px 30px;flex-wrap:wrap; border-bottom: 1px solid var(--border);}
 
 /* ---------- COMMENTS ---------- */
 .comments-section {
-  background: #0a0303;
+  background: var(--bg);
   padding: 20px 30px 30px;
   border-radius: 0 0 18px 18px;
 }
@@ -414,9 +462,9 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 }
 .comment:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0;}
 .comment-ava {
-  width: 36px; height: 36px; border-radius: 50%; background: #1a0808; flex: 0 0 auto;
+  width: 36px; height: 36px; border-radius: 50%; background: var(--panel); flex: 0 0 auto;
   overflow: hidden; border: 1px solid var(--border-2); display: grid; place-items: center;
-  font-size: 14px; font-weight: bold; color: #ff8b95;
+  font-size: 14px; font-weight: bold; color: var(--theme-color-light);
 }
 .comment-ava img { width: 100%; height: 100%; object-fit: cover; }
 .comment-content { flex: 1; }
@@ -424,7 +472,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .comment-author { font-weight: 600; font-size: 13px; color: #fff; }
 .comment-date { font-size: 11px; color: var(--muted); }
 .comment-text { font-size: 14px; color: #d9c7c7; line-height: 1.5; word-break: break-word;}
-.comment-del { background: none; border: none; color: var(--red); font-size: 12px; cursor: pointer; opacity: 0.7; }
+.comment-del { background: none; border: none; color: var(--theme-color); font-size: 12px; cursor: pointer; opacity: 0.7; }
 .comment-del:hover { opacity: 1; }
 
 .comment-input-box { display: flex; gap: 10px; margin-top: 20px; }
@@ -441,13 +489,22 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 .set-row .input{flex:1;min-width:200px}
 .set-row .btn{flex:0 0 auto}
 
+.set-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.set-tab { background: none; border: none; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; padding: 8px 12px; border-radius: 8px; transition: .2s; }
+.set-tab:hover { color: #fff; }
+.set-tab.active { background: var(--theme-color); color: #fff; }
+
+.color-picker-wrapper { display: flex; gap: 10px; align-items: center; width: 100%; }
+.color-picker-wrapper input[type="color"] { width: 50px; height: 40px; border: none; border-radius: 8px; cursor: pointer; background: none; flex: 0 0 auto;}
+.color-picker-wrapper input[type="text"] { flex: 1; }
+
 /* ---------- TOAST ---------- */
 .toast{
   position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
-  background:linear-gradient(180deg,#1c0608,#0d0202);
-  border:1px solid var(--border-2);border-left:3px solid var(--red-2);
+  background:linear-gradient(180deg,var(--panel),var(--bg));
+  border:1px solid var(--border-2);border-left:3px solid var(--theme-color-light);
   color:#ffd8dc;padding:13px 22px;border-radius:12px;font-size:13.5px;font-weight:500;
-  box-shadow:0 16px 50px rgba(0,0,0,.8),0 0 30px rgba(224,16,32,.15);
+  box-shadow:0 16px 50px rgba(0,0,0,.8),0 0 30px rgba(var(--theme-rgb),.15);
   z-index:300;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -460,7 +517,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 #lightbox.open{display:grid}
 #lightbox img{
   max-width:100%;max-height:100%;border-radius:10px;
-  box-shadow:0 0 80px rgba(224,16,32,.25);animation:pop .25s ease;
+  box-shadow:0 0 80px rgba(var(--theme-rgb),.25);animation:pop .25s ease;
 }
 
 @media (max-width:640px){
@@ -485,6 +542,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 </style>
 </head>
 <body>
+<div id="custom-bg"></div>
 <div class="bg-grid"></div>
 
 <header class="topbar">
@@ -524,6 +582,17 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         </button>
         
         <button class="btn btn-primary" id="btnCreate" style="display:none">＋ Создать личное дело</button>
+      </div>
+
+      <div class="prof-filters" id="profFilters">
+        <button class="prof-btn active" data-prof="all">Все</button>
+        <button class="prof-btn" data-prof="Гражданин">Гражданин</button>
+        <button class="prof-btn" data-prof="Подрывник">Подрывник</button>
+        <button class="prof-btn" data-prof="Бандит">Бандит</button>
+        <button class="prof-btn" data-prof="Мэр">Мэр</button>
+        <button class="prof-btn" data-prof="Оперативник ФСБ">Оперативник ФСБ</button>
+        <button class="prof-btn" data-prof="Администратор">Администратор</button>
+        <button class="prof-btn" data-prof="Профессиональный Бандит">Профессиональный Бандит</button>
       </div>
 
       <div class="grid" id="grid"></div>
@@ -566,7 +635,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
           <button class="btn btn-primary" id="btnDoLogin" style="width:100%; justify-content:center;">Войти</button>
         </div>
         <p class="hint" style="text-align:center; margin-top:16px;">
-          Нет аккаунта? <a href="#" id="switchToRegister" style="color:var(--red-2); text-decoration:none; font-weight:bold;">Зарегистрироваться</a>
+          Нет аккаунта? <a href="#" id="switchToRegister" style="color:var(--theme-color); text-decoration:none; font-weight:bold;">Зарегистрироваться</a>
         </p>
       </div>
 
@@ -583,7 +652,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
           <button class="btn btn-primary" id="btnDoRegister" style="width:100%; justify-content:center;">Создать аккаунт</button>
         </div>
         <p class="hint" style="text-align:center; margin-top:16px;">
-          Уже есть аккаунт? <a href="#" id="switchToLogin" style="color:var(--red-2); text-decoration:none; font-weight:bold;">Войти</a>
+          Уже есть аккаунт? <a href="#" id="switchToLogin" style="color:var(--theme-color); text-decoration:none; font-weight:bold;">Войти</a>
         </p>
       </div>
     </div>
@@ -614,7 +683,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       </div>
       <div class="form-row" style="margin-top: 20px;">
         <label class="form-label">Ваш Логин (для входа)</label>
-        <div style="padding:10px 16px; background:#150505; border-radius:10px; border:1px solid var(--border); font-size:14px; color:var(--muted);" id="profLoginDisplay">
+        <div style="padding:10px 16px; background:var(--bg); border-radius:10px; border:1px solid var(--border); font-size:14px; color:var(--muted);" id="profLoginDisplay">
           Загрузка...
         </div>
       </div>
@@ -738,8 +807,8 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   const $$ = s => [...document.querySelectorAll(s)];
 
   let players = JSON.parse(localStorage.getItem('drp3_files') || '[]');
-  let currentUser = null; // { uid, nick, login, avatar, isAdmin }
-  let userProfile = null; // { nick, avatar }
+  let currentUser = null; 
+  let userProfile = null; 
   let isAdmin = false; 
   
   let editingId = null;
@@ -749,9 +818,16 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   let confirmCb = null;
   let profAvatarBase64 = null;
 
-  // Сжатие картинок
+  let activeFilter = 'all'; 
+  let commentCooldownTimer = null; 
+
+  let customBgBase64 = null;
+  let currentSetTab = 'all'; 
+
+  // Сжатие картинок (С ПОДДЕРЖКОЙ ГИФОК)
   function compressImage(file, maxSize = 800, quality = 0.7, square = false){
     return new Promise((resolve, reject) => {
+      // Если это GIF, сохраняем в оригинале, чтобы не сломать анимацию
       if (file.type === 'image/gif') {
         const reader = new FileReader();
         reader.onload = e => resolve(e.target.result);
@@ -976,7 +1052,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
     const zone = $('#admin-zone');
     zone.innerHTML = '';
 
-    // Кнопка профиля (для админа и для юзера)
     if (userProfile) {
       zone.innerHTML += `
         <button class="btn" id="btnProfile">👤 ${esc(userProfile.nick)}</button>
@@ -1003,7 +1078,6 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       }
     }
 
-    // Привязываем события ПОСЛЕ рендера
     if ($('#btnProfile')) {
       $('#btnProfile').onclick = () => {
         $('#profNick').value = userProfile.nick;
@@ -1029,10 +1103,12 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   // ==== РЕНДЕР ====
   function renderCards(){
     const q = ($('#search').value || '').toLowerCase();
-    const filtered = players.filter(p => 
-      (p.nick||'').toLowerCase().includes(q) || 
-      (p.profession||'').toLowerCase().includes(q)
-    );
+    
+    const filtered = players.filter(p => {
+      const matchSearch = (p.nick||'').toLowerCase().includes(q) || (p.profession||'').toLowerCase().includes(q);
+      const matchProf = activeFilter === 'all' || (p.profession||'').trim() === activeFilter;
+      return matchSearch && matchProf;
+    });
 
     const grid = $('#grid');
     const empty = $('#empty');
@@ -1055,7 +1131,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
       empty.style.display = 'block';
       empty.querySelector('h3').textContent = players.length ? 'Ничего не найдено' : 'Дел пока нет';
       empty.querySelector('p').textContent = players.length
-        ? 'Попробуйте изменить запрос поиска.'
+        ? 'Попробуйте изменить запрос поиска или фильтр.'
         : (currentUser ? 'Нажмите «＋ Создать личное дело», чтобы добавить первого игрока.'
                    : 'Войдите как админ и создайте первое личное дело игрока.');
     }
@@ -1185,15 +1261,23 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 
   $('#search').oninput = renderCards;
 
+  // ==== ФИЛЬТРЫ ПРОФЕССИЙ ====
+  document.querySelectorAll('.prof-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.prof-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      activeFilter = this.getAttribute('data-prof');
+      renderCards();
+    });
+  });
+
   // ==== ПРОСМОТР ДЕЛА И КОММЕНТАРИИ ====
   function openDossier(id, isRefresh = false) {
     const p = players.find(x => x.id === id);
     if (!p) return;
     currentDossier = p;
 
-    // Если это плавное обновление (после комментария), не сбрасываем скролл и открываем модалку заново
     if (isRefresh && $('#dossierModal').classList.contains('open')) {
-      // Ничего не делаем, чтобы не было мигания, перерисовываем только список комментариев
       updateCommentsUI(p);
       return;
     }
@@ -1254,6 +1338,7 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
     
     openModal('#dossierModal');
     updateCommentsUI(p);
+    checkCooldown();
 
     if(canEditDossier) {
       $('#btnEditDossier').onclick = () => { closeModal('#dossierModal'); openEditor(p.id); };
@@ -1277,26 +1362,38 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
         const text = $('#newCommentInput').value.trim();
         if (!text) return;
         
+        const now = Date.now();
+        const lastComment = Number(localStorage.getItem('lastCommentTime') || 0);
+        const cooldown = 15 * 60 * 1000; 
+
+        if (now - lastComment < cooldown) {
+          return toast('Вы не можете отправлять комментарии так часто!');
+        }
+        
         const newComment = {
           author: userProfile.nick,
           authorAvatar: userProfile.avatar,
           authorId: currentUser.uid,
           text: text,
-          date: Date.now()
+          date: now
         };
         
         const newComments = [...(p.comments || []), newComment];
-        $('#newCommentInput').value = ''; // Очищаем поле
+        $('#newCommentInput').value = ''; 
         
         if (useLocalStorage) {
           p.comments = newComments;
           localStorage.setItem('drp3_files', JSON.stringify(players));
+          localStorage.setItem('lastCommentTime', now);
           updateCommentsUI(p);
+          checkCooldown();
         } else {
           try {
             await window.fb.updateDoc(window.fb.doc(window.fb.db, "dossiers", p.id), { comments: newComments });
             p.comments = newComments;
+            localStorage.setItem('lastCommentTime', now);
             updateCommentsUI(p);
+            checkCooldown();
             toast('Комментарий добавлен');
           } catch (err) {
             console.error(err);
@@ -1304,6 +1401,48 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
           }
         }
       };
+    }
+  }
+
+  function checkCooldown() {
+    const btn = $('#btnPostComment');
+    if (!btn) return;
+
+    const now = Date.now();
+    const lastComment = Number(localStorage.getItem('lastCommentTime') || 0);
+    const cooldown = 15 * 60 * 1000; 
+    const remaining = lastComment + cooldown - now;
+
+    if (remaining > 0) {
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
+      btn.style.cursor = 'not-allowed';
+      
+      if (commentCooldownTimer) clearInterval(commentCooldownTimer);
+      
+      commentCooldownTimer = setInterval(() => {
+        const currentRemaining = lastComment + cooldown - Date.now();
+        if (currentRemaining <= 0) {
+          clearInterval(commentCooldownTimer);
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          btn.style.cursor = 'pointer';
+          btn.textContent = 'Отправить';
+        } else {
+          const m = Math.floor(currentRemaining / 60000);
+          const s = Math.floor((currentRemaining % 60000) / 1000);
+          btn.textContent = `Отправить (${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s})`;
+        }
+      }, 1000);
+      
+      const m = Math.floor(remaining / 60000);
+      const s = Math.floor((remaining % 60000) / 1000);
+      btn.textContent = `Отправить (${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s})`;
+    } else {
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btn.style.cursor = 'pointer';
+      btn.textContent = 'Отправить';
     }
   }
 
@@ -1373,90 +1512,239 @@ main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
   };
   $('#lightbox').onclick = () => $('#lightbox').classList.remove('open');
 
-  // Настройки
+  // ================= НАСТРОЙКИ =================
+  function applyTheme(color) {
+    try {
+      if (!color || !color.startsWith('#')) return;
+      
+      document.documentElement.style.setProperty('--theme-color', color);
+      
+      const hex = color.replace('#', '');
+      const r = parseInt(hex.substring(0, 2), 16) || 224;
+      const g = parseInt(hex.substring(2, 4), 16) || 16;
+      const b = parseInt(hex.substring(4, 6), 16) || 32;
+      
+      document.documentElement.style.setProperty('--theme-rgb', `${r}, ${g}, ${b}`);
+      
+      const lightR = Math.min(255, r + 50);
+      const lightG = Math.min(255, g + 50);
+      const lightB = Math.min(255, b + 50);
+      document.documentElement.style.setProperty('--theme-color-light', `rgb(${lightR}, ${lightG}, ${lightB})`);
+      
+      const darkR = Math.floor(r * 0.3);
+      const darkG = Math.floor(g * 0.3);
+      const darkB = Math.floor(b * 0.3);
+      document.documentElement.style.setProperty('--theme-color-dark', `rgb(${darkR}, ${darkG}, ${darkB})`);
+      
+      const bgR = Math.floor(r * 0.05);
+      const bgG = Math.floor(g * 0.05);
+      const bgB = Math.floor(b * 0.05);
+      document.documentElement.style.setProperty('--bg', `rgb(${bgR}, ${bgG}, ${bgB})`);
+      
+      const panelR = Math.floor(r * 0.15);
+      const panelG = Math.floor(g * 0.15);
+      const panelB = Math.floor(b * 0.15);
+      document.documentElement.style.setProperty('--panel', `rgb(${panelR}, ${panelG}, ${panelB})`);
+      
+      localStorage.setItem('theme_color', color);
+    } catch(e) {
+      console.error("Theme Error:", e);
+    }
+  }
+
+  function applyBg(imageUrl) {
+    try {
+      const bg = $('#custom-bg');
+      if (imageUrl) {
+        localStorage.setItem('theme_bg', imageUrl);
+        bg.style.backgroundImage = `url(${imageUrl})`;
+        bg.classList.add('active');
+        document.body.classList.add('has-custom-bg');
+        customBgBase64 = imageUrl;
+      } else {
+        bg.style.backgroundImage = 'none';
+        bg.classList.remove('active');
+        document.body.classList.remove('has-custom-bg');
+        customBgBase64 = null;
+        localStorage.removeItem('theme_bg');
+      }
+    } catch(e) {
+      console.error("Bg Error:", e);
+      toast('Ошибка: фон слишком большой. Он будет работать до перезагрузки.');
+      const bg = $('#custom-bg');
+      bg.style.backgroundImage = `url(${imageUrl})`;
+      bg.classList.add('active');
+      document.body.classList.add('has-custom-bg');
+      customBgBase64 = imageUrl;
+      localStorage.removeItem('theme_bg');
+    }
+  }
+
+  // Загрузка сохраненных настроек при старте
+  try {
+    const savedColor = localStorage.getItem('theme_color');
+    if (savedColor) applyTheme(savedColor);
+    
+    const savedBg = localStorage.getItem('theme_bg');
+    if (savedBg) applyBg(savedBg);
+  } catch(e) { console.log(e); }
+
   function renderSettings(){
     const box = $('#settingsBox');
-    if (!currentUser || !currentUser.isAdmin){
-      box.innerHTML = `
-        <div class="empty" style="padding:50px 20px">
-          <div class="ico">🔒</div>
-          <h3 class="glow-text">Только для админа</h3>
-          <p>Войдите как админ, чтобы менять пароль и управлять базой дел.</p>
-          <button class="btn btn-primary" id="btnLogin2" style="margin-top:18px">Войти</button>
-        </div>`;
-      $('#btnLogin2').onclick = () => { 
-        $('#loginSection').style.display = 'block'; 
-        $('#registerSection').style.display = 'none'; 
-        $('#authTitle').textContent = 'Вход';
-        openModal('#authModal'); 
-      };
-      return;
-    }
+    if (!box) return;
 
     box.innerHTML = `
-      <h3 class="set-title glow-text">Резервная копия базы дел</h3>
-      <div class="set-row">
-        <button class="btn" id="btnExport">⬇ Скачать JSON</button>
-        <label class="btn" style="cursor:pointer">
-          ⬆ Загрузить JSON
-          <input type="file" accept=".json,application/json" id="btnImport" hidden>
-        </label>
+      <div class="set-tabs">
+        <button class="set-tab ${currentSetTab === 'all' ? 'active' : ''}" data-tab="all">Для всех</button>
+        ${currentUser && currentUser.isAdmin ? `<button class="set-tab ${currentSetTab === 'admin' ? 'active' : ''}" data-tab="admin">Для админа</button>` : ''}
       </div>
-      <p class="hint">Файл сохраняет все дела и фотографии (только для локального режима).</p>
-
-      <h3 class="set-title" style="color:#ff8b8b">Опасная зона</h3>
-      <div class="set-row">
-        <button class="btn btn-danger" id="btnWipe">Удалить все дела</button>
-      </div>
+      <div id="setContent"></div>
     `;
 
-    $('#btnExport').onclick = () => {
-      const blob = new Blob([JSON.stringify(players, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'darkrp3-files-' + new Date().toISOString().slice(0, 10) + '.json';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      toast('Резервная копия скачана');
-    };
+    $$('.set-tab').forEach(tab => {
+      tab.onclick = () => {
+        currentSetTab = tab.dataset.tab;
+        renderSettings();
+      };
+    });
 
-    $('#btnImport').onchange = e => {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const arr = JSON.parse(r.result);
-          if (!Array.isArray(arr)) throw new Error('bad');
-          askConfirm(`Заменить все текущие дела загруженными (${arr.length} шт.)?`, () => {
-            players = arr;
-            localStorage.setItem('drp3_files', JSON.stringify(players));
-            renderCards();
-            renderSettings();
-            toast('Импортировано дел: ' + arr.length);
-          }, 'Заменить');
-        } catch(err){
-          toast('❌ Неверный файл резервной копии');
+    const content = $('#setContent');
+
+    if (currentSetTab === 'all') {
+      content.innerHTML = `
+        <h3 class="set-title glow-text">Основной цвет сайта</h3>
+        <div class="set-row" style="align-items: flex-start; flex-direction: column;">
+          <div class="color-picker-wrapper">
+            <input type="color" id="themeColor" value="${localStorage.getItem('theme_color') || '#e01020'}">
+            <input class="input" type="text" id="themeColorText" placeholder="#e01020" value="${localStorage.getItem('theme_color') || '#e01020'}">
+            <button class="btn btn-primary" id="btnSaveColor">Применить</button>
+          </div>
+          <button class="btn" id="btnResetColor" style="margin-top:10px;">Сбросить на красный</button>
+        </div>
+
+        <h3 class="set-title glow-text" style="margin-top:30px;">Фон сайта (картинка или гифка)</h3>
+        <div class="set-row">
+          <label class="btn" style="cursor:pointer">
+            📷 Загрузить фон
+            <input type="file" accept="image/*" id="themeBg" hidden>
+          </label>
+          <button class="btn btn-danger" id="btnResetBg">Убрать фон</button>
+        </div>
+        <p class="hint">
+          <b>Рекомендуемый размер:</b> 1920x1080 (Full HD) или 2560x1440 (2K).<br>
+          <b>Если загружаешь гифку:</b> лучше до 1280x720 и весом до 5 МБ, иначе сайт будет лагать.
+        </p>
+      `;
+
+      $('#btnSaveColor').onclick = () => {
+        const col = $('#themeColor').value;
+        applyTheme(col);
+        $('#themeColorText').value = col;
+        toast('Цвет обновлен!');
+      };
+
+      $('#btnResetColor').onclick = () => {
+        const defaultColor = '#e01020';
+        applyTheme(defaultColor);
+        $('#themeColor').value = defaultColor;
+        $('#themeColorText').value = defaultColor;
+        toast('Цвет сброшен на красный!');
+      };
+
+      $('#themeColorText').oninput = (e) => {
+        const col = e.target.value;
+        if (col.match(/^#[0-9A-F]{6}$/i)) {
+          $('#themeColor').value = col;
         }
       };
-      r.readAsText(f);
-      e.target.value = '';
-    };
 
-    $('#btnWipe').onclick = () => {
-      askConfirm('Удалить ВСЕ личные дела без возможности восстановления?', () => {
-        players = [];
-        localStorage.setItem('drp3_files', JSON.stringify(players));
-        renderCards();
-        renderSettings();
-        toast('Все дела удалены');
-      }, 'Удалить всё');
-    };
+      $('#themeBg').onchange = async (e) => {
+        if (e.target.files[0]) {
+          try {
+            const base64 = await compressImage(e.target.files[0], 1920, 0.8, false);
+            applyBg(base64);
+            toast('Фон обновлен!');
+          } catch (err) {
+            toast('Ошибка загрузки фона');
+          }
+        }
+      };
+
+      $('#btnResetBg').onclick = () => {
+        applyBg(null);
+        toast('Фон сброшен');
+      };
+    } 
+    else if (currentSetTab === 'admin') {
+      content.innerHTML = `
+        <h3 class="set-title glow-text">Резервная копия базы дел</h3>
+        <div class="set-row">
+          <button class="btn" id="btnExport">⬇ Скачать JSON</button>
+          <label class="btn" style="cursor:pointer">
+            ⬆ Загрузить JSON
+            <input type="file" accept=".json,application/json" id="btnImport" hidden>
+          </label>
+        </div>
+        <p class="hint">Файл сохраняет все дела и фотографии (только для локального режима).</p>
+
+        <h3 class="set-title" style="color:#ff8b8b; margin-top:30px;">Опасная зона</h3>
+        <div class="set-row">
+          <button class="btn btn-danger" id="btnWipe">Удалить все дела</button>
+        </div>
+      `;
+
+      $('#btnExport').onclick = () => {
+        const blob = new Blob([JSON.stringify(players, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'darkrp3-files-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        toast('Резервная копия скачана');
+      };
+
+      $('#btnImport').onchange = e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const arr = JSON.parse(r.result);
+            if (!Array.isArray(arr)) throw new Error('bad');
+            askConfirm(`Заменить все текущие дела загруженными (${arr.length} шт.)?`, () => {
+              players = arr;
+              localStorage.setItem('drp3_files', JSON.stringify(players));
+              renderCards();
+              renderSettings();
+              toast('Импортировано дел: ' + arr.length);
+            }, 'Заменить');
+          } catch(err){
+            toast('❌ Неверный файл резервной копии');
+          }
+        };
+        r.readAsText(f);
+        e.target.value = '';
+      };
+
+      $('#btnWipe').onclick = () => {
+        askConfirm('Удалить ВСЕ личные дела без возможности восстановления?', () => {
+          players = [];
+          localStorage.setItem('drp3_files', JSON.stringify(players));
+          renderCards();
+          renderSettings();
+          toast('Все дела удалены');
+        }, 'Удалить всё');
+      };
+    }
   }
 
   // Инициализация
-  updateUI();
-  renderSettings();
+  try {
+    updateUI();
+    renderSettings();
+  } catch(e) {
+    console.error("Init Error", e);
+  }
 </script>
 </body>
 </html>
